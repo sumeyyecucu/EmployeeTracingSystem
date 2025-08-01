@@ -1,8 +1,9 @@
-﻿using EmployeeTracing.Domain.Enums;
+﻿using EmployeeTracing.Domain.Entities.BaseEntities;
+using EmployeeTracing.Domain.Enums;
 
 namespace EmployeeTracing.Domain.Entities;
 
-public class LeaveEntity
+public class LeaveEntity : IEntity
 {
     public Guid Id { get; set; }
     public LeaveType? LeaveType { get; private set; }
