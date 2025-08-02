@@ -1,6 +1,6 @@
 ﻿using EmployeeTracing.Domain.Entities.BaseEntities;
 
-namespace EmployeeTracing.Application;
+namespace EmployeeTracing.Application.Repositories;
 
 public interface IWriteRepo <T> : IRepo<T> where T : class, IEntity
 {

@@ -1,6 +1,6 @@
 ﻿using EmployeeTracing.Domain.Entities;
 
-namespace EmployeeTracing.Application.PermissionGroupRepo;
+namespace EmployeeTracing.Application.Repositories.PermissionGroupRepo;
 
 public interface IPermissionGroupReadRepo : IReadRepo<PermissionGroupEntity>
 {

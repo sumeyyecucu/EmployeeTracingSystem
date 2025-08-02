@@ -5,7 +5,7 @@ namespace EmployeeTracing.Domain.Entities.BaseEntities;
 
 public class BaseEntity : IEntity
 {
-    public Guid Id { get; }
+    public Guid Id { get; set; }
     public string? NameSurname { get; private set; }
 
     [DataType(DataType.EmailAddress)]

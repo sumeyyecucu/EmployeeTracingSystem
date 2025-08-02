@@ -1,6 +1,6 @@
 ﻿using EmployeeTracing.Domain.Entities;
 
-namespace EmployeeTracing.Application.DebitRepo;
+namespace EmployeeTracing.Application.Repositories.DebitRepo;
 
 public interface IDebitReadRepo : IReadRepo<DebitEntity> 
 {

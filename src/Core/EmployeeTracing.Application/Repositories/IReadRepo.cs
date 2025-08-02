@@ -1,7 +1,7 @@
 ﻿using System.Linq.Expressions;
 using EmployeeTracing.Domain.Entities.BaseEntities;
 
-namespace EmployeeTracing.Application;
+namespace EmployeeTracing.Application.Repositories;
 
 public interface IReadRepo<T> : IRepo<T>  where T : class, IEntity
 {

@@ -4,7 +4,7 @@ namespace EmployeeTracing.Domain.Entities.LookupEntities;
 
 public class PhotoEntity : IEntity
 {
-    public Guid Id { get; }
+    public Guid Id { get; set; }
     public string? Name { get;private set; }
     public string Path { get;private set; }
     public Guid? DebitId { get;private set; }
