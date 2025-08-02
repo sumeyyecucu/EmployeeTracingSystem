@@ -3,9 +3,8 @@ using EmployeeTracing.Domain.Entities.LookupEntities;
 
 namespace EmployeeTracing.Domain.Entities;
 
-public class PermissionGroupEntity : IEntity
+public class PermissionGroupEntity : BaseEntity
 {
-    public Guid Id { get; set; }
     public string? GroupName { get;private set; } 
     public ICollection<RoleEntity> Roles { get; set; } = new List<RoleEntity>();
 

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace EmployeeTracing.Persistence.Repositories;
 
-public class ReadRepo <T>:IReadRepo<T> where T : class, IEntity
+public class ReadRepo <T>:IReadRepo<T> where T :   BaseEntity
 {
     private readonly EmployeeTracingDbContext _context;
 

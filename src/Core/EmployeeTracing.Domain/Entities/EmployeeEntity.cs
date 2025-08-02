@@ -3,7 +3,7 @@ using EmployeeTracing.Domain.Enums;
 
 namespace EmployeeTracing.Domain.Entities;
 
-public class EmployeeEntity : BaseEntity
+public class EmployeeEntity : BasePerson
 {
     public string? Address { get; private set; }
     public Title Title { get; private set; }

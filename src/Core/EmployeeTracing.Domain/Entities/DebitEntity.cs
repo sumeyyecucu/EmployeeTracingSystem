@@ -3,9 +3,8 @@ using EmployeeTracing.Domain.Entities.LookupEntities;
 
 namespace EmployeeTracing.Domain.Entities;
 
-public class DebitEntity : IEntity
+public class DebitEntity : BaseEntity
 {
-    public Guid Id { get; set; }
     public DateTime? DeliveryDate { get;  private set; }
     public DateTime? RevocationDate { get; private set; }
     public Guid? AssignedEmployeeId { get; private set; }

@@ -3,7 +3,7 @@ using EmployeeTracing.Domain.Entities.LookupEntities;
 
 namespace EmployeeTracing.Domain.Entities;
 
-public class UserEntity : BaseEntity
+public class UserEntity : BasePerson
 {
     public string? PasswordHash { get; private set; } 
     public bool State { get; private set; }

@@ -3,9 +3,8 @@ using EmployeeTracing.Domain.Enums;
 
 namespace EmployeeTracing.Domain.Entities;
 
-public class LeaveEntity : IEntity
+public class LeaveEntity : BaseEntity
 {
-    public Guid Id { get; set; }
     public LeaveType? LeaveType { get; private set; }
     public DateTime StartDate { get;private set; }
     public DateTime EndDate { get;private set; }

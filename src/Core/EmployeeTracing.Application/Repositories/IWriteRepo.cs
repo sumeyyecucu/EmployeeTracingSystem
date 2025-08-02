@@ -2,7 +2,7 @@
 
 namespace EmployeeTracing.Application.Repositories;
 
-public interface IWriteRepo <T> : IRepo<T> where T : class, IEntity
+public interface IWriteRepo <T> : IRepo<T> where T : BaseEntity
 {
     Task<bool> AddAsync(T entity);
     Task<bool> AddRangeAsync(List<T> entities);

@@ -3,9 +3,8 @@ using EmployeeTracing.Domain.Entities.LookupEntities;
 
 namespace EmployeeTracing.Domain.Entities;
 
-public class InventoryEntity : IEntity
+public class InventoryEntity : BaseEntity
 {
-    public Guid Id { get; set; }
     public string? Brand { get; private set; }
     public string? Model { get;private set; }
     public int SerialNumber { get;private set; }

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace EmployeeTracing.Persistence.Repositories;
 
-public class WriteRepo <T>: IWriteRepo<T> where T : class, IEntity
+public class WriteRepo <T>: IWriteRepo<T> where T : BaseEntity
 {
     private readonly EmployeeTracingDbContext _context;
 

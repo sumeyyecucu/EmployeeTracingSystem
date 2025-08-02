@@ -2,9 +2,8 @@
 
 namespace EmployeeTracing.Domain.Entities.LookupEntities;
 
-public class DocumentEntity : IEntity
-{
-    public Guid Id { get; set; }
+public class DocumentEntity : BaseEntity
+{ 
     public string? Title { get; private set; }
     public string FilePath { get;private set; }
     public Guid EmployeeId { get;private set; }
