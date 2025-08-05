@@ -1,4 +1,5 @@
-﻿using EmployeeTracing.Application.Features.Employee.Queries;
+﻿using EmployeeTracing.Application.Features.Employee.Commands.CreateEmployee;
+using EmployeeTracing.Application.Features.Employee.Queries;
 using EmployeeTracing.Application.Features.UploadDocument.Commands;
 using EmployeeTracing.Domain.Entities;
 using MediatR;
@@ -17,7 +18,17 @@ public class EmployeeControllers : ControllerBase
         _mediator = mediator;
     }
 
-
+    [HttpPost]
+    public async Task<IActionResult> CreateEmployee([FromBody] CreateEmployeeCommandRequest request)
+    {
+        CreateEmployeeCommandResponse result = await _mediator.Send(request);
+        if (!result.Success)
+        {
+            return BadRequest("Ekleme başarısız");
+        }
+        return Ok(result);
+        
+    }
     [HttpPost("upload-documents")]
     public async Task<IActionResult> UploadDocuments(
         [FromForm] Guid employeeId,

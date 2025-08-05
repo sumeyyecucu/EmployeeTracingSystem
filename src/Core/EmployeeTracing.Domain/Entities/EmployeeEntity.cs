@@ -39,22 +39,20 @@ public class EmployeeEntity : BasePerson
         Major = major;
     }
 
-    public static EmployeeEntity Create(
-        Guid id,
-        string nameSurname, 
+    public static EmployeeEntity Create(Guid id,
+        string nameSurname,
         string email,
         string phone,
         string? address,
         Title title,
-        DateTime? hireDate, 
+        DateTime? hireDate,
         DateTime? terminationDate,
-        bool isStudent, 
+        bool isStudent,
         string? university,
-        string? major
-       )
+        string? major, Guid requestDepartmentId)
     {
 
-        if (hireDate.HasValue && terminationDate.HasValue && terminationDate < hireDate)
+        if (hireDate.HasValue && terminationDate.HasValue && terminationDate <= hireDate)
         {
             throw new ArgumentException("Termination date cannot be before hire date.");
             
