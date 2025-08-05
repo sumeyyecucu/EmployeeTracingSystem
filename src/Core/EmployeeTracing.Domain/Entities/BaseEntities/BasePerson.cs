@@ -14,19 +14,23 @@ public class BasePerson : BaseEntity
     [DataType(DataType.PhoneNumber)]
     public string? Phone { get; private set; }
 
-    public Guid DepartmentId { get; private set; }
+    public Guid? DepartmentId { get; private set; }
     public DepartmentEntity? Department { get; private set; }
+    
 
     
-    protected  BasePerson(string nameSurname, string? email, string? phone)
+    protected  BasePerson(Guid id,string nameSurname, string? email, string? phone)
     {
+        Id = id;
         NameSurname = nameSurname;
         Email = email;
         Phone = phone;
+        
+        
     }
 
     
-    public static BasePerson Create(string? nameSurname, string? email, string? phone)
+    public static BasePerson Create(Guid id,string? nameSurname, string? email, string? phone )
     {
         if (string.IsNullOrWhiteSpace(nameSurname))
             throw new ArgumentNullException(nameof(nameSurname), "NameSurname cannot be null or empty");
@@ -34,6 +38,6 @@ public class BasePerson : BaseEntity
         if (string.IsNullOrWhiteSpace(email) && string.IsNullOrWhiteSpace(phone))
             throw new ArgumentException("At least one of the contact information (email or phone) must be provided.");
 
-        return new BasePerson(nameSurname, email, phone);
+        return new BasePerson(id,nameSurname, email, phone);
     }
 }

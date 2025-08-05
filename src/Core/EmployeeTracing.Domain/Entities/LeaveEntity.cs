@@ -13,8 +13,13 @@ public class LeaveEntity : BaseEntity
     public ApprovalState ApprovalState { get;private set; } 
     public string? Description { get;private set; }
 
-    private LeaveEntity(LeaveType? leaveType, DateTime startDate, DateTime endDate,
-        string? addressDuringLeave, ApprovalState approvalState, string? description)
+    private LeaveEntity(
+        LeaveType? leaveType,
+        DateTime startDate, 
+        DateTime endDate,
+        string? addressDuringLeave, 
+        ApprovalState approvalState, 
+        string? description)
     {
         LeaveType = leaveType;
         StartDate = startDate;

@@ -1,4 +1,5 @@
 ﻿using EmployeeTracing.Domain.Entities.BaseEntities;
+using EmployeeTracing.Domain.Entities.LookupEntities;
 using EmployeeTracing.Domain.Enums;
 
 namespace EmployeeTracing.Domain.Entities;
@@ -15,9 +16,20 @@ public class EmployeeEntity : BasePerson
     public ICollection<DebitEntity>  Debits { get;  set; }= new List<DebitEntity>();
     public ICollection<LeaveEntity>  Leaves { get; set; }= new List<LeaveEntity>();
 
-    private EmployeeEntity(string nameSurname, string email, string phone, string? address, Title title, DateTime? hireDate, DateTime? terminationDate, bool isStudent
-        , string? university, string? major) : base(nameSurname, email, phone)
+    private EmployeeEntity(
+        Guid id,
+        string nameSurname, 
+        string email,
+        string phone, 
+        string? address, 
+        Title title,
+        DateTime? hireDate, 
+        DateTime? terminationDate,
+        bool isStudent, 
+        string? university, 
+        string? major) : base(id,nameSurname, email, phone)
     {
+        Id = id;
         Address = address;
         Title = title;
         HireDate = hireDate;
@@ -27,8 +39,19 @@ public class EmployeeEntity : BasePerson
         Major = major;
     }
 
-    public static EmployeeEntity Create(string nameSurname, string email, string phone, string? address, Title title, DateTime? hireDate, DateTime? terminationDate, bool isStudent
-        , string? university, string? major)
+    public static EmployeeEntity Create(
+        Guid id,
+        string nameSurname, 
+        string email,
+        string phone,
+        string? address,
+        Title title,
+        DateTime? hireDate, 
+        DateTime? terminationDate,
+        bool isStudent, 
+        string? university,
+        string? major
+       )
     {
 
         if (hireDate.HasValue && terminationDate.HasValue && terminationDate < hireDate)
@@ -36,7 +59,7 @@ public class EmployeeEntity : BasePerson
             throw new ArgumentException("Termination date cannot be before hire date.");
             
         }
-        return new EmployeeEntity(nameSurname,email,phone,address,title,hireDate,terminationDate,isStudent,university,major);
+        return new EmployeeEntity(id,nameSurname,email,phone,address,title,hireDate,terminationDate,isStudent,university,major);
 
         
     }
