@@ -1,0 +1,35 @@
+﻿using EmployeeTracing.Application.Features.Employee.Queries;
+using EmployeeTracing.Application.Features.UploadDocument.Commands;
+using EmployeeTracing.Domain.Entities;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+
+namespace EmployeeTracing.Presentation.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class EmployeeControllers : ControllerBase
+{
+    private readonly IMediator _mediator;
+
+    public EmployeeControllers(IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+
+    [HttpPost("upload-documents")]
+    public async Task<IActionResult> UploadDocuments(
+        [FromForm] Guid employeeId,
+        [FromForm] List<IFormFile> files,
+        [FromForm] string title)
+    {
+        var command = new UploadDocumentCommandRequest(files, title, employeeId);
+        var result = await _mediator.Send(command);
+
+        if (!result.IsUpload)
+            return BadRequest("Yükleme başarısız.");
+
+        return Ok("Evraklar başarıyla yüklendi.");
+    }
+}
