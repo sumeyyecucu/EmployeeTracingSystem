@@ -22,8 +22,4 @@
       <ProjectReference Include="..\..\Core\EmployeeTracing.Domain\EmployeeTracing.Domain.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Migrations\" />
-    </ItemGroup>
-
 </Project>

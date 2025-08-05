@@ -21,5 +21,4 @@ public class EmployeeTracingDbContext : DbContext
     public DbSet<PhotoEntity> Photos { get; set; }
     public DbSet<RoleEntity> Roles { get; set; }
     
-    
 }
