@@ -1,4 +1,5 @@
 ﻿using EmployeeTracing.Application.Repositories.DebitRepo;
+using EmployeeTracing.Application.Repositories.DocumentRepo;
 using EmployeeTracing.Application.Repositories.EmployeeRepo;
 using EmployeeTracing.Application.Repositories.InventoryRepo;
 using EmployeeTracing.Application.Repositories.LeaveRepo;
@@ -6,6 +7,7 @@ using EmployeeTracing.Application.Repositories.PermissionGroupRepo;
 using EmployeeTracing.Application.Repositories.UserRepo;
 using EmployeeTracing.Persistence.Context;
 using EmployeeTracing.Persistence.Repositories.DebitRepo;
+using EmployeeTracing.Persistence.Repositories.DocumentRepo;
 using EmployeeTracing.Persistence.Repositories.EmployeeRepo;
 using EmployeeTracing.Persistence.Repositories.InventoryRepo;
 using EmployeeTracing.Persistence.Repositories.LeaveRepo;
@@ -35,6 +37,8 @@ public static class ServiceRegistration
         services.AddScoped<IPermissionGroupWriteRepo,PermissionGroupWriteRepo>();
         services.AddScoped<IUserReadRepo,UserReadRepo>();
         services.AddScoped<IUserWriteRepo,UserWriteRepo>();
+        services.AddScoped<IDocumentReadRepo,DocumentReadRepo>();
+        services.AddScoped<IDocumentWriteRepo,DocumentWriteRepo>();
 
 
     }

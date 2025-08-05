@@ -8,14 +8,16 @@ public class DocumentEntity : BaseEntity
     public string FilePath { get;private set; }
     public Guid EmployeeId { get;private set; }
 
-    private DocumentEntity(string? title, string filePath)
+    private DocumentEntity(Guid id,string? title, string filePath,Guid employeeId)
     {
+        Id = id;
         Title = title;
         FilePath = filePath;
+        EmployeeId = employeeId;
     }
 
-    public static DocumentEntity Create(string? title, string filePath)
+    public static DocumentEntity Create(Guid id,string? title, string filePath,Guid employeeId)
     {
-        return new DocumentEntity(title, filePath);
+        return new DocumentEntity(id,title, filePath, employeeId);
     }
 }
