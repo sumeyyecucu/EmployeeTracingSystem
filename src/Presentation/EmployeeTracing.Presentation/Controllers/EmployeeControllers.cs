@@ -32,4 +32,11 @@ public class EmployeeControllers : ControllerBase
 
         return Ok("Evraklar başarıyla yüklendi.");
     }
+    
+    [HttpGet("get-active-employees")]
+    public async Task<IActionResult> GetActiveEmployee([FromQuery] GetActiveEmployeeQueryRequest request)
+    {
+        var result = await _mediator.Send(request);
+        return Ok(result);
+    }
 }
