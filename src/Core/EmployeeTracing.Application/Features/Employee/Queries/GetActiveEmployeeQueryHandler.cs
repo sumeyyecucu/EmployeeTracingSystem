@@ -22,7 +22,7 @@ public class
         var now = DateTimeOffset.UtcNow;
         if (request.IsActive)
         {
-            employees = employees.Where(e => e.TerminationDate >= now || e.TerminationDate ==null);
+            employees = employees.Where(e => e.TerminationDate >= now || e.TerminationDate == null);
         }
         else
         {
