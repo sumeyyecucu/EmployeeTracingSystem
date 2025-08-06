@@ -3,7 +3,7 @@ using EmployeeTracing.Application.Services;
 using EmployeeTracing.Domain.Entities.LookupEntities;
 using MediatR;
 
-namespace EmployeeTracing.Application.Features.UploadDocument.Commands;
+namespace EmployeeTracing.Application.Features.Upload.Commands.UploadDocument;
 
 public class UploadDocumentCommandHandler : IRequestHandler<UploadDocumentCommandRequest, UploadDocumentCommandResponse>
 {
@@ -20,13 +20,19 @@ public class UploadDocumentCommandHandler : IRequestHandler<UploadDocumentComman
     {
 
         var documents = new List<DocumentEntity>();
+        var uploadedPaths = new List<string>();
 
-        for (int i = 0; i < request.Files.Count; i++)
+        foreach (var file in request.Files)
         {
-            var path = await _uploadService.UploadAsync(request.Files[i], "documents");
+            var path = await _uploadService.UploadAsync(file, "documents");
 
-            documents.Add(DocumentEntity.Create(Guid.NewGuid(),request.Title,path,request.EmployeeId));
+            documents.Add(DocumentEntity.Create(
+                Guid.NewGuid(),
+                request.Title,
+                path,
+                request.EmployeeId));
             
+            uploadedPaths.Add(path); 
         }
 
         await _documentWriteRepo.AddRangeAsync(documents);
@@ -34,6 +40,7 @@ public class UploadDocumentCommandHandler : IRequestHandler<UploadDocumentComman
         return new UploadDocumentCommandResponse()
         {
             IsUpload = true,
+            Paths = uploadedPaths
         };
     }
 }
