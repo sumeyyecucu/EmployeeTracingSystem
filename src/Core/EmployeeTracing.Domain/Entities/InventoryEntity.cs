@@ -12,18 +12,22 @@ public class InventoryEntity : BaseEntity
     public State State { get;private set; }
     public Guid? DebitId { get; set; }
     public Guid InventoryTypeId { get; set; }
+    public InventoryTypeEntity InventoryType { get; private set; }
 
-    private InventoryEntity(string brand, string model, int serialNumber,  State state)
+    
+
+    private InventoryEntity(Guid id,string brand, string model, int serialNumber,  State state, Guid inventoryTypeId)
     {
+        Id = id;
         Brand = brand;
         Model = model;
         SerialNumber = serialNumber;
         State = state;
-        
+        InventoryTypeId = inventoryTypeId;
     }
 
-    public static InventoryEntity Create(string brand, string model, int serialNumber,
-        State state)
+    public static InventoryEntity Create(Guid id, string brand, string model, int serialNumber,
+        State state, Guid inventoryTypeId)
     {
         if (string.IsNullOrWhiteSpace(brand))
         {
@@ -37,7 +41,7 @@ public class InventoryEntity : BaseEntity
 
         
 
-        return new InventoryEntity(brand, model, serialNumber, state);
+        return new InventoryEntity(id, brand, model, serialNumber, state,  inventoryTypeId);
     }
 }
 

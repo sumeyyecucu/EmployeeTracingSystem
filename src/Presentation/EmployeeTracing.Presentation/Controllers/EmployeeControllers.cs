@@ -1,6 +1,6 @@
 ﻿using EmployeeTracing.Application.Features.Employee.Commands.CreateEmployee;
 using EmployeeTracing.Application.Features.Employee.Queries;
-using EmployeeTracing.Application.Features.UploadDocument.Commands;
+using EmployeeTracing.Application.Features.Upload.Commands.UploadDocument;
 using EmployeeTracing.Domain.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -41,7 +41,7 @@ public class EmployeeControllers : ControllerBase
         if (!result.IsUpload)
             return BadRequest("Yükleme başarısız.");
 
-        return Ok("Evraklar başarıyla yüklendi.");
+        return Ok(result.Paths);
     }
     
     [HttpGet("get-active-employees")]

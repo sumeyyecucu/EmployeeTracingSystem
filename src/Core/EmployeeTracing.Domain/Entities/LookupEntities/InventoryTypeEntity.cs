@@ -5,7 +5,7 @@ namespace EmployeeTracing.Domain.Entities.LookupEntities;
 public class InventoryTypeEntity : BaseEntity
 { 
     public string Name { get;private set; }
-    public Guid? InventoryId { get;private set; }
+    public ICollection<InventoryEntity> Inventories { get; set; }
 
     private InventoryTypeEntity(string name)
     {
