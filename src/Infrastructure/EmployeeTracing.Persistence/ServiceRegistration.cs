@@ -4,6 +4,7 @@ using EmployeeTracing.Application.Repositories.EmployeeRepo;
 using EmployeeTracing.Application.Repositories.InventoryRepo;
 using EmployeeTracing.Application.Repositories.LeaveRepo;
 using EmployeeTracing.Application.Repositories.PermissionGroupRepo;
+using EmployeeTracing.Application.Repositories.PhotoRepo;
 using EmployeeTracing.Application.Repositories.UserRepo;
 using EmployeeTracing.Persistence.Context;
 using EmployeeTracing.Persistence.Repositories.DebitRepo;
@@ -12,6 +13,7 @@ using EmployeeTracing.Persistence.Repositories.EmployeeRepo;
 using EmployeeTracing.Persistence.Repositories.InventoryRepo;
 using EmployeeTracing.Persistence.Repositories.LeaveRepo;
 using EmployeeTracing.Persistence.Repositories.PermissionGroupRepo;
+using EmployeeTracing.Persistence.Repositories.PhotoRepo;
 using EmployeeTracing.Persistence.Repositories.UserRepo;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -39,6 +41,9 @@ public static class ServiceRegistration
         services.AddScoped<IUserWriteRepo,UserWriteRepo>();
         services.AddScoped<IDocumentReadRepo,DocumentReadRepo>();
         services.AddScoped<IDocumentWriteRepo,DocumentWriteRepo>();
+        services.AddScoped<IPhotoReadRepo,PhotoReadRepo>();
+        services.AddScoped<IPhotoWriteRepo,PhotoWriteRepo>();
+        
 
 
     }
