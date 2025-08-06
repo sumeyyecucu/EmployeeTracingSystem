@@ -30,10 +30,26 @@ public class InventoryController : ControllerBase
         {
             return BadRequest("Ekleme başarısız");
         }
+
         return Ok("Ekleme başarılı");
     }
-  
+
+    [HttpPost("upload-photo")]
+    public async Task<IActionResult> UploadPhotos(
+        [FromForm] Guid inventoryId,
+        [FromForm] List<IFormFile> photos,
+        [FromForm] string name)
+    {
+        var command = new UploadPhotoCommandRequest(photos, name, inventoryId);
+        var result = await _mediator.Send(command);
+
+        if (!result.IsUpload)
+            return BadRequest("Yükleme başarısız.");
+
+        return Ok(result.Paths);
+
     }
+}
 
    
 
