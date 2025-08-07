@@ -1,5 +1,4 @@
 ﻿
-using EmployeeTracing.Application.RequestDtos.Photo;
 using EmployeeTracing.Domain.Entities;
 using EmployeeTracing.Domain.Entities.LookupEntities;
 
