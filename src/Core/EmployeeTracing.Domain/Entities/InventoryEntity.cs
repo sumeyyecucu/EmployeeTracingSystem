@@ -10,9 +10,9 @@ public class InventoryEntity : BaseEntity
     public int SerialNumber { get;private set; }
     public ICollection<PhotoEntity>? Photos { get; private set; }
     public State State { get;private set; }
-    public Guid? DebitId { get; set; }
+    public ICollection<DebitEntity>? Debits { get; set; }
     public Guid InventoryTypeId { get; set; }
-    public InventoryTypeEntity InventoryType { get; private set; }
+    public InventoryTypeEntity InventoryType { get; set; }
 
     
 

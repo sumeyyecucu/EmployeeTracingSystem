@@ -13,6 +13,7 @@ public class EmployeeEntity : BasePerson
     public bool IsStudent {get; private set;}
     public string? University { get; private set; }
     public string? Major { get; private set; }
+    public ICollection<DocumentEntity> Documents { get;  set; } =  new List<DocumentEntity>();
     public ICollection<DebitEntity>  Debits { get;  set; }= new List<DebitEntity>();
     public ICollection<LeaveEntity>  Leaves { get; set; }= new List<LeaveEntity>();
 
