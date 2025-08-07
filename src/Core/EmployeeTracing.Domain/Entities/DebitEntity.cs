@@ -7,8 +7,9 @@ public class DebitEntity : BaseEntity
 {
     public DateTime? DeliveryDate { get;  private set; }
     public DateTime? RevocationDate { get; private set; }
-    public Guid? AssignedEmployeeId { get; private set; }
-    public ICollection<PhotoEntity>? Photos { get; private set; }
+    public Guid? EmployeeId { get; private set; }
+    public EmployeeEntity Employee { get; private set; }
+    public ICollection<InventoryEntity> Inventory { get; private set; }
 
     private DebitEntity(Guid id,DateTime? deliveryDate, DateTime? revocationDate)
     {

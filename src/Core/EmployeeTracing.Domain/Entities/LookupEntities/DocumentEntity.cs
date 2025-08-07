@@ -7,6 +7,7 @@ public class DocumentEntity : BaseEntity
     public string? Title { get; private set; }
     public string FilePath { get;private set; }
     public Guid EmployeeId { get;private set; }
+    public EmployeeEntity? Employee { get;  set; }
 
     private DocumentEntity(Guid id,string? title, string filePath,Guid employeeId)
     {
