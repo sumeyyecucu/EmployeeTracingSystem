@@ -14,12 +14,13 @@ public class DebitReadRepo : ReadRepo<DebitEntity> , IDebitReadRepo
         _context = context;
     }
 
-    public override IQueryable<DebitEntity> GetWhere(Expression<Func<DebitEntity, bool>> method)
+    public IQueryable<DebitEntity> GetWhere(Expression<Func<DebitEntity, bool>> method)
     {
         return _context.Set<DebitEntity>()
             .Where(method)
             .Include(x => x.Inventory)
-            .ThenInclude(x => x.InventoryType);
+            .ThenInclude(x => x.InventoryType)
+            .Include(x => x.Employee);
 
 
     }

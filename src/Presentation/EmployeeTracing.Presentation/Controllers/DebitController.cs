@@ -1,4 +1,6 @@
-﻿using EmployeeTracing.Application.Features.Debit.Queries.GetDebitByEmployee;
+﻿using EmployeeTracing.Application.Features.Debit.Queries.GetActiveInventories;
+using EmployeeTracing.Application.Features.Debit.Queries.GetDebitByEmployee;
+using EmployeeTracing.Application.Features.Debit.Queries.GetTakenBackInventories;
 using EmployeeTracing.Application.Features.Upload.Commands.UploadPhoto.DebitPhoto;
 using EmployeeTracing.Presentation.ResponseDtos.Upload;
 using MediatR;
@@ -24,4 +26,13 @@ public class DebitController : ControllerBase
         return Ok(response);
 
     }
+
+    [HttpGet("get_active_inventories")]
+    public async Task<IActionResult> GetActiveInventories([FromQuery] GetActiveInventoriesQueryRequest request)
+    {
+        List < GetActiveInventoriesQueryResponse> responses = await _mediator.Send(request);
+        return Ok(responses);
+        
+    }
+
 }
