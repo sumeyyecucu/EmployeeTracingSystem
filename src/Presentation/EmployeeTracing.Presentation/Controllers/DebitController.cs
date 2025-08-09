@@ -34,5 +34,11 @@ public class DebitController : ControllerBase
         return Ok(responses);
         
     }
+    [HttpGet("get_taken_back_inventories")]
+    public async Task<IActionResult> GetTakenBackInventories([FromQuery] GetTakenBackInventoriesQueryRequest request)
+    {
+        List<GetTakenBackInventoriesQueryResponse> responses = await _mediator.Send(request);
+        return Ok(responses);
+    }
 
 }
