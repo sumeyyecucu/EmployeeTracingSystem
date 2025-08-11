@@ -1,4 +1,5 @@
-﻿using EmployeeTracing.Application.Services;
+﻿using EmployeeTracing.Application.ServiceAbstractions;
+using EmployeeTracing.Application.ServiceAbstractions.Token;
 using EmployeeTracing.Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -9,6 +10,7 @@ public static class ServiceRegistration
     public static IServiceCollection AddInfrastructureServices(this IServiceCollection services)
     {
         services.AddScoped<IUploadService, UploadService>();
+        services.AddScoped<ITokenHandler, TokenHandler>();
 
         return services;
     }
