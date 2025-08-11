@@ -1,11 +1,22 @@
-﻿using EmployeeTracing.Domain.Entities.BaseEntities;
+﻿using System.ComponentModel.DataAnnotations;
+using EmployeeTracing.Domain.Entities.BaseEntities;
 using EmployeeTracing.Domain.Entities.LookupEntities;
 using EmployeeTracing.Domain.Enums;
 
 namespace EmployeeTracing.Domain.Entities;
 
-public class EmployeeEntity : BasePerson
-{
+public class EmployeeEntity : BaseEntity
+{ 
+    public string? NameSurname { get; private set; }
+
+    [DataType(DataType.EmailAddress)]
+    public string? Email { get; private set; }
+
+    [DataType(DataType.PhoneNumber)]
+    public string? Phone { get; private set; }
+
+    public Guid? DepartmentId { get; private set; }
+    public DepartmentEntity? Department { get; private set; }
     public string? Address { get; private set; }
     public Title Title { get; private set; }
     public DateTime? HireDate { get; private set; }
@@ -28,9 +39,12 @@ public class EmployeeEntity : BasePerson
         DateTime? terminationDate,
         bool isStudent, 
         string? university, 
-        string? major) : base(id,nameSurname, email, phone)
+        string? major)
     {
         Id = id;
+        NameSurname = nameSurname;
+        Email = email;
+        Phone = phone;
         Address = address;
         Title = title;
         HireDate = hireDate;
@@ -50,7 +64,8 @@ public class EmployeeEntity : BasePerson
         DateTime? terminationDate,
         bool isStudent,
         string? university,
-        string? major, Guid requestDepartmentId)
+        string? major, 
+        Guid departmentId)
     {
 
         if (hireDate.HasValue && terminationDate.HasValue && terminationDate <= hireDate)
