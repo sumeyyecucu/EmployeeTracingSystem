@@ -22,6 +22,13 @@ public class UserController : ControllerBase
         CreateUserCommandResponse response = await _mediator.Send(request);
         return Ok(response);
     }
+    
+    [HttpPost("[action]")]
+    public async Task<IActionResult> LoginUser([FromBody] LoginUserCommandRequest request)
+    {
+        LoginUserCommandResponse response = await _mediator.Send(request);
+        return Ok(response);
+    }
 
    
 }
