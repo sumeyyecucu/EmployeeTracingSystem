@@ -2,7 +2,7 @@
 
 namespace EmployeeTracing.Application.Repositories.UserRepo;
 
-public interface IUserWriteRepo : IWriteRepo<UserEntity>
+public interface IUserWriteRepo 
 {
     
 }
