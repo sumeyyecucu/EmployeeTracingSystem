@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="MediatR" Version="13.0.0" />
+      <PackageReference Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="11.1.0" />
+      <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.7" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Core\EmployeeTracing.Application\EmployeeTracing.Application.csproj" />
+      <ProjectReference Include="..\..\Infrastructure\EmployeeTracing.Infrastructure\EmployeeTracing.Infrastructure.csproj" />
+      <ProjectReference Include="..\..\Infrastructure\EmployeeTracing.Persistence\EmployeeTracing.Persistence.csproj" />
+    </ItemGroup>
+
+</Project>
