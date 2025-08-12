@@ -1,4 +1,5 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
+using System.Security.Cryptography;
 using System.Text;
 using EmployeeTracing.Application.RequestDtos.Token;
 using EmployeeTracing.Application.ServiceAbstractions.Token;
@@ -32,11 +33,15 @@ public class TokenHandler : ITokenHandler
         );
         JwtSecurityTokenHandler tokenHandler = new();
         token.AccessToken = tokenHandler.WriteToken(securityToken);
+        token.RefreshToken = CreateRefreshToken();
         return token;
     }
 
-    public TokenDto CreateRefreshToken(int minutes)
+    public string CreateRefreshToken()
     {
-        throw new NotImplementedException();
+        byte[] number = new byte[32];
+        using RandomNumberGenerator numberGenerator = RandomNumberGenerator.Create();
+        numberGenerator.GetBytes(number);
+        return Convert.ToBase64String(number);
     }
 }

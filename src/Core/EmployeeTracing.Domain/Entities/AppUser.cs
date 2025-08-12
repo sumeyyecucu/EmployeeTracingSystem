@@ -8,8 +8,8 @@ public class AppUser : IdentityUser<string>
 {
     public string NameSurname { get; set; }
     public bool? State { get; private set; }
-    public string RefreshToken { get; set; }
-    public DateTime RefreshTokenExpirationDate { get; set; }
+    public string? RefreshToken { get; set; }
+    public DateTime? RefreshTokenExpirationDate { get; set; }
     public Guid? RoleId { get; private set; }
     public RoleEntity? Role { get; private set; }
     public Guid? DepartmentId { get; private set; }

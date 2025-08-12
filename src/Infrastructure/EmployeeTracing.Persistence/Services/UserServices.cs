@@ -1,4 +1,5 @@
-﻿using EmployeeTracing.Application.RequestDtos.User;
+﻿using EmployeeTracing.Application.Exceptions;
+using EmployeeTracing.Application.RequestDtos.User;
 using EmployeeTracing.Application.ServiceAbstractions;
 using EmployeeTracing.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
@@ -37,5 +38,17 @@ public class UserServices : IUserServices
         }
 
         return response;
+    }
+
+    public async Task UpdateRefreshToken(string refreshToken, AppUser user,DateTime accessTokenDate,int timeAmountOnAccessToken)
+    {
+        if (user != null)
+        {
+            user.RefreshToken = refreshToken;
+            user.RefreshTokenExpirationDate = accessTokenDate.AddMinutes(timeAmountOnAccessToken);
+            await _userManager.UpdateAsync(user);
+        }
+        else throw new NotFoundUserException();
+
     }
 }
