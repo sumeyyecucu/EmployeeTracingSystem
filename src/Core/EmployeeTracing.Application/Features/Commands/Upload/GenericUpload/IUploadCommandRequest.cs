@@ -1,8 +1,9 @@
 ﻿using System.Text.Json.Serialization;
+using EmployeeTracing.Application.Features.Upload.Commands.GenericUpload;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 
-namespace EmployeeTracing.Application.Features.Upload.Commands.GenericUpload;
+namespace EmployeeTracing.Application.Features.Commands.Upload.GenericUpload;
 
 public interface IUploadCommandRequest : IRequest<UploadCommandResponse>
 {

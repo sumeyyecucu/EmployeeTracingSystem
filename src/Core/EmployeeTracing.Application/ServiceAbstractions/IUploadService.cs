@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 
-namespace EmployeeTracing.Application.Services;
+namespace EmployeeTracing.Application.ServiceAbstractions;
 
 public interface IUploadService
 {
