@@ -3,7 +3,7 @@ using EmployeeTracing.Application.Features.Commands.User.LoginUser;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
-namespace EmployeeTracing.Presentation.Controllers;
+namespace EmployeeTracing.MVC.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
