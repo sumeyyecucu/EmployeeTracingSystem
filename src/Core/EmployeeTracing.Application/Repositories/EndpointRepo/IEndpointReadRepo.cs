@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Repositories.EndpointRepo;
+﻿using EmployeeTracing.Domain.Entities;
 
-public interface IEndpointReadRepo
+namespace EmployeeTracing.Application.Repositories.EndpointRepo;
+
+public interface IEndpointReadRepo :  IReadRepo<EndpointEntity>
 {
     
 }

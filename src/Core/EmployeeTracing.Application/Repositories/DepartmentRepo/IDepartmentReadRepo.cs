@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Repositories.DepartmentRepo;
+﻿using EmployeeTracing.Domain.Entities.LookupEntities;
 
-public interface IDepartmentReadRepo
+namespace EmployeeTracing.Application.Repositories.DepartmentRepo;
+
+public interface IDepartmentReadRepo :  IReadRepo<DepartmentEntity>
 {
     
 }

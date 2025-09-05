@@ -1,7 +1,16 @@
+# build output
 bin/
 obj/
-/packages/
-riderModule.iml
-/_ReSharper.Caches/
-/.idea
-**/Migrations/
+
+# package managers
+node_modules/
+packages/
+
+# IDE
+.idea/
+*.iml
+_ReSharper.Caches/
+
+# wwwroot vendor (LibMan, npm, bootstrap, fontawesome vs.)
+wwwroot/vendor/
+wwr

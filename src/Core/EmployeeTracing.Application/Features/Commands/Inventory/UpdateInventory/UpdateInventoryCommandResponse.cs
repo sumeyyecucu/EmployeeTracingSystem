@@ -2,5 +2,5 @@
 
 public class UpdateInventoryCommandResponse
 {
-    
+    public Guid InventoryId { get; set; }
 }

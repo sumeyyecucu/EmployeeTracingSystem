@@ -2,5 +2,5 @@
 
 public class CreateDebitCommandResponse
 {
-    
+    public Guid Id { get; set; }
 }

@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Features.Queries.Department.GetAllDepartments;
+﻿using MediatR;
 
-public class GetAllDepartmentsQueryRequest
+namespace EmployeeTracing.Application.Features.Queries.Department.GetAllDepartments;
+
+public class GetAllDepartmentsQueryRequest : IRequest<List<GetAllDepartmentsQueryResponse>>
 {
     
 }

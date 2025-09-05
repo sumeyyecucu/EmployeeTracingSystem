@@ -2,5 +2,6 @@
 
 public class GetAllInventoryTypeQueryResponse
 {
-    
+    public Guid InventoryTypeId { get; set; }
+    public string InventoryTypeName { get; set; }
 }

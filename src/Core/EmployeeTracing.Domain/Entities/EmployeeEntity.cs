@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using EmployeeTracing.Domain.Entities.BaseEntities;
 using EmployeeTracing.Domain.Entities.LookupEntities;
 using EmployeeTracing.Domain.Enums;
@@ -19,12 +20,17 @@ public class EmployeeEntity : BaseEntity
     public DepartmentEntity? Department { get; private set; }
     public string? Address { get; private set; }
     public Title Title { get; private set; }
+    [Column(TypeName = "date")]
     public DateTime? HireDate { get; private set; }
+    [Column(TypeName = "date")]
     public DateTime? TerminationDate { get;private set; }
     public bool IsStudent {get; private set;}
+    public bool IsStillWorking {get; private set;}
     public string? University { get; private set; }
     public string? Major { get; private set; }
-    public ICollection<DocumentEntity> Documents { get;  set; } =  new List<DocumentEntity>();
+    public int? Grade { get; private set; }
+    public DateTime? GraduationDate { get; private set; }
+    public ICollection<DocumentEntity>? Documents { get;  set; } =  new List<DocumentEntity>();
     public ICollection<DebitEntity>  Debits { get;  set; }= new List<DebitEntity>();
     public ICollection<LeaveEntity>  Leaves { get; set; }= new List<LeaveEntity>();
 
@@ -38,8 +44,12 @@ public class EmployeeEntity : BaseEntity
         DateTime? hireDate, 
         DateTime? terminationDate,
         bool isStudent, 
+        bool isStillWorking,
         string? university, 
-        string? major)
+        string? major,
+        int? grade,
+        DateTime? graduationDate,
+        Guid? departmentId)
     {
         Id = id;
         NameSurname = nameSurname;
@@ -50,8 +60,12 @@ public class EmployeeEntity : BaseEntity
         HireDate = hireDate;
         TerminationDate = terminationDate;
         IsStudent = isStudent;
+        IsStillWorking = isStillWorking;
         University = university;
         Major = major;
+        Grade = grade;
+        GraduationDate = graduationDate;
+        DepartmentId = departmentId;
     }
 
     public static EmployeeEntity Create(Guid id,
@@ -63,8 +77,11 @@ public class EmployeeEntity : BaseEntity
         DateTime? hireDate,
         DateTime? terminationDate,
         bool isStudent,
+        bool isStillWorking,
         string? university,
-        string? major, 
+        string? major,
+        int? grade,
+        DateTime? graduationDate,
         Guid departmentId)
     {
 
@@ -73,8 +90,39 @@ public class EmployeeEntity : BaseEntity
             throw new ArgumentException("Termination date cannot be before hire date.");
             
         }
-        return new EmployeeEntity(id,nameSurname,email,phone,address,title,hireDate,terminationDate,isStudent,university,major);
+        var employee = new EmployeeEntity(id,nameSurname,email,phone,address,title,hireDate,
+            terminationDate,isStudent,isStillWorking,university,major,grade,graduationDate,departmentId);
+        return employee;
 
-        
+    }
+    public void Update(string nameSurname,
+        string email,
+        string phone,
+        string? address,
+        Title title,
+        DateTime? hireDate,
+        DateTime? terminationDate,
+        bool isStudent,
+        bool isStillWorking,
+        string? university,
+        string? major,
+        int? grade,
+        DateTime? graduationDate,
+        Guid departmentId)
+    {
+        NameSurname = nameSurname;
+        Email = email;
+        Phone = phone;
+        Address = address;
+        Title = title;
+        HireDate = hireDate;
+        TerminationDate = terminationDate;
+        IsStudent = isStudent;
+        IsStillWorking = isStillWorking;
+        University = university;
+        Major = major;
+        Grade = grade;
+        GraduationDate = graduationDate;
+        DepartmentId = departmentId;
     }
 }

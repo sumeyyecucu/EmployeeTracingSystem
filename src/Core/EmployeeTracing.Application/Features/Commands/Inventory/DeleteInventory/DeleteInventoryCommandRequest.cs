@@ -1,6 +1,10 @@
-﻿namespace EmployeeTracing.Application.Features.Commands.Inventory.DeleteInventory;
+﻿using MediatR;
 
-public class DeleteInventoryCommandRequest
+namespace EmployeeTracing.Application.Features.Commands.Inventory.DeleteInventory;
+
+public class DeleteInventoryCommandRequest : IRequest
 {
+    public Guid Id { get; set; }
+   
     
 }

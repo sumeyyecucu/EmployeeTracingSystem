@@ -1,0 +1,43 @@
+﻿<script>
+(() => {
+  // Öğrenci -> Mezuniyet alanı toggle
+  function toggleGraduation() {
+    var isStudent = document.querySelector('input[name="IsStudent"]:checked')?.value === 'true';
+    var grp = document.getElementById('graduationGroup');
+    if (!grp) return;
+
+    if (isStudent) {
+      grp.style.display = 'none';
+      var input = grp.querySelector('input');
+      if (input) input.value = '';
+    } else {
+      grp.style.display = '';
+    }
+  }
+
+  // Hâlâ çalışıyor -> İşten ayrılma alanı disable
+  function toggleTermination() {
+    const chk = document.getElementById('IsStillWorking');
+    const term = document.getElementById('TerminationDate');
+    if (!chk || !term) return;
+
+    if (chk.checked) {
+      term.disabled = true;
+      term.value = '';
+    } else {
+      term.disabled = false;
+    }
+  }
+
+  // İlk yükleme
+  toggleGraduation();
+  toggleTermination();
+
+  // Eventler
+  document.querySelectorAll('input[name="IsStudent"]').forEach(el => {
+    el.addEventListener('change', toggleGraduation);
+  });
+  const stillChk = document.getElementById('IsStillWorking');
+  if (stillChk) stillChk.addEventListener('change', toggleTermination);
+})();
+</script>

@@ -1,6 +1,12 @@
-﻿namespace EmployeeTracing.Persistence.Repositories.DepartmentRepo;
+﻿using EmployeeTracing.Application.Repositories.DepartmentRepo;
+using EmployeeTracing.Domain.Entities.LookupEntities;
+using EmployeeTracing.Persistence.Context;
 
-public class DepartmentWriteRepo
+namespace EmployeeTracing.Persistence.Repositories.DepartmentRepo;
+
+public class DepartmentWriteRepo :  WriteRepo<DepartmentEntity>,IDepartmentWriteRepo 
 {
-    
+    public DepartmentWriteRepo(EmployeeTracingDbContext context) : base(context)
+    {
+    }
 }

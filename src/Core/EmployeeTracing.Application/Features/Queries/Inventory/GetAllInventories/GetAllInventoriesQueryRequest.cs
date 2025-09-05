@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace EmployeeTracing.Application.Features.Queries.Inventory;
+namespace EmployeeTracing.Application.Features.Queries.Inventory.GetAllInventories;
 
 public class GetAllInventoriesQueryRequest : IRequest<List<GetAllInventoriesQueryResponse>>
 {

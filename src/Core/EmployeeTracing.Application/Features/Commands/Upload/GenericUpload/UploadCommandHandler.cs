@@ -1,8 +1,8 @@
-﻿using EmployeeTracing.Application.Features.Commands.Upload.GenericUpload;
+﻿using EmployeeTracing.Application.Features.Upload.Commands.GenericUpload;
 using EmployeeTracing.Application.ServiceAbstractions;
 using MediatR;
 
-namespace EmployeeTracing.Application.Features.Upload.Commands.GenericUpload;
+namespace EmployeeTracing.Application.Features.Commands.Upload.GenericUpload;
 
 public class UploadCommandHandler<T> : IRequestHandler<T, UploadCommandResponse>
     where T : IUploadCommandRequest

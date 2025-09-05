@@ -3,7 +3,7 @@ using MediatR;
 
 namespace EmployeeTracing.Application.Features.Employee.Queries;
 
-public class GetActiveEmployeeQueryRequest : IRequest<List<GetActiveEmployeeQueryResponse>>
+public class GetEmployeeByStatusQueryRequest : IRequest<List<GetEmployeeByStatusQueryResponse>>
 {
     public string Status { get; set; } = "all";
 }

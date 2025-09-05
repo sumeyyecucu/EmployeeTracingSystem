@@ -2,5 +2,5 @@
 
 public class CreateRoleCommandResponse
 {
-    
+    public string Id { get; set; }
 }

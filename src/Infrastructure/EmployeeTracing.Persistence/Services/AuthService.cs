@@ -47,8 +47,6 @@ public class AuthService : IAuthService
 
         throw new UnauthorizedAccessException();
     }
-
-  
     public async Task<TokenDto> LoginRefreshTokenAsync(string refreshToken)
     {
         AppUser user = await _userManager.Users.FirstOrDefaultAsync(u => u.RefreshToken == refreshToken);

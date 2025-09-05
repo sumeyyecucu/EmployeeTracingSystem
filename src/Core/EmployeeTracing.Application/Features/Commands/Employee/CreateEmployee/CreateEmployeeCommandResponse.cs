@@ -2,5 +2,5 @@
 
 public class CreateEmployeeCommandResponse
 {
-    public bool Success { get; set; }
+    public Guid EmployeeId { get; set; }
 }

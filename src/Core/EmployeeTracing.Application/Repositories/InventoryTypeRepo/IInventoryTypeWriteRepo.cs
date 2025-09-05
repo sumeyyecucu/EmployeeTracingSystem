@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Repositories.InventoryTypeRepo;
+﻿using EmployeeTracing.Domain.Entities.LookupEntities;
 
-public interface IInventoryTypeWriteRepo
+namespace EmployeeTracing.Application.Repositories.InventoryTypeRepo;
+
+public interface IInventoryTypeWriteRepo : IWriteRepo<InventoryTypeEntity>
 {
     
 }

@@ -1,8 +1,7 @@
-﻿@* Views/Employees/Index.cshtml *@
+﻿@using Microsoft.Extensions.Primitives
 @model List<EmployeeTracing.Application.Features.Queries.Debit.GetAllDebits.GetAllDebitsQueryResponse>
 @{
-    ViewData["Title"] = "Zimmetler";
-    var selected = (string)(ViewBag.Status ?? "all");
+ViewData["Title"] = "Zimmetler";
 }
 
 <h1 class="h3 mb-3 text-gray-800">Zimmetler</h1>
@@ -11,201 +10,195 @@
     <div class="card-header py-3 d-flex align-items-center">
         <h6 class="m-0 font-weight-bold text-primary">Zimmet Listesi</h6>
 
-        <div class="ml-auto d-flex align-items-center">
-            <form method="get" class="form-inline mb-0 mr-3">   <!-- ← EKLENDİ -->
-                <label class="mr-2 mb-0">Durum:</label>
-                <select name="status" class="form-control form-control-sm" onchange="this.form.submit()">
-                    <option value="all"     selected="@(selected=="all")">Hepsi</option>
-                    <option value="active"  selected="@(selected=="active")">Aktif</option>
-                    <option value="passive" selected="@(selected=="passive")">Ayrılmış</option>
-                </select>
-            </form>
+        <div class="dropdown ml-auto mr-2">
+            <button class="btn btn-outline-secondary btn-sm" data-toggle="dropdown" title="Filtreler">
+                <i class="fas fa-filter"></i>
+            </button>
 
-            <a class="btn btn-primary btn-sm" asp-controller="Employees" asp-action="Create">
-                <i class="fas fa-plus mr-1"></i> Yeni Zimmet
-            </a>
+            <div class="dropdown-menu dropdown-menu-right p-3" style="min-width:280px;">
+                <form id="filterForm">
+                    <div class="form-group mb-2">
+                        <label class="small mb-1 font-weight-bold">Personele göre</label>
+                        <select id="employeeSelect" class="form-control form-control-sm" name="employeeId">
+                            <option value="">Hepsi</option>
+                            @if (ViewBag.EmployeeList != null)
+                            {
+                            foreach (var emp in (IEnumerable<SelectListItem>)ViewBag.EmployeeList)
+                            { 
+                                <option value="@emp.Value" selected="@emp.Selected">@emp.Text</option>
+
+                            }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label class="small mb-1 font-weight-bold d-block">Durum</label>
+
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="chkActive"
+                                   @( (bool)(ViewBag.ActiveChecked ?? true) ? "checked" : null ) />
+                            <label class="custom-control-label" for="chkActive">Aktif</label>
+                        </div>
+
+                        <div class="custom-control custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="chkPassive"
+                                   @( (bool)(ViewBag.PassiveChecked ?? true) ? "checked" : null ) />
+                            <label class="custom-control-label" for="chkPassive">Geri Alınmış</label>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <button type="button" id="btnApply" class="btn btn-primary btn-sm">Uygula</button>
+                        <a class="btn btn-link btn-sm" href="@Url.Action("Index","Debit")">Sıfırla</a>
+                    </div>
+                </form>
+            </div>
         </div>
+
+        <a class="btn btn-primary btn-sm" asp-controller="Debit" asp-action="Create">
+            <i class="fas fa-plus mr-1"></i> Yeni Zimmet
+        </a>
     </div>
 
-
-    
     <div class="card-body">
         <div class="table-responsive">
             <table id="dataTable" class="table table-bordered table-sm table-hover compact-table extra-compact" width="100%" cellspacing="0">
                 <thead>
                 <tr>
                     <th>Teslim Alan Personel</th>
-                    <th>Envanter Modeli</th>
                     <th>Envanter Markası</th>
+                    <th>Envanter Modeli</th>
                     <th>Teslim Alma Tarihi</th>
                     <th>Geri Alınış Tarihi</th>
-                   <th style="width:120px">İşlemler</th>
-                        
+                    <th style="width:120px">İşlemler</th>
                 </tr>
                 </thead>
                 <tbody>
                 @foreach (var e in Model)
                 {
-                    <tr>
-                        <td>@e.EmployeeName</td>
-                        <td>@e.InventoryBrand</td>
-                        <td>@e.InventoryModel</td>
-                        <td>@e.DeliveryDate</td>
-                        <td>@e.RevocationDate</td>
-                        <td class="text-right">
-                            <a class="btn btn-sm btn-info"
-                               asp-controller="Employees"
-                               asp-action="Details">
-                               
-                                <i class="fas fa-eye"></i>
-                            </a>
+                <tr>
+                    <td>@e.EmployeeName</td>
+                    <td>@e.InventoryBrand</td>
+                    <td>@e.InventoryModel</td>
+                    <td>@e.DeliveryDate?.ToString("dd.MM.yyyy")</td>
+                    <td>@e.RevocationDate?.ToString("dd.MM.yyyy")</td>
+                    <td class="text-right">
+                        <a class="btn btn-sm btn-info"
+                           asp-controller="Debit" asp-action="Details" asp-route-id="@e.Id">
+                            <i class="fas fa-eye"></i>
+                        </a>
 
-                            <a class="btn btn-sm btn-warning"
-                               asp-controller="Employees"
-                               asp-action="Edit">
-                              
-                                <i class="fas fa-edit"></i>
-                            </a>
+                        <a class="btn btn-sm btn-warning"
+                           asp-controller="Debit" asp-action="Edit" asp-route-id="@e.Id">
+                            <i class="fas fa-edit"></i>
+                        </a>
 
-                            <a class="btn btn-sm btn-danger btn-open-delete"
-                               href="javascript:void(0);"
-                            >
-                                <i class="fas fa-trash"></i>
-                            </a>
-
-                        </td>
-                    </tr>
+                        <a class="btn btn-sm btn-danger btn-delete"
+                           asp-controller="Debit" asp-action="Delete" data-id="@e.Id">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
                 }
                 </tbody>
             </table>
         </div>
     </div>
-    @Html.AntiForgeryToken()
 
-    
-@section Styles{
-    <!-- DataTables CSS (senin wwwroot yapına göre) -->
+    @* Antiforgery token’ı güvenle almak için görünmez mini form *@
+    <form id="__af" method="post" class="d-none">@Html.AntiForgeryToken()</form>
+
+    @section Styles{
     <link href="~/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" />
-}
+    }
 
-@section Scripts{
-    <!-- DataTables JS -->
+    @section Scripts{
     <script src="~/vendor/datatables/jquery.dataTables.min.js"></script>
     <script src="~/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
         $(function () {
             $('#dataTable').DataTable({
                 pageLength: 10,
                 lengthChange: true,
-                ordering:  true,
+                ordering: true,
                 searching: true,
                 columnDefs: [
-                    { targets: [1,6,7,8], searchable: false }]
+                    { targets: [5], searchable: false, orderable: false } // sadece "İşlemler" pasif
+                ]
             });
         });
     </script>
+
     <script>
-document.addEventListener("DOMContentLoaded", () => {
-    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+        // Filtre uygula: /Debit?employeeId=...&statusActive=1|statusPassive=1
+        (function(){
+            const urlAll = '@Url.Action("Index","Debit")';
+            document.getElementById('btnApply').addEventListener('click', function () {
+                const empId  = document.getElementById('employeeSelect').value;
+                const active = document.getElementById('chkActive').checked;
+                const passiv = document.getElementById('chkPassive').checked;
 
-    document.querySelectorAll(".btn-delete").forEach(btn => {
-        btn.addEventListener("click", async (e) => {
-            e.preventDefault();
+                const params = new URLSearchParams();
+                if (empId) params.set('employeeId', empId);
 
-            const id = btn.getAttribute("data-id");
+                if (active && !passiv) {
+                    params.set('statusActive', '1');
+                } else if (!active && passiv) {
+                    params.set('statusPassive', '1');
+                } // ikisi seçili veya ikisi boş => durum parametresi ekleme (hepsi)
 
-            const result = await Swal.fire({
-                title: "Emin misiniz?",
-                text: "Bu personel silinecek.",
-                icon: "warning",
-                showCancelButton: true,
-                confirmButtonText: "Evet, sil",
-                cancelButtonText: "Vazgeç"
+                const qs = params.toString();
+                window.location.href = urlAll + (qs ? ('?' + qs) : '');
             });
+        })();
+    </script>
 
-            if (!result.isConfirmed) return;
+    <script>
+        // Silme
+        document.addEventListener("DOMContentLoaded", () => {
+            const tokenEl = document.querySelector('#__af input[name="__RequestVerificationToken"]');
+            const token = tokenEl ? tokenEl.value : "";
 
-            try {
-                const res = await fetch('@Url.Action("Delete","Employees")', {
-                    method: "POST",
-                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                    body: new URLSearchParams({
-                        __RequestVerificationToken: token,
-                        Id: id
-                    })
+            document.querySelectorAll(".btn-delete").forEach(btn => {
+                btn.addEventListener("click", async (e) => {
+                    e.preventDefault();
+                    const id = btn.getAttribute("data-id");
+
+                    const result = await Swal.fire({
+                        title: "Emin misiniz?",
+                        text: "Bu zimmet silinecek.",
+                        icon: "warning",
+                        showCancelButton: true,
+                        confirmButtonText: "Evet, sil",
+                        cancelButtonText: "Vazgeç"
+                    });
+                    if (!result.isConfirmed) return;
+
+                    try {
+                        const res = await fetch('@Url.Action("Delete","Debit")', {
+                            method: "POST",
+                            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                            body: new URLSearchParams({
+                                __RequestVerificationToken: token,
+                                Id: id
+                            })
+                        });
+
+                        if (res.ok) {
+                            await Swal.fire("Silindi", "Kayıt başarıyla silindi", "success");
+                            btn.closest("tr").remove();
+                        } else {
+                            const err = await res.json().catch(()=>({message:"Hata oluştu"}));
+                            await Swal.fire("Hata", err.message || "Silme sırasında hata oluştu", "error");
+                        }
+                    } catch {
+                        await Swal.fire("Hata", "Ağ hatası. Tekrar deneyin.", "error");
+                    }
                 });
-
-                if (res.ok) {
-                    await Swal.fire("Silindi", "Kayıt başarıyla silindi", "success");
-                    btn.closest("tr").remove(); // satırı sil
-                } else {
-                    const err = await res.json().catch(()=>({message:"Hata oluştu"}));
-                    await Swal.fire("Hata", err.message || "Silme sırasında hata oluştu", "error");
-                }
-            } catch (ex) {
-                await Swal.fire("Hata", "Ağ hatası. Tekrar deneyin.", "error");
-            }
+            });
         });
-    });
-});
-</script>
-    <script>
-  // Anti-forgery token'ı al
-  function getRequestVerificationToken() {
-    return document.querySelector('input[name="__RequestVerificationToken"]').value;
-  }
-
-  let targetName = "";
-
-  $(document).on('click', '.btn-open-delete', function () {
-      const id = $(this).data('id');      // küçük harf
-      const name = $(this).data('name');  // küçük harf
-
-      targetName = name;
-      $('#empNameSpan').text(name);
-      $('#empIdHidden').val(id);
-
-      $('#confirmInput').val('');
-      $('#btnConfirmDelete').prop('disabled', true);
-
-      $('#confirmDeleteModal').modal('show');
-  });
-
-  // Yazılan ad doğruysa butonu aç
-  $('#confirmInput').on('input', function () {
-    const typed = $(this).val();
-    const ok = typed === targetName; // harf hassas
-    $('#btnConfirmDelete').prop('disabled', !ok);
-  });
-
-  // Sil onayı
-  $('#btnConfirmDelete').on('click', function () {
-      const id = $('#empIdHidden').val();
-      const confirmationName = $('#confirmInput').val();
-
-      $.ajax({
-          url: '/Employees/Delete',
-          type: 'POST',
-          headers: { 'RequestVerificationToken': getRequestVerificationToken() },
-          contentType: 'application/json; charset=utf-8',
-          data: JSON.stringify({
-              id: id,
-              confirmationName: confirmationName // <-- property ismi DTO’dakiyle aynı olmalı
-          }),
-          success: function (res) {
-              $('#confirmDeleteModal').modal('hide');
-              location.reload();
-          },
-          error: function (xhr) {
-              let msg = 'Silme başarısız.';
-              if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
-              alert(msg);
-          }
-      });
-  });
-
     </script>
-
-}
+    }
 </div>

@@ -1,7 +1,8 @@
 ﻿namespace EmployeeTracing.Application.Features.Queries.Debit.GetAllDebits;
 
-public class GetAllDebitsCommandResponse
+public class GetAllDebitsQueryResponse
 {
+    public Guid Id { get; set; }
     public DateTime? DeliveryDate { get;  set; }
     public DateTime? RevocationDate { get; set; }
     public Guid EmployeeId { get;  set; }

@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Features.Commands.Role.DeleteRole;
+﻿using MediatR;
 
-public class DeleteRoleCommandRequest
+namespace EmployeeTracing.Application.Features.Commands.Role.DeleteRole;
+
+public class DeleteRoleCommandRequest : IRequest<Unit>
 {
-    
+    public string Id { get; set; }
 }

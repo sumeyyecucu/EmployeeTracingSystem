@@ -3,7 +3,7 @@ using EmployeeTracing.Domain.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace EmployeeTracing.Application.Features.Queries.Inventory;
+namespace EmployeeTracing.Application.Features.Queries.Inventory.GetAllInventories;
 
 public class GetAllInventoriesQueryHandler :  IRequestHandler<GetAllInventoriesQueryRequest, List<GetAllInventoriesQueryResponse>>
 {
@@ -18,7 +18,8 @@ public class GetAllInventoriesQueryHandler :  IRequestHandler<GetAllInventoriesQ
     {
         IQueryable<InventoryEntity> inventories =  _inventoryReadRepo.GetAll();
         return await inventories.Select(e => new GetAllInventoriesQueryResponse()
-        {
+        { 
+            Id = e.Id,
             Brand = e.Brand,
             Model = e.Model,
             SerialNumber = e.SerialNumber,

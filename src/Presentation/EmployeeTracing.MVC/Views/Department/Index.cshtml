@@ -1,0 +1,270 @@
+﻿@model List<EmployeeTracing.Application.Features.Queries.Department.GetAllDepartments.GetAllDepartmentsQueryResponse>
+@{
+ViewData["Title"] = "Departmanlar";
+}
+
+<div class="card shadow mb-4">
+  <div class="card-header py-3 d-flex align-items-center">
+    <h6 class="m-0 font-weight-bold text-primary">Departmanlar</h6>
+    <button id="btn-show-add" class="btn btn-primary btn-sm ml-auto">
+      <i class="fas fa-plus mr-1"></i> Ekle
+    </button>
+  </div>
+
+  <div class="card-body">
+    @Html.AntiForgeryToken()
+
+    <div class="table-responsive">
+      <table class="table table-bordered mb-3" id="types-table">
+        <thead>
+        <tr>
+          <th style="width: 60px;">#</th>
+          <th>Tür Adı</th>
+          <th style="width: 60px;">Sil</th>
+        </tr>
+        </thead>
+        <tbody>
+        @if (Model.Any())
+        {
+        var i = 1;
+        foreach (var t in Model)
+        {
+        <tr data-id="@t.DepartmentId">
+          <td>@i</td>
+          <td class="type-name">@t.DepartmentName</td>
+          <td class="text-center">
+            <button class="btn btn-danger btn-sm btn-delete" title="Sil">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+        i++;
+        }
+        }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Inline ekleme alanı -->
+    <div id="add-row" class="card p-3" style="display:none;">
+      <div class="form-inline">
+        <label class="sr-only" for="typeName">Tür Adı</label>
+        <input id="typeName" class="form-control mr-2" placeholder="Örn: Laptop, Monitör" />
+        <button id="btn-save" type="button" class="btn btn-success mr-2">
+          <i class="fas fa-check mr-1"></i> Kaydet
+        </button>
+        <button id="btn-cancel" type="button" class="btn btn-secondary">İptal</button>
+      </div>
+      <small id="add-error" class="text-danger d-block mt-2" style="display:none;"></small>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+<!-- SweetAlert2 (eğer layout'a ekli değilse bu satırı bırak) -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- DataTables (layout'ta yoksa ekleyin)
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+-->
+
+<script>
+  (function () {
+    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+    const dt = $('#types-table').DataTable({
+      columnDefs: [
+        { targets: 2, className: 'text-center' }  // 3. sütun (Sil butonu) ortalı
+      ],
+      language: { emptyTable: 'Henüz kayıt yok.' },
+      paging: false,
+      searching: false,
+      info: false
+    });
+
+
+    // # kolonunu sırala (sayfa ilk açılış)
+    renumber();
+
+    // UI refs
+    const addRow   = document.getElementById('add-row');
+    const btnShow  = document.getElementById('btn-show-add');
+    const btnSave  = document.getElementById('btn-save');
+    const btnCancel= document.getElementById('btn-cancel');
+    const input    = document.getElementById('typeName');
+    const errorElm = document.getElementById('add-error');
+
+    btnShow.addEventListener('click', () => {
+      addRow.style.display = 'block';
+      input.value = '';
+      hideError();
+      input.focus();
+    });
+
+    btnCancel.addEventListener('click', () => {
+      addRow.style.display = 'none';
+      hideError();
+    });
+
+    // KAYDET
+    btnSave.addEventListener('click', async () => {
+      const name = (input.value || '').trim();
+      if (!name) { showError('İsim boş olamaz.'); return; }
+
+      // İstemci tarafı kopya kontrolü (case-insensitive)
+      if (nameExists(name)) {
+        showError('Bu isim zaten mevcut. Lütfen farklı bir ad girin.');
+        return;
+      }
+
+      // butonu devre dışı bırak (çift tıklama önleme)
+      btnSave.disabled = true;
+
+      try {
+        const res = await fetch('@Url.Action("Create", "Department")', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            __RequestVerificationToken: token,
+            Name: name
+          })
+        });
+
+        // JSON her durumda message içeriyor
+        const payload = await res.json().catch(() => ({}));
+        const msg = payload?.message || 'İşlem tamamlandı.';
+
+        if (res.status === 409) {          // duplicate
+          showError(msg || 'Bu isim zaten kayıtlı.');
+          return;
+        }
+        if (res.status === 400) {          // form geçersiz
+          showError(msg || 'Form geçersiz.');
+          return;
+        }
+        if (!res.ok) {                     // 5xx vs.
+          showError(msg || 'Beklenmeyen bir hata.');
+          return;
+        }
+
+        // Başarılı: controller { id } dönüyor, name UI'dan alınacak
+        const newId = payload.id;
+        if (!newId) {
+          // Güvenlik için id gelmezse kullanıcıyı bilgilendir
+          showError('Beklenmeyen yanıt: ID bulunamadı.');
+          return;
+        }
+
+        appendRow(newId, name);
+        addRow.style.display = 'none';
+        hideError();
+
+        // İstersen küçük toast:
+        await Swal.fire({
+          title: 'Eklendi',
+          text: msg || 'Kayıt oluşturuldu.',
+          icon: 'success',
+          timer: 1200,
+          showConfirmButton: false
+        });
+
+      } catch {
+        showError('Ağ hatası. Tekrar deneyin.');
+      } finally {
+        btnSave.disabled = false;
+      }
+    });
+
+    // === yardımcı: tabloda aynı isim var mı? ===
+    function nameExists(val) {
+      const target = (val || '').trim().toLocaleLowerCase('tr-TR');
+      let exists = false;
+      dt.column(1).nodes().each((cell) => {
+        const cellText = (cell.textContent || '').trim().toLocaleLowerCase('tr-TR');
+        if (cellText === target) exists = true;
+      });
+      return exists;
+    }
+
+    // SİL (delegation)
+    $('#types-table').on('click', '.btn-delete', async function () {
+      const tr = $(this).closest('tr')[0];
+      const id = tr.getAttribute('data-id');
+      const ask = await Swal.fire({
+        title: 'Emin misiniz?',
+        text: 'Bu departman silinecek.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Evet, sil',
+        cancelButtonText: 'Vazgeç'
+      });
+      if (!ask.isConfirmed) return;
+
+      try {
+        const res = await fetch('@Url.Action("Delete", "Department")', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            __RequestVerificationToken: token,
+            DepartmentId: id
+          })
+        });
+
+        if (!res.ok) {
+          const err = await res.json().catch(()=>({message:'Silme sırasında hata oluştu'}));
+          const msg = res.status === 409
+            ? (err.message || 'Bu tür kullanımda olduğu için silinemez.')
+            : (err.message || 'Silinemedi.');
+          await Swal.fire('Hata', msg, 'error');
+          return;
+        }
+
+        // Başarılı -> DataTables üzerinden kaldır
+        dt.row(tr).remove().draw(false);
+        renumber();
+
+        await Swal.fire({
+          title: 'Silindi',
+          text: 'Kayıt başarıyla silindi.',
+          icon: 'success',
+          timer: 1200,
+          showConfirmButton: false
+        });
+      } catch {
+        await Swal.fire('Hata', 'Ağ hatası. Tekrar deneyin.', 'error');
+      }
+    });
+
+    // ---- helpers ----
+    function appendRow(id, name) {
+      const node = dt.row.add([
+        dt.rows().count() + 1,
+        name,
+        `<button class="btn btn-danger btn-sm btn-delete" title="Sil">
+           <i class="fas fa-trash"></i>
+         </button>`
+      ]).draw(false).node();
+
+      node.setAttribute('data-id', id);
+      renumber();
+    }
+
+    function renumber() {
+      dt.column(0).nodes().each((cell, i) => cell.innerHTML = i + 1);
+    }
+
+    function showError(msg) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Hata',
+          text: msg,
+          confirmButtonText: 'Tamam'
+        });
+        }
+    
+    function hideError() {
+      
+    }
+  })();
+</script>
+}

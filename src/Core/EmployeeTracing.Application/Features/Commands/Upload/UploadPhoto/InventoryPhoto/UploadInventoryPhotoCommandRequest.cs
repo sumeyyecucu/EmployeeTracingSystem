@@ -1,19 +1,15 @@
-﻿using System.Text.Json.Serialization;
-using EmployeeTracing.Application.Features.Commands.Upload.GenericUpload;
-using EmployeeTracing.Application.Features.Upload.Commands.GenericUpload;
-using EmployeeTracing.Application.Repositories;
+﻿using EmployeeTracing.Application.Features.Commands.Upload.GenericUpload;
 using EmployeeTracing.Application.Repositories.InventoryRepo;
 using EmployeeTracing.Application.Repositories.PhotoRepo;
 using EmployeeTracing.Domain.Entities.LookupEntities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace EmployeeTracing.Application.Features.Upload.Commands.UploadPhoto.InventoryPhoto;
+namespace EmployeeTracing.Application.Features.Commands.Upload.UploadPhoto.InventoryPhoto;
 
 public class UploadInventoryPhotoCommandRequest : IUploadCommandRequest
 {
     public Guid InventoryId { get; set; }
-    public string Title { get; set; }
     public  IEnumerable<IFormFile> Files { get; set; }
     public string Folder => "InventoryPhotos";
     public  List<string> AllowedExtensions => new() { ".jpg", ".jpeg", ".png" };

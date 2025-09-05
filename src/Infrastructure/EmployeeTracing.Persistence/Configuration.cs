@@ -9,7 +9,7 @@ public static class Configuration
         get
         {
             var configurationManager = new ConfigurationManager();
-            configurationManager.SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "../../Presentation/EmployeeTracing.Presentation"));
+            configurationManager.SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "../../Presentation/EmployeeTracing.MVC"));
             Console.WriteLine("Directory" +Directory.GetCurrentDirectory());
             configurationManager.AddJsonFile("appsettings.json");
             return configurationManager.GetConnectionString("PostgreSQL")

@@ -18,4 +18,20 @@
       <ProjectReference Include="..\..\Infrastructure\EmployeeTracing.Persistence\EmployeeTracing.Persistence.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Folder Include="wwwroot\InventoryPhotos\" />
+      <Folder Include="wwwroot\uploads\inventory\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\inventory\17359048-330f-4f6f-ac0a-7987c1bff433\3085fbc2-b14b-4cdc-bbc9-487a5403271f.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\inventory\17359048-330f-4f6f-ac0a-7987c1bff433\383046ff-c7fc-4ca2-a059-b1b47fc79826.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\inventory\17359048-330f-4f6f-ac0a-7987c1bff433\6b0c14cb-e903-445a-9147-aec0923c9e74.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\inventory\17359048-330f-4f6f-ac0a-7987c1bff433\803aa504-db8e-4181-9622-28bf3649b0a3.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\inventory\17359048-330f-4f6f-ac0a-7987c1bff433\89e38cc4-3e2c-4d1b-98ce-9aa26ae61425.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\inventory\17359048-330f-4f6f-ac0a-7987c1bff433\8d3a8cb7-174b-433c-be91-008f4b57a244.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\inventory\17359048-330f-4f6f-ac0a-7987c1bff433\9469afc9-48e1-4df8-a0ee-ab8a18392aea.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\uploads\inventory\17359048-330f-4f6f-ac0a-7987c1bff433\f0ea9d4f-15ab-470e-9f36-066594141cba.png" />
+    </ItemGroup>
+
 </Project>

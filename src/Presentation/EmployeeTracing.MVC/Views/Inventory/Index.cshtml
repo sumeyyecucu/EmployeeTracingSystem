@@ -1,0 +1,205 @@
+﻿@* Views/Employees/Index.cshtml *@
+@model List<EmployeeTracing.Application.Features.Queries.Inventory.GetAllInventories.GetAllInventoriesQueryResponse>
+@{
+    ViewData["Title"] = "Envanterler";
+    
+}
+
+<h1 class="h3 mb-3 text-gray-800">Envanterler</h1>
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary mb-0">Envanter Listesi</h6>
+        <div class="d-inline-block">
+            <a class="btn btn-primary btn-sm" asp-controller="InventoryType" asp-action="Create">
+                <i class="fas fa-plus"></i> Envanter Türü Ekle
+            </a>
+            <a class="btn btn-primary btn-sm" asp-controller="Inventory" asp-action="Create">
+                <i class="fas fa-plus mr-1"></i> Envanter Ekle
+            </a>
+        </div>
+
+    
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="dataTable" class="table table-bordered table-sm table-hover compact-table extra-compact" width="100%" cellspacing="0">
+                <thead>
+                <tr>
+                    <th>Marka</th>
+                    <th>Model</th>
+                    <th>Seri No</th>
+                    <th>Durum</th>
+                    <th>Envanter Tipi</th>
+                    <th style="width:120px">İşlemler</th>
+                        
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td>@e.Brand</td>
+                        <td>@e.Model</td>
+                        <td>@e.SerialNumber</td>
+                        <td>@e.State</td>
+                        <td>@e.InventoryTypeName</td>
+                        <td class="text-right">
+                            <a class="btn btn-sm btn-info"   asp-controller="Inventory" asp-action="Details" asp-route-id="@e.Id"><i class="fas fa-eye"></i></a>
+                            <a class="btn btn-sm btn-warning btn-edit" asp-controller="Inventory" asp-action="Edit" asp-route-id="@e.Id"><i class="fas fa-edit"></i></a>
+                            <a class="btn btn-sm btn-danger btn-delete" asp-controller="Inventory"  asp-action="Delete" 
+                               data-id="@e.Id">
+                                <i class="fas fa-trash"></i>
+                            </a>
+
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+            <div class="modal fade" id="invModal" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title"><i class="fas fa-edit mr-2"></i> Envanter Güncelle</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Kapat">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body p-3">
+                            <div class="text-center text-muted py-5">Form yükleniyor...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+@section Styles{
+    <!-- DataTables CSS (senin wwwroot yapına göre) -->
+    <link href="~/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" />
+}
+
+@section Scripts{
+    <!-- DataTables JS -->
+    <script src="~/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        $(function () {
+            $('#dataTable').DataTable({
+                pageLength: 10,
+                lengthChange: true,
+                ordering:  true,
+                searching: true,
+                columnDefs: [
+                    { targets: [1,6,7,8], searchable: false }]
+            });
+        });
+    </script>
+    <form id="__af" method="post">@Html.AntiForgeryToken()</form>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const tokenEl = document.querySelector('#__af input[name="__RequestVerificationToken"]');
+            const token = tokenEl ? tokenEl.value : "";
+
+
+    document.querySelectorAll(".btn-delete").forEach(btn => {
+        btn.addEventListener("click", async (e) => {
+            e.preventDefault();
+
+            const id = btn.getAttribute("data-id");
+
+            const result = await Swal.fire({
+                title: "Emin misiniz?",
+                text: "Bu envanter silinecek.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Evet, sil",
+                cancelButtonText: "Vazgeç"
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const res = await fetch('@Url.Action("Delete","Inventory")', {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: new URLSearchParams({
+                        __RequestVerificationToken: token,
+                        Id: id
+                    })
+                });
+
+                if (res.ok) {
+                    await Swal.fire("Silindi", "Kayıt başarıyla silindi", "success");
+                    btn.closest("tr").remove(); // satırı sil
+                } else {
+                    const err = await res.json().catch(()=>({message:"Hata oluştu"}));
+                    await Swal.fire("Hata", err.message || "Silme sırasında hata oluştu", "error");
+                }
+            } catch (ex) {
+                await Swal.fire("Hata", "Ağ hatası. Tekrar deneyin.", "error");
+            }
+        });
+    });
+});
+</script>
+    <script>
+(function(){
+  // Güncelle butonuna tıklayınca formu partial olarak çek
+  $(document).on('click', '.btn-edit', function(){
+    const id = $(this).data('id');
+    const $modal = $('#invModal');
+    const body = $modal.find('.modal-body');
+
+    body.html('<div class="text-center text-muted py-5">Form yükleniyor...</div>');
+    $modal.modal('show');
+
+    // GET /Inventory/Edit/{id} -> PartialView("_Form", model)
+    $.get('@Url.Action("Edit", "Inventory")', { id })
+      .done(function(html){
+        body.html(html);
+
+        // Partial içindeki formu AJAX ile gönder
+        const $form = body.find('#invForm');
+        $form.on('submit', function(e){
+          e.preventDefault();
+
+          const formData = $form.serialize();
+          const action = $form.attr('action'); // /Inventory/Edit
+
+          $.post(action, formData)
+            .done(function(resp){
+              // Backend 200/OK veya 204 dönebilir; mesaja göre toast göster
+              Swal.fire({
+                icon: 'success',
+                title: 'Güncellendi',
+                text: (resp && resp.message) || 'Kayıt başarıyla güncellendi.',
+                timer: 1200,
+                showConfirmButton: false
+              });
+
+              // İki seçenek:
+              // 1) Tüm sayfayı yenile:
+              location.reload();
+
+              // 2) Ya da sadece satırı güncellemek istersen burada tablo satırını elinle güncelle.
+            })
+            .fail(async function(xhr){
+              let msg = 'Beklenmeyen bir hata.';
+              try { msg = (xhr.responseJSON && xhr.responseJSON.message) || msg; } catch(e){}
+              await Swal.fire({ icon: 'error', title: 'Hata', text: msg });
+            });
+        });
+      })
+      .fail(function(){
+        body.html('<div class="text-danger">Form yüklenemedi.</div>');
+      });
+  });
+})();
+</script>
+}
+</div>

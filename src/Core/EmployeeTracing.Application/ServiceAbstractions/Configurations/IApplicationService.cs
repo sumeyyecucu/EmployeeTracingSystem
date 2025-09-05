@@ -4,5 +4,5 @@ namespace EmployeeTracing.Application.ServiceAbstractions.Configurations;
 
 public interface IApplicationService
 {
-    List<MenuDto> GetAuthorizeDefinitionEndpoint();
+    List<MenuDto> GetAuthorizeDefinitionEndpoint(Type type);
 }

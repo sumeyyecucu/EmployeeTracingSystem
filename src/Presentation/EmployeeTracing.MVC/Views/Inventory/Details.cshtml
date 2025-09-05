@@ -1,0 +1,130 @@
+﻿@using EmployeeTracing.Domain.Entities
+@model EmployeeTracing.Application.Features.Queries.Inventory.GetInventoryById.GetInventoryByIdQueryResponse
+
+<div class="card shadow mb-4">
+  <div class="card-header py-3 d-flex align-items-center">
+    <h6 class="m-0 font-weight-bold text-primary">Envanter Detayı</h6>
+    <div class="ml-auto">
+      <a asp-controller="Inventory" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-primary">
+        <i class="fas fa-edit mr-1"></i>Düzenle
+      </a>
+      <a asp-controller="Inventory" asp-action="Index" class="btn btn-sm btn-secondary">
+        <i class="fas fa-arrow-left mr-1"></i>Geri
+      </a>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="row">
+      <!-- SOL: Bilgiler -->
+      <div class="col-lg-6 mb-4">
+        <div class="table-responsive">
+          <table class="table table-borderless table-sm mb-0">
+            <tbody>
+              <tr>
+                <th class="text-muted" style="width: 180px;">ID</th>
+                <td class="font-weight-semibold">@Model.Id</td>
+              </tr>
+              <tr>
+                <th class="text-muted">Marka</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Brand) ? "-" : Model.Brand)</td>
+              </tr>
+              <tr>
+                <th class="text-muted">Model</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Model) ? "-" : Model.Model)</td>
+              </tr>
+              <tr>
+                <th class="text-muted">Seri Numarası</th>
+                <td>@Model.SerialNumber</td>
+              </tr>
+              <tr>
+                <th class="text-muted">Durum</th>
+                <td>
+                  @{
+                      // State rozet rengi eşlemesi
+                      var badge = "badge-light";
+                      switch (Model.State)
+                      {
+                          case State.BrandNew:      badge = "badge-success"; break;
+                          case State.Used:          badge = "badge-primary"; break;
+                          
+                      }
+                  }
+                  <span class="badge @badge">@Model.State</span>
+                </td>
+              </tr>
+              <tr>
+                <th class="text-muted">Inventory Type</th>
+                <td>@Model.InventoryType</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SAĞ: Fotoğraflar -->
+      <div class="col-lg-6">
+        <label class="text-muted d-block mb-2">Fotoğraflar</label>
+        
+        @if (Model.PhotoDtos != null && Model.PhotoDtos.Any())
+        {
+          var carouselId = $"invCarousel_{Model.Id}";
+          <div id="@carouselId" class="carousel slide mb-3" data-ride="carousel">
+            <div class="carousel-inner rounded shadow-sm">
+              @{
+                var index = 0;
+                foreach (var photo in Model.PhotoDtos)
+                {
+                  var active = index == 0 ? "active" : "";
+                  <div class="carousel-item @active">
+                    <img src="@photo.Url" 
+                         class="d-block w-100" 
+                         alt="inventory photo @(index+1)" 
+                         style="object-fit:cover; max-height:360px;">
+                  </div>;
+                  index++;
+                }
+              }
+            </div>
+
+            <!-- Kontroller (opsiyonel) -->
+            <a class="carousel-control-prev" href="#@carouselId" role="button" data-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="sr-only">Önceki</span>
+            </a>
+            <a class="carousel-control-next" href="#@carouselId" role="button" data-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="sr-only">Sonraki</span>
+            </a>
+          </div>
+        
+
+
+        <!-- Thumbnail şeridi -->
+        <div class="d-flex flex-wrap">
+          @{
+            var thumbIndex = 0;
+            foreach (var photo in Model.PhotoDtos)
+            {
+              <a href="#" class="mr-2 mb-2" data-target="#@carouselId" data-slide-to="@thumbIndex">
+                <img src="@photo.Url" 
+                     class="rounded border" 
+                     alt="thumb @(thumbIndex+1)"
+                     style="width:76px;height:76px;object-fit:cover;">
+              </a>;
+              thumbIndex++;
+            }
+          }
+        </div>
+ 
+        }
+        else
+        {
+            <div class="border rounded d-flex align-items-center justify-content-center p-5 text-muted">
+              <i class="far fa-image fa-2x mr-2"></i> Fotoğraf bulunmuyor
+            </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

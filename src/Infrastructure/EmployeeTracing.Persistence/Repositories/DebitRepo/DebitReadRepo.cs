@@ -14,13 +14,14 @@ public class DebitReadRepo : ReadRepo<DebitEntity> , IDebitReadRepo
         _context = context;
     }
 
-    public IQueryable<DebitEntity> GetWhere(Expression<Func<DebitEntity, bool>> method)
+    public async Task<DebitEntity?> GetWithIncludeAsync(Guid id)
     {
-        return _context.Set<DebitEntity>()
-            .Where(method)
+        return await _context.Set<DebitEntity>()
             .Include(x => x.Inventory)
             .ThenInclude(x => x.InventoryType)
-            .Include(x => x.Employee);
+            .Include(x => x.Photos)
+            .Include(x => x.Employee)
+            .FirstOrDefaultAsync(x=>x.Id==id);
 
 
     }

@@ -1,4 +1,4 @@
-@model EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory.UpdateInventoryCommandRequest
+﻿@model EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory.UpdateInventoryCommandRequest
 @{
   ViewData["Title"] = "Envanter Düzenle";
 }
@@ -13,11 +13,11 @@
   <div class="card-body">
     @await Html.PartialAsync("_Form", Model)
   </div>
-  
 </div>
 
 @section Scripts{
-  <partial name="_ValidationScriptsPartial"/>
+  <partial name="_ValidationScriptsPartial" />
+  @await Html.PartialAsync("_FormScripts", Model)
 }
 
 

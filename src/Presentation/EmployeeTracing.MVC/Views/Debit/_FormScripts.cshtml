@@ -37,7 +37,7 @@
 
     // ---- Edit preload (server’dan camelCase JSON veriyorsun)
     const existing = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-    Model?.ExistingPhotos ?? new List<EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory.InventoryPhotoDto>(),
+    Model?.ExistingPhotos ?? new List<EmployeeTracing.Application.Features.Commands.Debit.UpdateDebit.UpdateDebitCommandRequest>(),
     new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }
     ));
     existing.forEach(p => {

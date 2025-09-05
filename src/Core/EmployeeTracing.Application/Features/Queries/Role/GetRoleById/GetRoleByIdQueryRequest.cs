@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Features.Queries.Role.GetRoleById;
+﻿using MediatR;
 
-public class GetRoleByIdQueryRequest
+namespace EmployeeTracing.Application.Features.Queries.Role.GetRoleById;
+
+public class GetRoleByIdQueryRequest : IRequest<GetRoleByIdQueryResponse>
 {
-    
+    public string RoleId { get; set; }
 }

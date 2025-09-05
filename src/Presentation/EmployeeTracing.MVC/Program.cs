@@ -1,13 +1,23 @@
 using System.Text;
 using EmployeeTracing.Application;
+using EmployeeTracing.Application.Features.Commands.Employee.CreateEmployee;
 using EmployeeTracing.Infrastructure;
 using EmployeeTracing.Persistence;
+using EmployeeTracing.Persistence.Context;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddValidatorsFromAssemblyContaining<CreateEmployeeCommandValidator>();
+
+// Eğer pipeline’da otomatik çalışmasını istersen:
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddFluentValidationClientsideAdapters();
 builder.Services.AddAuthentication()
     .AddJwtBearer("Admin", options =>
         options.TokenValidationParameters = new()
@@ -30,16 +40,21 @@ builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices();
 
 var app = builder.Build();
-
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<EmployeeTracingDbContext>();
+    await db.Database.MigrateAsync();         
+    
+}
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHttpsRedirection();
     app.UseHsts();
 }
+app.UseStaticFiles();
 
-app.UseHttpsRedirection();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -48,7 +63,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
         name: "default",
-        pattern: "{controller=Home}/{action=Index}/{id?}")
+        pattern: "{controller=User}/{action=LoginUser}/{id?}")
     .WithStaticAssets();
 
 

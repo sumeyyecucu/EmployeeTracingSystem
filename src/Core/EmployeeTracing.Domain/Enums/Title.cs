@@ -1,18 +1,23 @@
-﻿namespace EmployeeTracing.Domain.Enums;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace EmployeeTracing.Domain.Enums;
 
 public enum Title
 {
+    [Display(Name ="Stajyer")]
     Intern,
-    Employee,
-    SeniorEmployee,
+    [Display(Name ="Junior Geliştirici")]
+    JuniorDeveloper,
+    [Display(Name ="Senior Geliştirici")]
+    SeniorDeveloper,
+    [Display(Name ="Takım Lideri")]
     TeamLeader,
-    Supervisor,
+    [Display(Name ="Ürün Yöneticisi")]
+    ProductManager,
+    [Display(Name ="Yönetici")]
     Manager,
-    SeniorManager,
-    Director,
-    GeneralManager,
-    VicePresident,
-    Ceo,
-    Cto,
-    Cfo,
+    [Display(Name ="Co-Founder")]
+    Co_Founder,
+    CEO
+    
 }

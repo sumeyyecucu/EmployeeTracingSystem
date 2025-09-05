@@ -1,6 +1,12 @@
-﻿namespace EmployeeTracing.Persistence.Repositories.EndpointRepo;
+﻿using EmployeeTracing.Application.Repositories.EndpointRepo;
+using EmployeeTracing.Domain.Entities;
+using EmployeeTracing.Persistence.Context;
 
-public class EndpointWriteRepo
+namespace EmployeeTracing.Persistence.Repositories.EndpointRepo;
+
+public class EndpointWriteRepo : WriteRepo<EndpointEntity>, IEndpointWriteRepo
 {
-    
+    public EndpointWriteRepo(EmployeeTracingDbContext context) : base(context)
+    {
+    }
 }

@@ -2,5 +2,6 @@
 
 public class GetRolesToEndpointResponse
 {
+    public List<string>? Roles { get; set; }
     
 }

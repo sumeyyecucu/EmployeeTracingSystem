@@ -1,6 +1,10 @@
 ﻿namespace EmployeeTracing.Domain.Enums;
 
-public class ActionType
+public enum ActionType
 {
+    Reading,
+    Writing,
+    Updating,
+    Deleting
     
 }

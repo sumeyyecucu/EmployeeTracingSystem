@@ -1,0 +1,146 @@
+﻿
+@using EmployeeTracing.Domain.Enums
+@using static EmployeeTracing.Domain.Enums.Title
+@model EmployeeTracing.Application.Features.Commands.Employee.UpdateEmployee.UpdateEmployeeCommandRequest
+@{
+  // Create'te Id boş/Guid.Empty olur, Edit'te dolu gelir.
+  var isEdit = Model != null && Model.Id != Guid.Empty;
+}
+
+<form id="invForm"
+      method="post"
+      enctype="multipart/form-data"
+      action="@(isEdit ? Url.Action("Edit","Employees") : Url.Action("Create","Employees"))">
+  @Html.AntiForgeryToken()
+  <input type="hidden" asp-for="Id" />
+
+  <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+  <!-- İsim / Email -->
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="NameSurname">İsim Soyisim</label>
+      <input asp-for="NameSurname" class="form-control" placeholder="Örn: Ali Kaya" />
+      <span class="text-danger" asp-validation-for="NameSurname"></span>
+    </div>
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="Email">Email</label>
+      <input asp-for="Email" class="form-control" placeholder="ali@ornek.com" />
+      <span class="text-danger" asp-validation-for="Email"></span>
+    </div>
+  </div>
+
+  <!-- Telefon / Adres -->
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="Phone">Telefon</label>
+      <input asp-for="Phone" type="tel" class="form-control" placeholder="05xx xxx xx xx" />
+      <span class="text-danger" asp-validation-for="Phone"></span>
+    </div>
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="Address">Adres</label>
+      <input asp-for="Address" class="form-control" placeholder="Adres" />
+      <span class="text-danger" asp-validation-for="Address"></span>
+    </div>
+  </div>
+
+  <!-- Birim / Title -->
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="DepartmentId">Departman</label>
+      <select asp-for="DepartmentId" class="form-control"
+              asp-items="ViewBag.Departments"></select>
+      <span class="text-danger" asp-validation-for="DepartmentId"></span>
+    </div>
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="Title"></label>
+      <select asp-for="Title" class="form-control" asp-items="Html.GetEnumSelectList<Title>()">
+        <option value="">Seçiniz</option>
+      </select>
+      <span class="text-danger" asp-validation-for="Title"></span>
+    </div>
+  </div>
+
+  <!-- Tarihler + Hâlâ çalışıyor -->
+  <div class="form-row">
+    <div class="form-group col-md-5 mb-3">
+      <label asp-for="HireDate">İşe Alınma</label>
+      <input asp-for="HireDate" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}" />
+      <span class="text-danger" asp-validation-for="HireDate"></span>
+    </div>
+    <div class="form-group col-md-5 mb-3">
+      <label asp-for="TerminationDate">İşten Ayrılma</label>
+      <input asp-for="TerminationDate" type="date" class="form-control" id="TerminationDate" asp-format="{0:yyyy-MM-dd}" />
+      <span class="text-danger" asp-validation-for="TerminationDate"></span>
+    </div>
+    <div class="form-group col-md-2 mb-3 d-flex align-items-center justify-content-center">
+      <div class="form-check mb-0">
+        <input asp-for="IsStillWorking" class="form-check-input" id="IsStillWorking" />
+        <label class="form-check-label" for="IsStillWorking">Hâlâ çalışıyor</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Üniversite / Bölüm / Sınıf -->
+  <div class="form-row align-items-center">
+    <div class="form-group col-md-5 mb-3">
+      <label asp-for="University">Üniversite</label>
+      <input asp-for="University" class="form-control" placeholder="Örn: Boğaziçi Üni." />
+      <span class="text-danger" asp-validation-for="University"></span>
+    </div>
+    <div class="form-group col-md-4 mb-3">
+      <label asp-for="Major">Bölüm</label>
+      <input asp-for="Major" class="form-control" placeholder="Örn: Bilgisayar Müh." />
+      <span class="text-danger" asp-validation-for="Major"></span>
+    </div>
+    <div class="form-group col-md-3 mb-3">
+      <label asp-for="Grade">Sınıf</label>
+      <select asp-for="Grade" class="form-control">
+        <option value="">Seçiniz</option>
+        <option value="Hazırlık">Hazırlık</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+      <span class="text-danger" asp-validation-for="Grade"></span>
+    </div>
+  </div>
+
+  <!-- Öğrenci mi / Mezuniyet -->
+  <div class="form-row">
+    <div class="form-group col-md-4 mb-3">
+      <label class="d-block">Öğrenci misiniz?</label>
+      <div class="custom-control custom-radio custom-control-inline">
+        <input type="radio" id="IsStudentTrue" name="IsStudent" value="true"
+               class="custom-control-input" @(Model.IsStudent ? "checked" : "")>
+        <label class="custom-control-label" for="IsStudentTrue">Evet</label>
+      </div>
+      <div class="custom-control custom-radio custom-control-inline">
+        <input type="radio" id="IsStudentFalse" name="IsStudent" value="false"
+               class="custom-control-input" @(!Model.IsStudent ? "checked" : "")>
+        <label class="custom-control-label" for="IsStudentFalse">Hayır</label>
+      </div>
+      <span class="text-danger" asp-validation-for="IsStudent"></span>
+    </div>
+
+    <div class="form-group col-md-3 mb-3" id="graduationGroup">
+      <label asp-for="GraduationDate">Mezuniyet Tarihi</label>
+      <input asp-for="GraduationDate" type="date" class="form-control" />
+      <span class="text-danger" asp-validation-for="GraduationDate"></span>
+    </div>
+  </div>
+
+  <!-- Butonlar -->
+  <div class="d-flex justify-content-end">
+    <a asp-action="Index" class="btn btn-secondary mr-2">Vazgeç</a>
+    <button type="submit" class="btn btn-primary">
+      <i class="fas fa-save mr-1"></i> Kaydet
+    </button>
+  </div>
+</form>
+
+
+

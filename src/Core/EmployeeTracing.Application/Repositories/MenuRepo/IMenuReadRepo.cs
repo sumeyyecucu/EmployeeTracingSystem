@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Repositories.MenuRepo;
+﻿using EmployeeTracing.Domain.Entities;
 
-public class IMenuReadRepo
+namespace EmployeeTracing.Application.Repositories.MenuRepo;
+
+public interface IMenuReadRepo : IReadRepo<MenuEntity>
 {
     
 }

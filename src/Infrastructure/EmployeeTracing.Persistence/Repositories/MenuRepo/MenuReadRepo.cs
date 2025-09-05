@@ -1,6 +1,12 @@
-﻿namespace EmployeeTracing.Persistence.Repositories.MenuRepo;
+﻿using EmployeeTracing.Application.Repositories.MenuRepo;
+using EmployeeTracing.Domain.Entities;
+using EmployeeTracing.Persistence.Context;
 
-public class MenuReadRepo
+namespace EmployeeTracing.Persistence.Repositories.MenuRepo;
+
+public class MenuReadRepo :  ReadRepo<MenuEntity>, IMenuReadRepo
 {
-    
+    public MenuReadRepo(EmployeeTracingDbContext context) : base(context)
+    {
+    }
 }

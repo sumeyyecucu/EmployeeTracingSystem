@@ -2,9 +2,9 @@
 
 namespace EmployeeTracing.Application.Features.Commands.Role.CreateRole;
 
-public class CrateRoleCommandHandler : IRequestHandler<CrateRoleCommandRequest, CrateRoleCommandResponse>
+public class CreateRoleCommandRequest : IRequest<CreateRoleCommandResponse>
 {
-    
+    public string? Name { get; set; }
 }
 
 

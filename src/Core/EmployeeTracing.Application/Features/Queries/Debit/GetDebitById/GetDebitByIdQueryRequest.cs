@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Features.Queries.Debit.GetDebitById;
+﻿using MediatR;
 
-public class GetDebitByIdQueryRequest
+namespace EmployeeTracing.Application.Features.Queries.Debit.GetDebitById;
+
+public class GetDebitByIdQueryRequest : IRequest<GetDebitByIdQueryResponse>
 {
-    
+    public Guid Id { get; set; }
 }

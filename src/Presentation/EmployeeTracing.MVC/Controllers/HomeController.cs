@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.MVC.Controllers;
+﻿using Microsoft.AspNetCore.Mvc;
 
-public class HomeController
+namespace EmployeeTracing.MVC.Controllers;
+
+public class HomeController : Controller
 {
-    
+    public IActionResult Index() => View();
 }

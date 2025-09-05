@@ -40,9 +40,11 @@ public class WriteRepo <T>: IWriteRepo<T> where T : BaseEntity
     }
     
 
-    public async  Task<bool> RemoveAsync(string id)
+    public async  Task<bool> RemoveAsync(Guid id)
     {
-        T entity=await Table.FirstOrDefaultAsync(p => p.Id == Guid.Parse(id));
+        T entity = await Table.FirstOrDefaultAsync(p => p.Id == id);
+        if (entity is null)
+            return false;
         return RemoveEntity(entity);
     }
 

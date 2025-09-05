@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Features.Queries.InventoryType.GetAllInventoryType;
+﻿using MediatR;
 
-public class GetAllInventoryTypeQueryRequest
+namespace EmployeeTracing.Application.Features.Queries.InventoryType.GetAllInventoryType;
+
+public class GetAllInventoryTypeQueryRequest : IRequest<List<GetAllInventoryTypeQueryResponse>>
 {
     
 }

@@ -14,12 +14,13 @@ namespace EmployeeTracing.Application.Features.Upload.Commands.UploadDocument;
 public class UploadDocumentCommandRequest : IUploadCommandRequest
 {
     public Guid EmployeeId { get; set; }
+    public string Title { get; set; }
 
     public IEnumerable<IFormFile> Files { get; set; }
 
     public string Folder => "Documents";
 
-    public List<string> AllowedExtensions => new() { ".pdf" };
+    public List<string> AllowedExtensions => new() { ".pdf",".docx" };
 
     public async  Task ValidateAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken)
     {
@@ -31,16 +32,30 @@ public class UploadDocumentCommandRequest : IUploadCommandRequest
     }
     
 
-    public async Task SaveToDatabaseAsync(List<string> uploadedPaths, IServiceProvider serviceProvider, CancellationToken cancellationToken)
+    public async Task SaveToDatabaseAsync(List<string> uploadedPaths, IServiceProvider serviceProvider,
+        CancellationToken cancellationToken)
     {
         var repo = serviceProvider.GetRequiredService<IDocumentWriteRepo>();
 
-        var documents = uploadedPaths.Select(path =>
-            DocumentEntity.Create(Guid.NewGuid(), Path.GetFileName(path), path, EmployeeId)).ToList();
+        var documents = uploadedPaths
+            .Select((path, index) =>
+            {
+                var originalName = Files.ElementAt(index).FileName; // IFormFile'den alıyoruz
+                return DocumentEntity.Create(
+                    Guid.NewGuid(),
+                    Path.GetFileName(path), // fiziksel isim (GUIDli olan)
+                    path,
+                    originalName,
+                    EmployeeId
+                               // kullanıcının gördüğü isim
+                );
+            })
+            .ToList();
 
         await repo.AddRangeAsync(documents);
         await repo.SaveAsync();
     }
+
 }
 
 

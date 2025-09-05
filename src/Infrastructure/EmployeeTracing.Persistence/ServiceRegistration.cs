@@ -1,19 +1,28 @@
 ﻿using EmployeeTracing.Application.Repositories.DebitRepo;
+using EmployeeTracing.Application.Repositories.DepartmentRepo;
 using EmployeeTracing.Application.Repositories.DocumentRepo;
 using EmployeeTracing.Application.Repositories.EmployeeRepo;
+using EmployeeTracing.Application.Repositories.EndpointRepo;
 using EmployeeTracing.Application.Repositories.InventoryRepo;
+using EmployeeTracing.Application.Repositories.InventoryTypeRepo;
 using EmployeeTracing.Application.Repositories.LeaveRepo;
+using EmployeeTracing.Application.Repositories.MenuRepo;
 using EmployeeTracing.Application.Repositories.PermissionGroupRepo;
 using EmployeeTracing.Application.Repositories.PhotoRepo;
 using EmployeeTracing.Application.Repositories.UserRepo;
 using EmployeeTracing.Application.ServiceAbstractions;
+using EmployeeTracing.Application.ServiceAbstractions.Token;
 using EmployeeTracing.Domain.Entities;
 using EmployeeTracing.Persistence.Context;
 using EmployeeTracing.Persistence.Repositories.DebitRepo;
+using EmployeeTracing.Persistence.Repositories.DepartmentRepo;
 using EmployeeTracing.Persistence.Repositories.DocumentRepo;
 using EmployeeTracing.Persistence.Repositories.EmployeeRepo;
+using EmployeeTracing.Persistence.Repositories.EndpointRepo;
 using EmployeeTracing.Persistence.Repositories.InventoryRepo;
+using EmployeeTracing.Persistence.Repositories.InventoryTypeRepo;
 using EmployeeTracing.Persistence.Repositories.LeaveRepo;
+using EmployeeTracing.Persistence.Repositories.MenuRepo;
 using EmployeeTracing.Persistence.Repositories.PermissionGroupRepo;
 using EmployeeTracing.Persistence.Repositories.PhotoRepo;
 using EmployeeTracing.Persistence.Repositories.UserRepo;
@@ -29,7 +38,7 @@ public static class ServiceRegistration
     {
         services.AddDbContext<EmployeeTracingDbContext>(options =>
             options.UseNpgsql(
-                Configuration.GetConnectionString),ServiceLifetime.Singleton);
+                Configuration.GetConnectionString));
         services.AddIdentity<AppUser,AppRole>(options =>
         {
             options.Password.RequireDigit = false;
@@ -53,9 +62,20 @@ public static class ServiceRegistration
         services.AddScoped<IDocumentWriteRepo,DocumentWriteRepo>();
         services.AddScoped<IPhotoReadRepo,PhotoReadRepo>();
         services.AddScoped<IPhotoWriteRepo,PhotoWriteRepo>();
+        services.AddScoped<IDepartmentReadRepo,DepartmentReadRepo>();
+        services.AddScoped<IDepartmentWriteRepo,DepartmentWriteRepo>();
+        services.AddScoped<IInventoryTypeReadRepo, InventoryTypeReadRepo>();
+        services.AddScoped<IInventoryTypeWriteRepo, InventoryTypeWriteRepo>();
+        services.AddScoped<IMenuWriteRepo, MenuWriteRepo>();
+        services.AddScoped<IMenuReadRepo, MenuReadRepo>();
+        services.AddScoped<IEndpointReadRepo,EndpointReadRepo>();
+        services.AddScoped<IEndpointWriteRepo,EndpointWriteRepo>();
+        
         
         services.AddScoped<IUserServices, UserServices>();
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IRoleService, RoleService>();
+        services.AddScoped<IAuthorizationEndpointService, AuthorizationEndpointService>();
 
 
 

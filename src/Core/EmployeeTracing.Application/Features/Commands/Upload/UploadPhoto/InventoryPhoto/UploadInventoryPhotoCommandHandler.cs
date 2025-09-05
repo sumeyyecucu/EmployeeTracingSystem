@@ -1,7 +1,8 @@
-﻿using EmployeeTracing.Application.Features.Upload.Commands.GenericUpload;
+﻿using EmployeeTracing.Application.Features.Commands.Upload.GenericUpload;
+using EmployeeTracing.Application.Features.Upload.Commands.GenericUpload;
 using EmployeeTracing.Application.ServiceAbstractions;
 
-namespace EmployeeTracing.Application.Features.Upload.Commands.UploadPhoto.InventoryPhoto;
+namespace EmployeeTracing.Application.Features.Commands.Upload.UploadPhoto.InventoryPhoto;
 
 public class UploadInventoryPhotoCommandHandler : UploadCommandHandler <UploadInventoryPhotoCommandRequest>
 {

@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Repositories.EndpointRepo;
+﻿using EmployeeTracing.Domain.Entities;
 
-public class IEndpointWriteRepo
+namespace EmployeeTracing.Application.Repositories.EndpointRepo;
+
+public interface IEndpointWriteRepo : IWriteRepo<EndpointEntity>
 {
     
 }

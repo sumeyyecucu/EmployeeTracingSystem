@@ -24,15 +24,15 @@ public class
         var responses = await _debitReadRepo
             .GetWhere(x => x.DeliveryDate <= DateTime.UtcNow &&
                            (x.RevocationDate == null || x.RevocationDate > DateTime.UtcNow))
-            .SelectMany(debit => debit.Inventory.Select(inventory => new GetActiveInventoriesQueryResponse
+            .Select(debit => new GetActiveInventoriesQueryResponse
             {
-                Brand = inventory.Brand,
-                Model = inventory.Model,
-                SerialNumber = inventory.SerialNumber,
-                InventoryType = inventory.InventoryType.Name,
-                State = inventory.State,
+                Brand = debit.Inventory.Brand,
+                Model = debit.Inventory.Model,
+                SerialNumber = debit.Inventory.SerialNumber,
+                InventoryType = debit.Inventory.InventoryType.Name,
+                State = debit.Inventory.State,
                 AssignedEmployeeName = debit.Employee.NameSurname
-            }))
+            })
             .ToListAsync(cancellationToken);
         return responses;
 

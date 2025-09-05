@@ -1,0 +1,17 @@
+﻿@model EmployeeTracing.Application.Features.Commands.Debit.UpdateDebit.UpdateDebitCommandRequest
+@{
+    ViewData["Title"] = "Yeni Zimmet";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Yeni Zimmet</h6>
+    </div>
+    <div class="card-body">
+        @await Html.PartialAsync("_Form", Model)
+    </div>
+    </div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    @await Html.PartialAsync("_FormScripts", Model)
+}

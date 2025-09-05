@@ -5,16 +5,21 @@ namespace EmployeeTracing.Domain.Entities.LookupEntities;
 public class DepartmentEntity : BaseEntity
 { 
     public string DepartmentName { get; private set; }
+    public string NormalizedName { get; private set; }
     public List<AppUser>? Users { get; private set; }
     public List<EmployeeEntity>? Employees { get; private set; }
 
-    private DepartmentEntity(string departmentName)
+    private DepartmentEntity()
     {
-        DepartmentName = departmentName;   
-    }
-
-    public static DepartmentEntity Create(string departmentName)
+        
+    } 
+    public static DepartmentEntity Create(Guid id,string departmentName)
     {
-        return new DepartmentEntity(departmentName);
+        return new DepartmentEntity
+        {
+            Id = id,
+            DepartmentName = departmentName,
+            NormalizedName = departmentName.ToLower().Trim()
+        };
     }
 }

@@ -1,6 +1,9 @@
-﻿namespace EmployeeTracing.Application.Features.Queries.Inventory.GetInventoryById;
+﻿using MediatR;
 
-public class GetInventoryByIdQueryRequest
+namespace EmployeeTracing.Application.Features.Queries.Inventory.GetInventoryById;
+
+public class GetInventoryByIdQueryRequest : IRequest<GetInventoryByIdQueryResponse>
 {
+    public Guid Id { get; set; }
     
 }

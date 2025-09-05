@@ -2,5 +2,5 @@
 
 public class UpdateEmployeeCommandResponse
 {
-    
+    public Guid Id { get; set; }
 }

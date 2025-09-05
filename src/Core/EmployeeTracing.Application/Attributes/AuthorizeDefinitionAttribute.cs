@@ -1,6 +1,10 @@
-﻿namespace EmployeeTracing.Application.Attributes;
+﻿using EmployeeTracing.Domain.Enums;
 
-public class AuthorizeDefinitionAttribute
+namespace EmployeeTracing.Application.Attributes;
+
+public class AuthorizeDefinitionAttribute : Attribute
 {
-    
+    public string Menu { get; set; }
+    public string Definition { get; set; }
+    public ActionType Action { get; set; }
 }

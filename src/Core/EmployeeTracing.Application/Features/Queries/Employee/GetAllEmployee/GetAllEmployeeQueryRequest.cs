@@ -1,6 +1,9 @@
-﻿namespace EmployeeTracing.Application.Features.Queries.Employee.GetAllEmployee;
+﻿using EmployeeTracing.Application.Features.Queries.Debit.GetAllDebits;
+using MediatR;
 
-public class GetAllEmployeeQueryRequest
+namespace EmployeeTracing.Application.Features.Queries.Employee.GetAllEmployee;
+
+public class GetAllEmployeeQueryRequest : IRequest<List<GetAllEmployeeQueryResponse>>
 {
     
 }

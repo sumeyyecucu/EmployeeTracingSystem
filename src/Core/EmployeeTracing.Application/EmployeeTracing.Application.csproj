@@ -21,9 +21,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Features\UploadDocument\Commands\" />
-      <Folder Include="Features\User\Queries\" />
-      <Folder Include="RequestDtos\InventoryType\" />
+      <Folder Include="Features\Commands\Upload\" />
     </ItemGroup>
 
 </Project>

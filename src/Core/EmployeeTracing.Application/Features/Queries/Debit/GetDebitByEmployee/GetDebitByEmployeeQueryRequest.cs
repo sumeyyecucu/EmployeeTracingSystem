@@ -2,7 +2,7 @@
 
 namespace EmployeeTracing.Application.Features.Debit.Queries.GetDebitByEmployee;
 
-public class GetDebitByEmployeeQueryRequest : IRequest<ICollection<GetDebitByEmployeeQueryResponse>>
+public class GetDebitByEmployeeQueryRequest : IRequest<IQueryable<GetDebitByEmployeeQueryResponse>>
 {
-  public Guid EmployeeId { get; set; }  
+  public Guid Id { get; set; }  
 }

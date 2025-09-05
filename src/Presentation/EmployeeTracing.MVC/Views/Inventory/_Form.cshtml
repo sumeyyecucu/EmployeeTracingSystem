@@ -1,0 +1,86 @@
+﻿@using System.Text.Json
+@using EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory
+@model EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory.UpdateInventoryCommandRequest
+@{
+    // Create'te Id boş/Guid.Empty olur, Edit'te dolu gelir.
+    var isEdit = Model != null && Model.Id != Guid.Empty;
+}
+
+<form id="invForm"
+      method="post"
+      enctype="multipart/form-data"
+      action="@(isEdit ? Url.Action("Edit","Inventory") : Url.Action("Create","Inventory"))">
+
+  @Html.AntiForgeryToken()
+  <input type="hidden" asp-for="Id" />
+
+  <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="Brand">Marka</label>
+      <input asp-for="Brand" class="form-control" />
+      <span class="text-danger" asp-validation-for="Brand"></span>
+    </div>
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="Model">Model</label>
+      <input asp-for="Model" class="form-control" />
+      <span class="text-danger" asp-validation-for="Model"></span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="SerialNumber">Seri No</label>
+      <input asp-for="SerialNumber" class="form-control" />
+      <span class="text-danger" asp-validation-for="SerialNumber"></span>
+    </div>
+
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="State">Durum</label>
+      <select asp-for="State" class="form-control"
+              asp-items="Html.GetEnumSelectList<EmployeeTracing.Domain.Entities.State>()">
+      </select>
+      <span class="text-danger" asp-validation-for="State"></span>
+    </div>
+  </div>
+
+  <div class="form-group mb-3">
+    <label asp-for="InventoryTypeId">Envanter Türü</label>
+    <select asp-for="InventoryTypeId" class="form-control"
+            asp-items="ViewBag.InventoryTypes"></select>
+    <span class="text-danger" asp-validation-for="InventoryTypeId"></span>
+  </div>
+<!-- FOTOĞRAFLAR -->
+  <div class="form-group">
+    <label>Fotoğraflar</label>
+    <div id="dzPhotos" class="dropzone border rounded p-4 text-center">
+      <p class="mb-0">Görselleri buraya sürükleyin veya tıklayın</p>
+    </div>
+    <div id="dzPreviews" class="row mt-3"></div>
+    <small class="text-muted d-block mt-1">JPG/PNG/WebP, max 5MB, çoklu yükleme</small>
+  </div>
+
+  <script type="text/template" id="dzPreviewTemplate">
+    <div class="col-3 col-sm-3 col-md-2 col-lg-2 mb-2 dz-preview dz-file-preview">
+      <div class="card shadow-sm">
+        <img data-dz-thumbnail class="card-img-top img-fluid" alt="Önizleme" />
+        <div class="p-2 small text-muted d-flex justify-content-between align-items-center">
+          <span class="text-truncate" style="max-width: 120px;" data-dz-name></span>
+          <span data-dz-size></span>
+        </div>
+        <button data-dz-remove type="button" class="btn btn-sm btn-link text-danger">Kaldır</button>
+        <div class="px-2 pb-2 text-danger small dz-error-message"><span data-dz-errormessage></span></div>
+      </div>
+    </div>
+  </script>
+
+  <div class="d-flex justify-content-end">
+    <a asp-action="Index" class="btn btn-secondary mr-2">Vazgeç</a>
+    <button type="submit" class="btn btn-primary">
+      <i class="fas fa-save mr-1"></i> Kaydet
+    </button>
+  </div>
+</form>
+
+

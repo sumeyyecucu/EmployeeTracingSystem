@@ -1,7 +1,104 @@
 ﻿@model EmployeeTracing.Application.Features.Upload.Commands.UploadDocument.UploadDocumentCommandRequest
 
-<form asp-action="AddDocument" asp-route-id="@Model.EmployeeId" method="post" enctype="multipart/form-data">
-    <input type="text" name="Title" placeholder="Başlık" class="form-control mb-2" required />
-    <input type="file" name="Files" multiple class="form-control mb-2" required />
-    <button type="submit" class="btn btn-primary">Kaydet</button>
+<form asp-controller="Employees"
+      asp-action="AddDocument"
+      asp-route-id="@Model.EmployeeId"
+      method="post" enctype="multipart/form-data">
+
+  <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+  <input type="hidden" asp-for="EmployeeId" />
+
+  <div class="form-group">
+    <label asp-for="Title">Evrak Başlığı</label>
+    <input asp-for="Title" class="form-control" />
+  </div>
+
+  <!-- 1) Kullanıcının dosya seçeceği 'aktif' input -->
+  <div class="form-group">
+    <label for="filePicker">Dosyalar</label>
+    <input id="filePicker" type="file" class="form-control" multiple />
+    <span asp-validation-for="Files" class="text-danger"></span>
+    <small class="text-muted d-block mt-1">Birden fazla seçim yapabilir, tekrar basarak daha fazla dosya ekleyebilirsin.</small>
+  </div>
+
+
+  <!-- 2) Seçilen dosyaların görüneceği liste -->
+  <div class="form-group">
+    <label>Seçilen Dosyalar</label>
+    <ul id="fileList" class="list-group"></ul>
+  </div>
+
+  <!-- 3) POST sırasında gönderilecek 'saklanan' input'lar -->
+  <div id="hiddenInputs"></div>
+
+  <button type="submit" class="btn btn-primary">Kaydet</button>
 </form>
+
+@section Scripts{
+<script>
+(function () {
+  let counter = 0; // her seçim grubu için id
+
+  function bytesToKb(b){ return (b/1024).toFixed(1) + " KB"; }
+
+  // Aktif input değiştiğinde: input'u sakla, yeni bir boş input üret
+  function onPickChange(e){
+    const inp = e.target;
+    if (!inp.files || inp.files.length === 0) return;
+
+    const groupId = "g" + (++counter);
+
+    // 1) Görsel listeye ekle
+    const li = document.createElement("li");
+    li.className = "list-group-item d-flex justify-content-between align-items-center";
+    li.dataset.groupId = groupId;
+
+    const left = document.createElement("div");
+    const names = Array.from(inp.files).map(f => `${f.name} (${bytesToKb(f.size)})`);
+    left.innerHTML = `<strong>${names.length} dosya:</strong> ${names.join(", ")}`;
+
+    const rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "btn btn-sm btn-outline-danger";
+    rm.textContent = "Kaldır";
+    rm.addEventListener("click", function(){
+      // listeden sil
+      li.remove();
+      // karşılık gelen saklı input'u da sil
+      const hidden = document.querySelector(`#hiddenInputs [data-group-id="${groupId}"]`);
+      if (hidden) hidden.remove();
+    });
+
+    li.appendChild(left);
+    li.appendChild(rm);
+    document.getElementById("fileList").appendChild(li);
+
+    // 2) Bu input'u POST'ta gönderilmesi için sakla:
+    //    - name="files" ver -> List<IFormFile> binder'ı toplar
+    //    - görünmesin diye d-none
+    inp.name = "files";
+    inp.classList.add("d-none");
+    inp.dataset.groupId = groupId;
+    document.getElementById("hiddenInputs").appendChild(inp);
+
+    // 3) Yerine yeni boş bir input koy ve dinleyici bağla
+    const fresh = document.createElement("input");
+    fresh.type = "file";
+    fresh.id = "filePicker";        // aynı id ile tasarım bozulmaz
+    fresh.className = "form-control";
+    fresh.multiple = true;
+    fresh.addEventListener("change", onPickChange);
+
+    // Eski input neredeyse onun yerine koy
+    const parent = document.querySelector('label[for="filePicker"]').parentElement;
+    const old = parent.querySelector('#filePicker');
+    if (old) old.replaceWith(fresh);
+    else parent.appendChild(fresh);
+  }
+
+  // ilk dinleyici
+  document.getElementById("filePicker").addEventListener("change", onPickChange);
+})();
+</script>
+}

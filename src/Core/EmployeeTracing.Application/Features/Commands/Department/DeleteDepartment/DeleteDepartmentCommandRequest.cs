@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Features.Commands.Department.DeleteDepartment;
+﻿using MediatR;
 
-public class DeleteDepartmentCommandRequest
+namespace EmployeeTracing.Application.Features.Commands.Department.DeleteDepartment;
+
+public class DeleteDepartmentCommandRequest :  IRequest
 {
-    
+    public Guid DepartmentId { get; set; }
 }

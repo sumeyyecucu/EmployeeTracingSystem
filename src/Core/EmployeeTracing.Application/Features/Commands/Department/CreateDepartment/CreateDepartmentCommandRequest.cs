@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Features.Commands.Department.CreateDepartment;
+﻿using MediatR;
 
-public class CreateDepartmentCommandRequest
+namespace EmployeeTracing.Application.Features.Commands.Department.CreateDepartment;
+
+public class CreateDepartmentCommandRequest : IRequest<CreateDepartmentCommandResponse>
 {
-    
+    public string Name {get; set;}
 }

@@ -1,4 +1,4 @@
-﻿@model EmployeeTracing.Application.Features.Commands.Debit.CreateDebit.CreateDebitCommandRequest
+﻿@model EmployeeTracing.Application.Features.Commands.Debit.UpdateDebit.UpdateDebitCommandRequest
 @{
   // Create'te Id boş/Guid.Empty olur, Edit'te dolu gelir.
   var isEdit = Model != null && Model.Id != Guid.Empty;
@@ -7,7 +7,7 @@
 <form id="invForm"
       method="post"
       enctype="multipart/form-data"
-      action="@(isEdit ? Url.Action("Edit","Employees") : Url.Action("Create","Employees"))">
+      action="@(isEdit ? Url.Action("Edit","Debit") : Url.Action("Create","Debit"))">
   @Html.AntiForgeryToken()
   <input type="hidden" asp-for="Id" />
 
@@ -17,12 +17,12 @@
   <div class="form-row">
     <div class="form-group col-md-6 mb-3">
       <label asp-for="DeliveryDate">Teslim Tarihi</label>
-      <input asp-for="DeliveryDate" class="form-control"  />
+      <input asp-for="DeliveryDate" class="form-control" type="date"  asp-format="{0:yyyy-MM-dd}" />
       <span class="text-danger" asp-validation-for="DeliveryDate"></span>
     </div>
     <div class="form-group col-md-6 mb-3">
       <label asp-for="RevocationDate">Geri Teslim Tarihi</label>
-      <input asp-for="RevocationDate" class="form-control"/>
+      <input asp-for="RevocationDate" class="form-control" type="date"  asp-format="{0:yyyy-MM-dd}"/>
       <span class="text-danger" asp-validation-for="RevocationDate"></span>
     </div>
   </div>
@@ -35,13 +35,36 @@
               asp-items="ViewBag.Employees"></select>
       <span class="text-danger" asp-validation-for="EmployeeId"></span>
     </div>
-   <div class="form-group col-md-6 mb-3">
+    <div class="form-group col-md-6 mb-3">
       <label asp-for="InventoryId">Envanter Seç</label>
       <select asp-for="InventoryId" class="form-control"
               asp-items="ViewBag.Inventories"></select>
       <span class="text-danger" asp-validation-for="InventoryId"></span>
     </div>
   </div>
+  
+  <div class="form-group">
+    <label>Fotoğraflar</label>
+    <div id="dzPhotos" class="dropzone border rounded p-4 text-center">
+      <p class="mb-0">Görselleri buraya sürükleyin veya tıklayın</p>
+    </div>
+    <div id="dzPreviews" class="row mt-3"></div>
+    <small class="text-muted d-block mt-1">JPG/PNG/WebP, max 5MB, çoklu yükleme</small>
+  </div>
+
+  <script type="text/template" id="dzPreviewTemplate">
+    <div class="col-3 col-sm-3 col-md-2 col-lg-2 mb-2 dz-preview dz-file-preview">
+      <div class="card shadow-sm">
+        <img data-dz-thumbnail class="card-img-top img-fluid" alt="Önizleme" />
+        <div class="p-2 small text-muted d-flex justify-content-between align-items-center">
+          <span class="text-truncate" style="max-width: 120px;" data-dz-name></span>
+          <span data-dz-size></span>
+        </div>
+        <button data-dz-remove type="button" class="btn btn-sm btn-link text-danger">Kaldır</button>
+        <div class="px-2 pb-2 text-danger small dz-error-message"><span data-dz-errormessage></span></div>
+      </div>
+    </div>
+  </script>
 
   <!-- Butonlar -->
   <div class="d-flex justify-content-end">

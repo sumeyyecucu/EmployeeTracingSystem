@@ -17,16 +17,15 @@ public class GetTakenBackInventoriesQueryHandler : IRequestHandler<GetTakenBackI
     {
         var responses = await _debitReadRepo
             .GetWhere(x=>x.RevocationDate != null && x.RevocationDate < DateTime.UtcNow)
-            .SelectMany(debit => debit.Inventory.Select(inventory => new GetTakenBackInventoriesQueryResponse()
+            .Select(debit => new GetTakenBackInventoriesQueryResponse()
             {
-                Brand = inventory.Brand,
-                Model = inventory.Model,
-                SerialNumber = inventory.SerialNumber,
-                InventoryType = inventory.InventoryType.Name,
-                State = inventory.State,
-                AssignedEmployeeName = debit.Employee.NameSurname,
-                ReavocationDate = debit.RevocationDate
-            }))
+                Brand = debit.Inventory.Brand,
+                Model = debit.Inventory.Model,
+                SerialNumber = debit.Inventory.SerialNumber,
+                InventoryType = debit.Inventory.InventoryType.Name,
+                State = debit.Inventory.State,
+                AssignedEmployeeName = debit.Employee.NameSurname
+            })
             .ToListAsync(cancellationToken);
         return responses;
     }

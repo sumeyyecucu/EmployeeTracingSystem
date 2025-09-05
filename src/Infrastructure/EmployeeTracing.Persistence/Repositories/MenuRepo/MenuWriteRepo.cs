@@ -1,6 +1,12 @@
-﻿namespace EmployeeTracing.Persistence.Repositories.MenuRepo;
+﻿using EmployeeTracing.Application.Repositories.MenuRepo;
+using EmployeeTracing.Domain.Entities;
+using EmployeeTracing.Persistence.Context;
 
-public class MenuWriteRepo
+namespace EmployeeTracing.Persistence.Repositories.MenuRepo;
+
+public class MenuWriteRepo :  WriteRepo<MenuEntity>, IMenuWriteRepo
 {
-    
+    public MenuWriteRepo(EmployeeTracingDbContext context) : base(context)
+    {
+    }
 }

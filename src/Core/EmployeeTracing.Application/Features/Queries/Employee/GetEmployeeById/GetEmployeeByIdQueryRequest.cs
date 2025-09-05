@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Features.Queries.Employee.GetEmployeeById;
+﻿using MediatR;
 
-public class GetEmployeeByIdQueryRequest
+namespace EmployeeTracing.Application.Features.Queries.Employee.GetEmployeeById;
+
+public class GetEmployeeByIdQueryRequest : IRequest<GetEmployeeByIdQueryResponse>
 {
-    
+    public Guid Id { get; set; }
 }

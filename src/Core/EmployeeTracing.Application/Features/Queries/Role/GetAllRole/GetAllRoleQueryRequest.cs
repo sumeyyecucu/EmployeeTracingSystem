@@ -1,6 +1,8 @@
-﻿namespace EmployeeTracing.Application.Features.Queries.Role.GetAllRole;
+﻿using MediatR;
 
-public class GetAllRoleQueryRequest
+namespace EmployeeTracing.Application.Features.Queries.Role.GetAllRole;
+
+public class GetAllRoleQueryRequest :  IRequest<List<GetAllRoleQueryResponse>>
 {
     
 }
