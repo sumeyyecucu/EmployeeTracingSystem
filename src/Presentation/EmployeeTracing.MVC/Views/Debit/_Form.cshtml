@@ -1,0 +1,56 @@
+﻿@model EmployeeTracing.Application.Features.Commands.Debit.CreateDebit.CreateDebitCommandRequest
+@{
+  // Create'te Id boş/Guid.Empty olur, Edit'te dolu gelir.
+  var isEdit = Model != null && Model.Id != Guid.Empty;
+}
+
+<form id="invForm"
+      method="post"
+      enctype="multipart/form-data"
+      action="@(isEdit ? Url.Action("Edit","Employees") : Url.Action("Create","Employees"))">
+  @Html.AntiForgeryToken()
+  <input type="hidden" asp-for="Id" />
+
+  <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+  <!-- İsim / Email -->
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="DeliveryDate">Teslim Tarihi</label>
+      <input asp-for="DeliveryDate" class="form-control"  />
+      <span class="text-danger" asp-validation-for="DeliveryDate"></span>
+    </div>
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="RevocationDate">Geri Teslim Tarihi</label>
+      <input asp-for="RevocationDate" class="form-control"/>
+      <span class="text-danger" asp-validation-for="RevocationDate"></span>
+    </div>
+  </div>
+
+  
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="EmployeeId">Atanacağı Personel</label>
+      <select asp-for="EmployeeId" class="form-control"
+              asp-items="ViewBag.Employees"></select>
+      <span class="text-danger" asp-validation-for="EmployeeId"></span>
+    </div>
+   <div class="form-group col-md-6 mb-3">
+      <label asp-for="InventoryId">Envanter Seç</label>
+      <select asp-for="InventoryId" class="form-control"
+              asp-items="ViewBag.Inventories"></select>
+      <span class="text-danger" asp-validation-for="InventoryId"></span>
+    </div>
+  </div>
+
+  <!-- Butonlar -->
+  <div class="d-flex justify-content-end">
+    <a asp-action="Index" class="btn btn-secondary mr-2">Vazgeç</a>
+    <button type="submit" class="btn btn-primary">
+      <i class="fas fa-save mr-1"></i> Kaydet
+    </button>
+  </div>
+</form>
+
+
+

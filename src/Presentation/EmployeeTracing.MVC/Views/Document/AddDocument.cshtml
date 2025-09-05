@@ -1,0 +1,7 @@
+﻿@model EmployeeTracing.Application.Features.Upload.Commands.UploadDocument.UploadDocumentCommandRequest
+
+<form asp-action="AddDocument" asp-route-id="@Model.EmployeeId" method="post" enctype="multipart/form-data">
+    <input type="text" name="Title" placeholder="Başlık" class="form-control mb-2" required />
+    <input type="file" name="Files" multiple class="form-control mb-2" required />
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>

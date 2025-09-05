@@ -1,0 +1,211 @@
+﻿@* Views/Employees/Index.cshtml *@
+@model List<EmployeeTracing.Application.Features.Queries.Debit.GetAllDebits.GetAllDebitsQueryResponse>
+@{
+    ViewData["Title"] = "Zimmetler";
+    var selected = (string)(ViewBag.Status ?? "all");
+}
+
+<h1 class="h3 mb-3 text-gray-800">Zimmetler</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Zimmet Listesi</h6>
+
+        <div class="ml-auto d-flex align-items-center">
+            <form method="get" class="form-inline mb-0 mr-3">   <!-- ← EKLENDİ -->
+                <label class="mr-2 mb-0">Durum:</label>
+                <select name="status" class="form-control form-control-sm" onchange="this.form.submit()">
+                    <option value="all"     selected="@(selected=="all")">Hepsi</option>
+                    <option value="active"  selected="@(selected=="active")">Aktif</option>
+                    <option value="passive" selected="@(selected=="passive")">Ayrılmış</option>
+                </select>
+            </form>
+
+            <a class="btn btn-primary btn-sm" asp-controller="Employees" asp-action="Create">
+                <i class="fas fa-plus mr-1"></i> Yeni Zimmet
+            </a>
+        </div>
+    </div>
+
+
+    
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="dataTable" class="table table-bordered table-sm table-hover compact-table extra-compact" width="100%" cellspacing="0">
+                <thead>
+                <tr>
+                    <th>Teslim Alan Personel</th>
+                    <th>Envanter Modeli</th>
+                    <th>Envanter Markası</th>
+                    <th>Teslim Alma Tarihi</th>
+                    <th>Geri Alınış Tarihi</th>
+                   <th style="width:120px">İşlemler</th>
+                        
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td>@e.EmployeeName</td>
+                        <td>@e.InventoryBrand</td>
+                        <td>@e.InventoryModel</td>
+                        <td>@e.DeliveryDate</td>
+                        <td>@e.RevocationDate</td>
+                        <td class="text-right">
+                            <a class="btn btn-sm btn-info"
+                               asp-controller="Employees"
+                               asp-action="Details">
+                               
+                                <i class="fas fa-eye"></i>
+                            </a>
+
+                            <a class="btn btn-sm btn-warning"
+                               asp-controller="Employees"
+                               asp-action="Edit">
+                              
+                                <i class="fas fa-edit"></i>
+                            </a>
+
+                            <a class="btn btn-sm btn-danger btn-open-delete"
+                               href="javascript:void(0);"
+                            >
+                                <i class="fas fa-trash"></i>
+                            </a>
+
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @Html.AntiForgeryToken()
+
+    
+@section Styles{
+    <!-- DataTables CSS (senin wwwroot yapına göre) -->
+    <link href="~/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" />
+}
+
+@section Scripts{
+    <!-- DataTables JS -->
+    <script src="~/vendor/datatables/jquery.dataTables.min.js"></script>
+    <script src="~/vendor/datatables/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+        $(function () {
+            $('#dataTable').DataTable({
+                pageLength: 10,
+                lengthChange: true,
+                ordering:  true,
+                searching: true,
+                columnDefs: [
+                    { targets: [1,6,7,8], searchable: false }]
+            });
+        });
+    </script>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+    document.querySelectorAll(".btn-delete").forEach(btn => {
+        btn.addEventListener("click", async (e) => {
+            e.preventDefault();
+
+            const id = btn.getAttribute("data-id");
+
+            const result = await Swal.fire({
+                title: "Emin misiniz?",
+                text: "Bu personel silinecek.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Evet, sil",
+                cancelButtonText: "Vazgeç"
+            });
+
+            if (!result.isConfirmed) return;
+
+            try {
+                const res = await fetch('@Url.Action("Delete","Employees")', {
+                    method: "POST",
+                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                    body: new URLSearchParams({
+                        __RequestVerificationToken: token,
+                        Id: id
+                    })
+                });
+
+                if (res.ok) {
+                    await Swal.fire("Silindi", "Kayıt başarıyla silindi", "success");
+                    btn.closest("tr").remove(); // satırı sil
+                } else {
+                    const err = await res.json().catch(()=>({message:"Hata oluştu"}));
+                    await Swal.fire("Hata", err.message || "Silme sırasında hata oluştu", "error");
+                }
+            } catch (ex) {
+                await Swal.fire("Hata", "Ağ hatası. Tekrar deneyin.", "error");
+            }
+        });
+    });
+});
+</script>
+    <script>
+  // Anti-forgery token'ı al
+  function getRequestVerificationToken() {
+    return document.querySelector('input[name="__RequestVerificationToken"]').value;
+  }
+
+  let targetName = "";
+
+  $(document).on('click', '.btn-open-delete', function () {
+      const id = $(this).data('id');      // küçük harf
+      const name = $(this).data('name');  // küçük harf
+
+      targetName = name;
+      $('#empNameSpan').text(name);
+      $('#empIdHidden').val(id);
+
+      $('#confirmInput').val('');
+      $('#btnConfirmDelete').prop('disabled', true);
+
+      $('#confirmDeleteModal').modal('show');
+  });
+
+  // Yazılan ad doğruysa butonu aç
+  $('#confirmInput').on('input', function () {
+    const typed = $(this).val();
+    const ok = typed === targetName; // harf hassas
+    $('#btnConfirmDelete').prop('disabled', !ok);
+  });
+
+  // Sil onayı
+  $('#btnConfirmDelete').on('click', function () {
+      const id = $('#empIdHidden').val();
+      const confirmationName = $('#confirmInput').val();
+
+      $.ajax({
+          url: '/Employees/Delete',
+          type: 'POST',
+          headers: { 'RequestVerificationToken': getRequestVerificationToken() },
+          contentType: 'application/json; charset=utf-8',
+          data: JSON.stringify({
+              id: id,
+              confirmationName: confirmationName // <-- property ismi DTO’dakiyle aynı olmalı
+          }),
+          success: function (res) {
+              $('#confirmDeleteModal').modal('hide');
+              location.reload();
+          },
+          error: function (xhr) {
+              let msg = 'Silme başarısız.';
+              if (xhr.responseJSON && xhr.responseJSON.message) msg = xhr.responseJSON.message;
+              alert(msg);
+          }
+      });
+  });
+
+    </script>
+
+}
+</div>

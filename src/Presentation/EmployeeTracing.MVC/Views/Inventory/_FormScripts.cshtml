@@ -1,0 +1,91 @@
+﻿<link rel="stylesheet" href="https://unpkg.com/dropzone@5/dist/min/dropzone.min.css" />
+<script src="https://unpkg.com/dropzone@5/dist/min/dropzone.min.js"></script>
+
+<script>
+  (function () {
+    Dropzone.autoDiscover = false;
+
+    const form  = document.getElementById("invForm");
+    const dzHost = document.getElementById("dzPhotos");
+    const tmpl   = document.getElementById("dzPreviewTemplate");
+    if (!form || !dzHost || !tmpl) return;
+
+    // ---- Form-bazlı guard (global flag yerine)
+    if (form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
+
+    // ---- Dropzone tek-sefer init (aynı host üzerinde)
+    let dz = dzHost.dropzone;
+    if (!dzHost.dataset.dzInit) {
+      dz = new Dropzone(dzHost, {
+        url: "/noop",
+        autoProcessQueue: false,
+        clickable: true,
+        maxFilesize: 5,
+        acceptedFiles: "image/*",
+        addRemoveLinks: false,
+        parallelUploads: 10,
+        previewsContainer: "#dzPreviews",
+        previewTemplate: tmpl.innerHTML,
+        createImageThumbnails: true,
+        thumbnailWidth: 480,
+        thumbnailHeight: 480
+      });
+      dzHost.dropzone = dz;
+      dzHost.dataset.dzInit = "1";
+    }
+
+    // ---- Edit preload (server’dan camelCase JSON veriyorsun)
+    const existing = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+    Model?.ExistingPhotos ?? new List<EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory.InventoryPhotoDto>(),
+    new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }
+    ));
+    existing.forEach(p => {
+      const mock = { name: p.name || ("photo_"+p.id), size: p.size || 12345, accepted: true };
+      dz.emit("addedfile", mock);
+      dz.emit("thumbnail", mock, p.url);
+      dz.emit("complete", mock);
+      mock.status = Dropzone.SUCCESS;
+      mock.existing = true;
+      mock.photoId  = p.id;
+    });
+
+    dz.on("removedfile", function(file){
+      if (file.existing && file.photoId){
+        const input = document.createElement('input');
+        input.type  = 'hidden';
+        input.name  = 'DeletedPhotoIds';
+        input.value = file.photoId;
+        form.appendChild(input);
+      }
+      if (file._objectUrl) { URL.revokeObjectURL(file._objectUrl); file._objectUrl = null; }
+    });
+
+    function onSubmit(e) {
+      // (İsteğe bağlı) jQuery validate varsa ve invalid ise iptal:
+      // if (window.jQuery && $(form).data("validator") && !$(form).valid()) return;
+
+      // Eski sanal inputları sil
+      form.querySelectorAll('input[name="Photos"][data-virtual="1"]').forEach(n => n.remove());
+
+      // Yeni dosyaları ekle
+      const files = dz.files.filter(f => !f.existing && f.accepted && f.status !== Dropzone.CANCELED);
+      files.forEach(f => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.name = 'Photos';      // List<IFormFile> Photos ile eşleşmeli
+        input.style.display = 'none';
+        input.setAttribute('data-virtual', '1');
+        const dt = new DataTransfer();
+        dt.items.add(f);
+        input.files = dt.files;
+        form.appendChild(input);
+      });
+    }
+
+    form.removeEventListener("submit", onSubmit);
+    form.addEventListener("submit", onSubmit); // NOT: once:false
+
+    console.log("invForm bound; existing:", existing.length);
+  })();
+</script>

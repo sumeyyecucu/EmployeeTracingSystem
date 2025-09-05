@@ -1,0 +1,134 @@
+﻿@model EmployeeTracing.Application.Features.Commands.User.LoginUser.LoginUserCommandRequest
+@{
+    ViewBag.Title = "Giriş Yap";
+    Layout = null; // Bu sayfa tek başına, sol menüsüz çalışacak
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@ViewBag.Title - Personel Takip</title>
+<style>
+    *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:#0f172a;
+      background:#f7f9fc;
+      display:grid; place-items:center;
+      padding:24px;
+  }
+  .card{
+      width:min(96vw, 430px);
+      background:#ffffff;
+      border-radius:16px;
+      box-shadow:0 20px 40px rgba(16,24,40,.08);
+      border:1px solid #eef2f7;
+      overflow:hidden;
+  }
+  .header{ padding:28px 28px 0; text-align:center; }
+  .brand{
+      display:flex; align-items:center; justify-content:center; gap:.75rem;
+      font-weight:800; letter-spacing:.3px;
+  }
+  .brand .dot{
+      width:40px; height:40px; border-radius:999px; color:#fff;
+      display:inline-grid; place-items:center; font-weight:700;
+      background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+      box-shadow: 0 8px 22px rgba(0,210,255,.35);
+  }
+  .brand small{font-weight:700; color:#0b1220}
+  .subtitle{ margin-top:.5rem; color:#64748b; font-size:.95rem; }
+
+  form{ padding:28px; }
+  label{ display:block; font-size:.9rem; margin:12px 0 6px }
+  .input{
+      width:100%; padding:12px 14px; font-size:1rem;
+      border:1px solid #d8e2f1; border-radius:12px; outline:none; background:#fff;
+      transition: box-shadow .15s ease, border-color .15s ease, transform .02s;
+  }
+  .input:focus{
+      border-color:#b6cff6;
+      box-shadow:0 0 0 4px rgba(59,130,246,.35);
+  }
+
+  .row{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:8px 0 18px; }
+  .checkbox{ display:flex; align-items:center; gap:.5rem; user-select:none; }
+  .checkbox input{ width:18px; height:18px; }
+
+  .btn{
+      width:100%; border:0; cursor:pointer;
+      background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+      color:#fff; padding:12px 16px; font-weight:700; font-size:1rem;
+      border-radius:14px; box-shadow: 0 10px 22px rgba(58,123,213,.28);
+      transition: transform .06s ease, filter .15s ease, box-shadow .15s;
+  }
+  .btn:hover{ filter:brightness(1.04); box-shadow: 0 14px 28px rgba(58,123,213,.34); }
+  .btn:active{ transform: translateY(1px); }
+
+  .links{ text-align:center; margin-top:16px; color:#64748b; font-size:.95rem; }
+  .links a{ color:#0ea5e9; text-decoration:none; font-weight:600 }
+  .links a:hover{ text-decoration:underline }
+
+  .divider{
+      height:1px; background:linear-gradient(90deg, transparent, #e8eef7, transparent);
+      margin: 0 28px;
+  }
+  .validation{
+      background:#fff4f4; border:1px solid #ffd1d1; color:#9b1c1c;
+      padding:10px 12px; border-radius:10px; font-size:.95rem; margin-top:8px;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="card" role="dialog" aria-labelledby="authTitle" aria-describedby="authDesc">
+    <div class="header">
+        <div class="brand">
+            <span class="dot">P</span>
+            <div>
+                <div id="authTitle">PERSONEL TAKİP SİSTEMİ</div>
+                <small>Giriş Yap</small>
+            </div>
+        </div>
+        <div id="authDesc" class="subtitle">Lütfen hesabınıza giriş yapın.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <form asp-action="LoginUser" asp-controller="User" method="post" novalidate>
+        @Html.AntiForgeryToken()
+
+        @* Hata özetini göster *@
+        <div asp-validation-summary="ModelOnly" class="validation" style="display:@(ViewData.ModelState?.ErrorCount>0 ? "block":"none")"></div>
+
+        <label asp-for="UserNameOrEmail">Kullanıcı adı veya e-posta</label>
+        <input asp-for="UserNameOrEmail" class="input" autocomplete="username" placeholder="ornek@firma.com" />
+        <span asp-validation-for="UserNameOrEmail" class="text-danger" style="font-size:.9rem"></span>
+
+        <label asp-for="Password">Şifre</label>
+        <input asp-for="Password" class="input" type="password" autocomplete="current-password" placeholder="••••••••" />
+        <span asp-validation-for="Password" class="text-danger" style="font-size:.9rem"></span>
+
+        <div class="row">
+           <a class="links" style="margin:0" asp-action="ForgotPassword" asp-controller="Account">Şifremi unuttum</a>
+        </div>
+
+        <button class="btn" type="submit">Giriş Yap</button>
+
+        <div class="links">
+            Hesabın yok mu?
+            <a asp-action="RegisterUser" asp-controller="User">Kayıt ol</a>
+        </div>
+    </form>
+</div>
+
+@* İsteğe bağlı client-side doğrulama *@
+<script src="~/lib/jquery/jquery.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

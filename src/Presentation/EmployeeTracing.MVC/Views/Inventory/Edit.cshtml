@@ -1,0 +1,23 @@
+@model EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory.UpdateInventoryCommandRequest
+@{
+  ViewData["Title"] = "Envanter Düzenle";
+}
+
+<div class="card shadow mb-4">
+  <div class="card-header py-3 d-flex align-items-center justify-content-between">
+    <h6 class="m-0 font-weight-bold text-primary">Envanter Düzenle</h6>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-secondary">
+      <i class="fas fa-arrow-left mr-1"></i> Geri
+    </a>
+  </div>
+  <div class="card-body">
+    @await Html.PartialAsync("_Form", Model)
+  </div>
+  
+</div>
+
+@section Scripts{
+  <partial name="_ValidationScriptsPartial"/>
+}
+
+
