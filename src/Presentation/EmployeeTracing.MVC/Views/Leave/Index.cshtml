@@ -1,0 +1,114 @@
+﻿@using EmployeeTracing.MVC.Extensions
+@using Microsoft.OpenApi.Extensions
+@model List<EmployeeTracing.Application.Features.Queries.Leaves.GetAllLeaves.GetAllLeavesQueryResponse>;
+@{
+    ViewData["Title"] = "İzinler";
+    
+}
+
+<h1 class="h3 mb-3 text-gray-800">İzinler</h1>
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary mb-0">İzin Listesi</h6>
+        <div class="d-inline-block">
+            <a class="btn btn-primary btn-sm" asp-controller="Leave" asp-action="Create">
+                <i class="fas fa-plus mr-1"></i> İzin Ekle
+            </a>
+        </div>
+
+    
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="dataTable" class="table table-bordered table-sm table-hover compact-table extra-compact" width="100%" cellspacing="0">
+                <thead>
+                <tr>
+                    <th>İzni Alan Personel</th>
+                    <th>İzin Türü</th>
+                    <th>Başlangıç Tarihi</th>
+                    <th>Bitiş Tarihi</th>
+                    <th>Onay Durumu</th>
+                    <th style="width:120px">İşlemler</th>
+                        
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td>@e.EmployeeName</td>
+                        <td>@e.LeaveType?.GetDisplayEnumName()</td>
+                        <td>@e.StartDate</td>
+                        <td>@e.EndDate</td>
+                        <td>@e.ApprovalState.GetDisplayEnumName()</td>
+                        <td class="text-right">
+                            <a class="btn btn-sm btn-info"   asp-controller="Leave" 
+                               asp-action="Details" asp-route-id="@e.Id"><i class="fas fa-eye"></i></a>
+                            <a class="btn btn-sm btn-danger btn-delete" asp-controller="Leave"  asp-action="Delete" 
+                               data-id="@e.Id">
+                                <i class="fas fa-trash"></i>
+                            </a>
+
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+          </div>
+    </div>
+</div>
+
+@section Styles{
+    <!-- DataTables CSS (senin wwwroot yapına göre) -->
+    <link href="~/vendor/datatables/dataTables.bootstrap4.min.css" rel="stylesheet" />
+}
+
+@section Scripts
+{
+     <script>
+        // Silme
+        document.addEventListener("DOMContentLoaded", () => {
+            const tokenEl = document.querySelector('#__af input[name="__RequestVerificationToken"]');
+            const token = tokenEl ? tokenEl.value : "";
+
+            document.querySelectorAll(".btn-delete").forEach(btn => {
+                btn.addEventListener("click", async (e) => {
+                    e.preventDefault();
+                    const id = btn.getAttribute("data-id");
+
+                    const result = await Swal.fire({
+                        title: "Emin misiniz?",
+                        text: "Bu izin silinecek.",
+                        icon: "warning",
+                        showCancelButton: true,
+                        confirmButtonText: "Evet, sil",
+                        cancelButtonText: "Vazgeç"
+                    });
+                    if (!result.isConfirmed) return;
+
+                    try {
+                        const res = await fetch('@Url.Action("Delete","Leave")', {
+                            method: "POST",
+                            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                            body: new URLSearchParams({
+                                __RequestVerificationToken: token,
+                                Id: id
+                            })
+                        });
+
+                        if (res.ok) {
+                            await Swal.fire("Silindi", "Kayıt başarıyla silindi", "success");
+                            btn.closest("tr").remove();
+                        } else {
+                            const err = await res.json().catch(()=>({message:"Hata oluştu"}));
+                            await Swal.fire("Hata", err.message || "Silme sırasında hata oluştu", "error");
+                        }
+                    } catch {
+                        await Swal.fire("Hata", "Ağ hatası. Tekrar deneyin.", "error");
+                    }
+                });
+            });
+        });
+    </script>
+}
+

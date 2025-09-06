@@ -1,0 +1,78 @@
+﻿
+@using EmployeeTracing.Domain.Enums
+@using static EmployeeTracing.Domain.Enums.Title
+@model EmployeeTracing.Application.Features.Commands.Leaves.CreateLeave.CreateLeaveCommandRequest
+
+
+<form id="invForm"
+      method="post"
+      enctype="multipart/form-data"
+      action="@(Url.Action("Create","Leave"))">
+  @Html.AntiForgeryToken()
+  <input type="hidden" asp-for="Id" />
+
+  <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="EmployeeId">İzin Alacak Personel</label>
+      <select asp-for="EmployeeId" class="form-control"
+              asp-items="ViewBag.Employees"></select>
+      <span class="text-danger" asp-validation-for="EmployeeId"></span>
+    </div>
+    
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="LeaveType">İzin Türü</label>
+      <select asp-for="LeaveType" class="form-control" asp-items="Html.GetEnumSelectList<LeaveType>()">
+        <option value="">Seçiniz</option>
+      </select>
+      <span class="text-danger" asp-validation-for="LeaveType"></span>
+    </div>
+    </div>
+  
+  <div class="form-row">
+    <div class="form-group col-md-4 mb-3">
+      <label asp-for="StartDate">Başlangıç Tarihi</label>
+      <input asp-for="StartDate" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}"/>
+      <span class="text-danger" asp-validation-for="StartDate"></span>
+    </div>
+    <div class="form-group col-md-4 mb-3">
+      <label asp-for="EndDate">Bitiş Tarihi</label>
+      <input asp-for="EndDate" type="date" class="form-control" asp-format="{0:yyyy-MM-dd}"/>
+      <span class="text-danger" asp-validation-for="EndDate"></span>
+    </div>
+  <div class="form-group col-md-4 mb-3">
+    <label asp-for="DayCount"> Gün Sayısı</label>
+    <input asp-for="DayCount" class="form-control"/>
+    <span class="text-danger" asp-validation-for="DayCount"></span>
+  </div>
+  </div> 
+  
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="AddressDuringLeave"> İzinde Bulunacağı Adres</label>
+      <input asp-for="AddressDuringLeave" class="form-control" placeholder="Örn: Kaş,Antalya"/>
+      <span class="text-danger" asp-validation-for="AddressDuringLeave"></span>
+    </div>
+    
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="Description">Açıklama</label>
+      <input asp-for="Description" class="form-control"  placeholder="İzin açıklaması"/>
+      <span class="text-danger" asp-validation-for="Description"></span>
+    </div>
+    
+</div>
+  
+
+  <!-- Butonlar -->
+  <div class="d-flex justify-content-end">
+    <a asp-action="Index" class="btn btn-secondary mr-2">Vazgeç</a>
+    <button type="submit" class="btn btn-primary">
+      <i class="fas fa-save mr-1"></i> Kaydet
+    </button>
+  </div>
+</form>
+
+
+
