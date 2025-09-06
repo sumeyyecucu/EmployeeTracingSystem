@@ -7,9 +7,7 @@ using EmployeeTracing.Application.Repositories.InventoryRepo;
 using EmployeeTracing.Application.Repositories.InventoryTypeRepo;
 using EmployeeTracing.Application.Repositories.LeaveRepo;
 using EmployeeTracing.Application.Repositories.MenuRepo;
-using EmployeeTracing.Application.Repositories.PermissionGroupRepo;
 using EmployeeTracing.Application.Repositories.PhotoRepo;
-using EmployeeTracing.Application.Repositories.UserRepo;
 using EmployeeTracing.Application.ServiceAbstractions;
 using EmployeeTracing.Application.ServiceAbstractions.Token;
 using EmployeeTracing.Domain.Entities;
@@ -23,9 +21,7 @@ using EmployeeTracing.Persistence.Repositories.InventoryRepo;
 using EmployeeTracing.Persistence.Repositories.InventoryTypeRepo;
 using EmployeeTracing.Persistence.Repositories.LeaveRepo;
 using EmployeeTracing.Persistence.Repositories.MenuRepo;
-using EmployeeTracing.Persistence.Repositories.PermissionGroupRepo;
 using EmployeeTracing.Persistence.Repositories.PhotoRepo;
-using EmployeeTracing.Persistence.Repositories.UserRepo;
 using EmployeeTracing.Persistence.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -56,8 +52,6 @@ public static class ServiceRegistration
         services.AddScoped<IInventoryWriteRepo,InventoryWriteRepo>();
         services.AddScoped<ILeaveReadRepo,LeaveReadRepo>();
         services.AddScoped<ILeaveWriteRepo,LeaveWriteRepo>();
-        services.AddScoped<IPermissionGroupReadRepo,PermissionGroupReadRepo>();
-        services.AddScoped<IPermissionGroupWriteRepo,PermissionGroupWriteRepo>();
         services.AddScoped<IDocumentReadRepo,DocumentReadRepo>();
         services.AddScoped<IDocumentWriteRepo,DocumentWriteRepo>();
         services.AddScoped<IPhotoReadRepo,PhotoReadRepo>();
@@ -70,14 +64,9 @@ public static class ServiceRegistration
         services.AddScoped<IMenuReadRepo, MenuReadRepo>();
         services.AddScoped<IEndpointReadRepo,EndpointReadRepo>();
         services.AddScoped<IEndpointWriteRepo,EndpointWriteRepo>();
-        
-        
         services.AddScoped<IUserServices, UserServices>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IRoleService, RoleService>();
         services.AddScoped<IAuthorizationEndpointService, AuthorizationEndpointService>();
-
-
-
     }
 }

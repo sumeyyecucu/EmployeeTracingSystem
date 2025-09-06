@@ -16,7 +16,6 @@ public class EmployeeTracingDbContext : IdentityDbContext<AppUser, AppRole, stri
     public DbSet<InventoryEntity> Inventories { get; set; }
     public DbSet<DebitEntity> Debits { get; set; }
     public DbSet<LeaveEntity> Leaves { get; set; }
-    public DbSet<PermissionGroupEntity> PermissionGroups { get; set; }
     public DbSet<DepartmentEntity> Departments { get; set; }
     public DbSet<DocumentEntity> Documents { get; set; }
     public DbSet<InventoryTypeEntity> InventoryTypes { get; set; }
