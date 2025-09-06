@@ -1,0 +1,92 @@
+﻿@model EmployeeTracing.Application.Features.Queries.Leaves.GetLeaveById.GetLeaveByIdQueryResponse
+
+@using EmployeeTracing.Domain.Entities
+@using EmployeeTracing.Domain.Enums
+@using EmployeeTracing.MVC.Extensions
+@using Microsoft.OpenApi.Extensions
+
+@{
+    ViewData["Title"] = "İzin Detayı";
+
+    var leaveTypeText = Model.LeaveType?.GetDisplayEnumName() ?? "-";
+    var approvalText  = Model.ApprovalState.GetDisplayEnumName();
+
+    // Bootstrap 4 sınıfları:
+    string approvalCls = Model.ApprovalState switch
+    {
+        ApprovalState.Approved => "badge badge-success",
+        ApprovalState.Denied => "badge badge-danger",
+        ApprovalState.Waiting  => "badge badge-warning",
+        _ => "badge badge-secondary"
+    };
+    string leaveTypeCls = "badge badge-info";
+}
+
+<div class="container-fluid py-2">
+  <div class="row">
+    <!-- GENİŞLİĞİ DARALT: ekranda ortalı ve kompakt -->
+    <div class="col-12 col-md-10 col-lg-9 col-xl-8 mx-auto">
+
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <a asp-action="Index" asp-controller="Leave" class="btn btn-link p-0">← Geri</a>
+
+        <form asp-action="SetApproval" asp-controller="Leave"
+              asp-route-id="@Model.Id" method="post" class="text-end m-0">
+          @Html.AntiForgeryToken()
+          <button type="submit" name="approve" value="true"
+                  class="btn btn-success btn-sm me-2">Onayla</button>
+          <button type="submit" name="approve" value="false"
+                  class="btn btn-danger btn-sm">Reddet</button>
+        </form>
+      </div>
+
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <!-- Başlık ve rozetler -->
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <h1 class="h4 mb-1">İzin Detayı</h1>
+              <div class="text-muted">İzni Alan: <span class="font-weight-bold text-dark">@Model.PersonalName</span></div>
+            </div>
+          </div>
+
+          <!-- Bilgiler: Sadece Bootstrap grid ile 2 sütun (md ve üstü) -->
+          <div class="row">
+            <div class="col-12 col-md-6 mb-3">
+              <div class="small text-muted">Başlangıç</div>
+              <div class="font-weight-bold">@Model.StartDate.ToString("dd.MM.yyyy")</div>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+              <div class="small text-muted">Bitiş</div>
+              <div class="font-weight-bold">@Model.EndDate.ToString("dd.MM.yyyy")</div>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+              <div class="small text-muted">Gün Sayısı</div>
+              <div class="font-weight-bold">@Model.DayCount</div>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+              <div class="small text-muted">İzin Türü</div>
+              <div><span class="@leaveTypeCls">@leaveTypeText</span></div>
+            </div>
+            <div class="col-12 col-md-6 mb-3">
+              <div class="small text-muted">Onay Durumu</div>
+              <div><span class="@approvalCls">@approvalText</span></div>
+            </div>
+            <div class="col-12 mb-3">
+              <div class="small text-muted">İzin Sırasında Bulunacağı Adres</div>
+              <div class="font-weight-bold">@(!string.IsNullOrWhiteSpace(Model.AddressDuringLeave) ? Model.AddressDuringLeave : "-")</div>
+            </div>
+            <div class="col-12">
+              <div class="small text-muted">Açıklama</div>
+              <div style="white-space:pre-line">@(!string.IsNullOrWhiteSpace(Model.Description) ? Model.Description : "-")</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
