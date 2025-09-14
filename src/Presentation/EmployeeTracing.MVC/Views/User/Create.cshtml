@@ -1,0 +1,14 @@
+@model EmployeeTracing.MVC.ViewModels.UserVm
+@{
+    ViewData["Title"] = "Yeni Kullanıcı";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Yeni Kullanıcı</h6>
+    </div>
+    <div class="card-body">
+        @await Html.PartialAsync("_Form", Model)
+    </div>
+</div>
+

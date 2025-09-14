@@ -21,7 +21,9 @@ public class GetUserByIdQueryHandler : IRequestHandler<GetUserByIdQueryRequest, 
             Name = user.Name,
             Email = user.Email,
             Phone = user.Phone,
-            Department = user.Department
+            DepartmentId = user.DepartmentId,
+            DepartmentName = user.DepartmentName
+            
         };
     }
 }

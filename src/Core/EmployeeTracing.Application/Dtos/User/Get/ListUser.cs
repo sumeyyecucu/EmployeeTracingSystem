@@ -1,4 +1,4 @@
-﻿namespace EmployeeTracing.Application.RequestDtos.User;
+﻿namespace EmployeeTracing.Application.Dtos.User.Get;
 
 public class ListUser
 {
@@ -6,5 +6,6 @@ public class ListUser
     public string? PhoneNumber {get; set;}
     public string? NameSurname {get; set;}
     public string? Email {get; set;}
-    public string? Username {get; set;}
+    public Guid? DepartmentId {get; set;}
+    public string? DepartmentName {get; set;}
 }

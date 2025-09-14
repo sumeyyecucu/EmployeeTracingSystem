@@ -1,4 +1,4 @@
-﻿namespace EmployeeTracing.Application.Features.Commands.User.CreateUser;
+﻿namespace EmployeeTracing.Application.Features.Commands.AppUser.CreateUser;
 
 public class CreateUserCommandResponse
 {

@@ -36,4 +36,15 @@ public class AppUser : IdentityUser<string>
     {
         return new AppUser(id,nameSurname, userName,email, phoneNumber, state, departmentId);
     }
+    
+
+    public void Update(string? nameSurname, string? userName, string? email, string? phoneNumber, Guid? departmentId)
+    {
+        NameSurname = nameSurname;
+        UserName = userName;
+        Email = email;
+        PhoneNumber = phoneNumber;
+        DepartmentId = departmentId;
+        
+    }
 }

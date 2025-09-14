@@ -1,4 +1,5 @@
-﻿using EmployeeTracing.Application.RequestDtos.User;
+﻿using EmployeeTracing.Application.Dtos.User.Get;
+using EmployeeTracing.Application.RequestDtos.User;
 
 namespace EmployeeTracing.Application.Features.Queries.AppUser.GetAllUsers;
 

@@ -1,4 +1,4 @@
-﻿namespace EmployeeTracing.Application.RequestDtos.User;
+﻿namespace EmployeeTracing.Application.Dtos.User.Create;
 
 public class CreateUserResponse
 {

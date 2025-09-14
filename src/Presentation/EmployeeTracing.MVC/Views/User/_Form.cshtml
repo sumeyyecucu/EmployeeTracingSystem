@@ -1,0 +1,66 @@
+﻿@model EmployeeTracing.MVC.ViewModels.UserVm
+@{
+    // Create'te Id boş/Guid.Empty olur, Edit'te dolu gelir.
+    var isEdit = Model != null && Model.Id != string.Empty;
+}
+
+<form id="invForm"
+      method="post"
+      enctype="multipart/form-data"
+      action="@(isEdit ? Url.Action("Edit","User") : Url.Action("Create","User"))">
+
+@Html.AntiForgeryToken()
+<input type="hidden" asp-for="Id" />
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+ <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="NameSurname">Ad Soyad</label>
+      <input asp-for="NameSurname" class="form-control" placeholder="Örn: Ali Kaya">
+      <span class="text-danger" asp-validation-for="NameSurname"></span>
+    </div>
+    
+  <div class="form-group col-md-6 mb-3">
+    <label asp-for="Email">Email</label>
+    <input asp-for="Email" class="form-control" placeholder="ali@ornek.com">
+    <span class="text-danger" asp-validation-for="Email"></span>
+  </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="PhoneNumber">Telefon</label>
+      <input asp-for="PhoneNumber" type="tel" class="form-control" placeholder="05xx xxx xx xx" />
+      <span class="text-danger" asp-validation-for="PhoneNumber"></span>
+    </div>
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="DepartmentId">Departman</label>
+      <select asp-for="DepartmentId" class="form-control"
+              asp-items="ViewBag.Departments"></select>
+      <span class="text-danger" asp-validation-for="DepartmentId"></span>
+    </div>
+  </div> 
+@if (!(isEdit))
+{
+  <div class="form-row">
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="Password">Şifre</label>
+      <input asp-for="Password" type="password" class="form-control" autocomplete="new-password" />
+      <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-6 mb-3">
+      <label asp-for="ConfirmPassword">Şifre (tekrar)</label>
+      <input asp-for="ConfirmPassword" type="password" class="form-control" autocomplete="new-password" />
+      <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+    </div>
+
+  </div>
+}
+<!-- Butonlar -->
+  <div class="d-flex justify-content-end">
+    <a asp-action="Index" class="btn btn-secondary mr-2">Vazgeç</a>
+    <button type="submit" class="btn btn-primary">
+      <i class="fas fa-save mr-1"></i> Kaydet
+    </button>
+  </div>
+</form>
