@@ -1,4 +1,4 @@
-﻿@model List<EmployeeTracing.Application.RequestDtos.Configuration.MenuDto>
+﻿@model List<EmployeeTracing.Application.Dtos.Configuration.MenuDto>
 @{
     ViewData["Title"] = "Yetkiler / Endpoint Listesi";
 }
@@ -61,6 +61,7 @@
                                                             data-bs-target="#assignRoleModal"
                                                             data-menu="@menu.Name"
                                                             data-definition="@act.Definition"
+                                                            data-permission = @act.PermissionKey
                                                             data-actiontype="@act.ActionType"
                                                             data-code="@act.Code">
                                                         Rol Ata
@@ -100,6 +101,7 @@
                     <input type="hidden" name="Definition" id="inputDefinition" />
                     <input type="hidden" name="Code" id ="inputCode"/>
                     <input type="hidden" name="ActionType" id="inputActionType" />
+                    <input type="hidden" name="Permission" id="inputPermissionKey" />
 
                     <div class="mb-3">
                         <label class="form-label">Rol Seç
@@ -142,12 +144,14 @@
       const definition = btn.getAttribute('data-definition') || '';
       const actionType = btn.getAttribute('data-actiontype') || '';
       const code = btn.getAttribute('data-code') || '';
+      const permissionKey = btn.getAttribute('data-permission') || '';
 
       // hidden alanları doldur (POST için)
       document.getElementById('inputMenu').value = menu;
       document.getElementById('inputDefinition').value = definition;
       document.getElementById('inputActionType').value = actionType;
       document.getElementById('inputCode').value = code;
+      document.getElementById('inputPermissionKey').value = permissionKey;
 
       const title = assignRoleModal.querySelector('.modal-title');
       if (title) title.textContent = `Rol Ata – ${menu} / ${definition}`;
@@ -195,7 +199,3 @@
     });
   });
 </script>
-
-
-
-

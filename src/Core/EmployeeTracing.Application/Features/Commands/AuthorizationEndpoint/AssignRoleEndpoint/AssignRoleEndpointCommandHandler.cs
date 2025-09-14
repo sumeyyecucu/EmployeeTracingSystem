@@ -14,7 +14,7 @@ public class AssignRoleEndpointCommandHandler : IRequestHandler<AssignRoleEndpoi
 
     public async  Task<AssignRoleEndpointCommandResponse> Handle(AssignRoleEndpointCommandRequest request, CancellationToken cancellationToken)
     {
-        await _authorizationEndpointService.AssignRoleEndpointAsync(request.Roles, request.Menu, request.Code,
+        await _authorizationEndpointService.AssignRoleEndpointAsync(request.Roles, request.Menu, request.Permission,request.Code,
             request.Type);
         return new AssignRoleEndpointCommandResponse();
         { };
