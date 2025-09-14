@@ -8,4 +8,5 @@ public class AssignRoleEndpointCommandRequest : IRequest<AssignRoleEndpointComma
     public string Menu { get; set; }
     public Type Type { get; set; }
     public string Code { get; set; }
+    public string Permission { get; set; }
 }

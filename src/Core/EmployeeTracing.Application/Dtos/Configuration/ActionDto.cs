@@ -1,6 +1,4 @@
-﻿using EmployeeTracing.Domain.Enums;
-
-namespace EmployeeTracing.Application.RequestDtos.Configuration;
+﻿namespace EmployeeTracing.Application.Dtos.Configuration;
 
 public class ActionDto
 {
@@ -8,4 +6,6 @@ public class ActionDto
     public string Code { get; set; }
     public string HttpType { get; set; }
     public string Definition { get; set; }
+    public string PermissionKey { get; set; }
+    
 }

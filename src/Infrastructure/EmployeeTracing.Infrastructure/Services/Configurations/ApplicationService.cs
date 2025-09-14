@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 using EmployeeTracing.Application.Attributes;
-using EmployeeTracing.Application.RequestDtos.Configuration;
+using EmployeeTracing.Application.Dtos.Configuration;
 using EmployeeTracing.Application.ServiceAbstractions.Configurations;
 using EmployeeTracing.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
@@ -42,6 +42,7 @@ public class ApplicationService : IApplicationService
                 {
                     ActionType = Enum.GetName(typeof(ActionType), auth.Action),
                     Definition = auth.Definition,
+                    PermissionKey = auth.PermissionKey,
                 };
                 var httpAttribute =
                     attributes.FirstOrDefault(a => a.GetType().IsAssignableTo(typeof(HttpMethodAttribute)))
@@ -58,9 +59,4 @@ public class ApplicationService : IApplicationService
         return menus;
     }
 }
-    
-    
-               
-           
-
 
