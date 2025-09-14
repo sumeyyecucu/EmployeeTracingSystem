@@ -4,6 +4,7 @@ using EmployeeTracing.Application.Features.Commands.InventoryType.DeleteInventor
 using EmployeeTracing.Application.Features.Queries.InventoryType.GetAllInventoryType;
 using EmployeeTracing.Domain.Enums;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +21,7 @@ public class InventoryTypeController : Controller
     }
 
     [HttpGet ("Create")]
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
         var response = await _mediator.Send(new GetAllInventoryTypeQueryRequest());
@@ -28,7 +30,7 @@ public class InventoryTypeController : Controller
 
     [HttpPost("Create")]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Envanter Türü", Action = ActionType.Writing , Definition = "Create InventoryType")]
+    [AuthorizeDefinition (Menu = "Envanter Türü", Action = ActionType.Writing , Definition = "Envanter Tipi Ekleme", PermissionKey = "InventoryType.Create")]
     public async Task<IActionResult> Create(CreateInventoryTypeCommandRequest request)
     {
         if (!ModelState.IsValid)
@@ -52,7 +54,7 @@ public class InventoryTypeController : Controller
 
     [HttpPost("Delete")]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Envanter Türü", Action = ActionType.Deleting , Definition = "Delete InventoryType")]
+    [AuthorizeDefinition (Menu = "Envanter Türü", Action = ActionType.Deleting , Definition = "Envanter Tipi Silme", PermissionKey = "InventoryType.Delete")]
     public async Task Delete(DeleteInventoryTypeCommandRequest request)
     { 
         await _mediator.Send(request);

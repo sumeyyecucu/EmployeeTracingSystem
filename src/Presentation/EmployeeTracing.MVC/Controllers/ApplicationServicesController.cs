@@ -20,7 +20,7 @@ public class ApplicationServicesController : Controller
     }
 
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Application Services" , Action = ActionType.Reading , Definition = "Yetkileri Listeleme")]
+    [AuthorizeDefinition(Menu = "Yetkiler", Action = ActionType.Reading, Definition = "Yetkileri Listeleme")]
     public async Task<IActionResult> Index()
     {
         var datas = _applicationService.GetAuthorizeDefinitionEndpoint(typeof(Program));
@@ -30,6 +30,6 @@ public class ApplicationServicesController : Controller
             roleNames.Add(role.Name);
         ViewData["Roles"] = roleNames;
         return View("~/Views/ApplicationServices/Index.cshtml", datas);
-            
+         
     }
 }

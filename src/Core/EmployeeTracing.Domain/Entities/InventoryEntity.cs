@@ -8,7 +8,7 @@ public class InventoryEntity : BaseEntity
 {
     public string? Brand { get; private set; }
     public string? Model { get;private set; }
-    public int SerialNumber { get;private set; }
+    public string? SerialNumber { get;private set; }
     public ICollection<PhotoEntity>? Photos { get; set; }
     public State State { get;private set; }
     public ICollection<DebitEntity>? Debits { get; set; }
@@ -17,7 +17,7 @@ public class InventoryEntity : BaseEntity
 
     
 
-    private InventoryEntity(Guid id,string brand, string model, int serialNumber,  State state, Guid inventoryTypeId)
+    private InventoryEntity(Guid id,string brand, string model, string serialNumber,  State state, Guid inventoryTypeId)
     {
         Id = id;
         Brand = brand;
@@ -28,7 +28,7 @@ public class InventoryEntity : BaseEntity
        
     }
 
-    public static InventoryEntity Create(Guid id, string brand, string model, int serialNumber,
+    public static InventoryEntity Create(Guid id, string brand, string model, string serialNumber,
         State state, Guid inventoryTypeId)
     {
         if (string.IsNullOrWhiteSpace(brand))
@@ -36,15 +36,10 @@ public class InventoryEntity : BaseEntity
             throw new ArgumentException("Brand name cannot be empty");
         }
 
-        if (serialNumber <= 0)
-        {
-            throw new ArgumentException("Serial number must be greater than zero");
-        }
-
         return new InventoryEntity(id, brand, model, serialNumber, state, inventoryTypeId );
     }
 
-    public void Update(string brand, string model, int serialNumber,
+    public void Update(string brand, string model, string serialNumber,
         State state, Guid inventoryTypeId)
     {
         Brand = brand;

@@ -21,7 +21,17 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="Features\Commands\Account\" />
       <Folder Include="Features\Commands\Upload\" />
+      <Folder Include="Features\Commands\User\LoginUser\" />
+      <Folder Include="RequestDtos\Configuration\" />
+      <Folder Include="RequestDtos\Inventory\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Compile Remove="RequestDtos\Inventory\GetInventoryDto.cs" />
+      <Compile Remove="Features\Commands\User\LoginUser\LoginUserCommandHandler.cs" />
+      <Compile Remove="Features\Commands\User\LoginUser\LoginUserCommandResponse.cs" />
     </ItemGroup>
 
 </Project>

@@ -12,6 +12,8 @@ public class EndpointEntity : BaseEntity
     public string HttpType { get; set; }
     public string Definition { get; set; }
     public string Code { get; set; }
+    public string Permission { get; set; } 
+    public Guid MenuId { get; set; }
     public MenuEntity Menu { get; set; }
     public ICollection<AppRole> Roles { get; set; }
     

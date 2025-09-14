@@ -1,9 +1,11 @@
-﻿using EmployeeTracing.Application.Features.Commands.Leaves.CreateLeave;
+﻿using EmployeeTracing.Application.Attributes;
+using EmployeeTracing.Application.Features.Commands.Leaves.CreateLeave;
 using EmployeeTracing.Application.Features.Commands.Leaves.DeleteLeave;
 using EmployeeTracing.Application.Features.Commands.Leaves.SetLeaveApproval;
 using EmployeeTracing.Application.Features.Queries.Employee.GetAllEmployee;
 using EmployeeTracing.Application.Features.Queries.Leaves.GetAllLeaves;
 using EmployeeTracing.Application.Features.Queries.Leaves.GetLeaveById;
+using EmployeeTracing.Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
@@ -22,6 +24,7 @@ public class LeaveController : Controller
     }
 
     [HttpGet]
+    [AuthorizeDefinition (Menu = "İzin", Action = ActionType.Reading , Definition = "İzinleri Listeleme", PermissionKey = "Leave.Get")]
     public async Task<IActionResult> Index(GetAllLeavesQueryRequest request)
     {
         var responses = await _mediator.Send(request);
@@ -30,13 +33,14 @@ public class LeaveController : Controller
     }
     
     [HttpGet]
-    
+    [AuthorizeDefinition (Menu = "İzin", Action = ActionType.Writing , Definition = "Yeni İzin Oluşturma Formu", PermissionKey = "Leave.Create")]
     public async Task<IActionResult> Create()
     {
         ViewBag.Employees = await LoadEmployees();
         return View();
     }
     [HttpPost]
+    [AuthorizeDefinition (Menu = "İzin", Action = ActionType.Reading , Definition = "Yeni İzin Oluşturma", PermissionKey = "Leave.Create")]
     public async Task<IActionResult> Create(CreateLeaveCommandRequest request)
     {
         if (request.EmployeeId == Guid.Empty)
@@ -47,10 +51,11 @@ public class LeaveController : Controller
         }
 
         var response = await _mediator.Send(request);
-        return RedirectToAction("Details", new { id = response.Id});
+        return Ok(new { success = true });
     }
 
     [HttpGet]
+    [AuthorizeDefinition (Menu = "İzin", Action = ActionType.Reading , Definition = "İzin Detayı", PermissionKey = "Leave.Details")]
     public async Task<IActionResult> Details(GetLeaveByIdQueryRequest request)
     {
         var response= await _mediator.Send(request);
@@ -58,6 +63,7 @@ public class LeaveController : Controller
     }
 
     [HttpPost]
+    [AuthorizeDefinition (Menu = "İzin", Action = ActionType.Deleting , Definition = "İzin Silme", PermissionKey = "Leave.Delete")]
     public async Task<IActionResult> Delete(DeleteLeaveCommandRequest request)
     {
         await _mediator.Send(request);
@@ -65,6 +71,7 @@ public class LeaveController : Controller
     }
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [AuthorizeDefinition (Menu = "İzin", Action = ActionType.Updating , Definition = "İzin Onaylama", PermissionKey = "Leave.Approve")]
     public async Task<IActionResult> SetApproval(Guid id, [BindRequired] bool approve, CancellationToken ct)
     {
         var result = await _mediator.Send(new SetLeaveApprovalCommandRequest() { Id = id, Approve = approve }, ct);

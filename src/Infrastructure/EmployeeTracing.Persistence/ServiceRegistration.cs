@@ -68,5 +68,6 @@ public static class ServiceRegistration
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IRoleService, RoleService>();
         services.AddScoped<IAuthorizationEndpointService, AuthorizationEndpointService>();
+        services.AddScoped<IIdentityService, IdentityService>();
     }
 }

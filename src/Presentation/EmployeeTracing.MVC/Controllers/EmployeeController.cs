@@ -29,7 +29,7 @@ public class EmployeesController : Controller
     }
 
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Reading , Definition = "Personelleri Listele")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Reading , Definition = "Personelleri Listele", PermissionKey = "Personal.Get")]
     public async Task<IActionResult> Index(GetEmployeeByStatusQueryRequest request)
     {
         var result = await _mediator.Send(request);
@@ -39,7 +39,7 @@ public class EmployeesController : Controller
 
 
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Reading , Definition = "Yeni Personel Ekleme Formu")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Writing , Definition = "Personel Ekle" , PermissionKey = "Personal.Create")]
     public async Task<IActionResult> Create()
     {
         ViewBag.Departments = await LoadDepartments();
@@ -48,7 +48,7 @@ public class EmployeesController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Writing , Definition = "Personel Ekle")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Writing , Definition = "Personel Ekle",  PermissionKey = "Personal.Create")]
     public async Task<IActionResult> Create(CreateEmployeeCommandRequest request)
     {
         if (request.DepartmentId == Guid.Empty)
@@ -58,12 +58,12 @@ public class EmployeesController : Controller
             return View();
         }
 
-        var response = await _mediator.Send(request);
-        return RedirectToAction("Details", new { id = response.EmployeeId});
+        var resp = await _mediator.Send(request);
+        return Ok(new { success = true });
     }
 
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Reading , Definition = "Personel Detayı Görüntüleme")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Reading , Definition = "Personel Detayı Görüntüleme", PermissionKey = "Personal.Details")]
     public async Task<IActionResult> Details(GetEmployeeByIdQueryRequest request)
     {
         var result = await _mediator.Send(request);
@@ -71,7 +71,7 @@ public class EmployeesController : Controller
     }
 
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Reading , Definition = "Get Document Form")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Writing , Definition = "Doküman Ekle" ,PermissionKey = "Personal.AddDocument")]
     public IActionResult AddDocument(Guid id)
     {
         var model = new UploadDocumentCommandRequest() { EmployeeId = id };
@@ -80,7 +80,7 @@ public class EmployeesController : Controller
 
 
     [HttpPost]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Writing , Definition = "Create Document")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Writing , Definition = "Doküman Ekle" ,PermissionKey = "Personal.AddDocument")]
     public async Task<IActionResult> AddDocument(Guid id, string title, List<IFormFile> files)
     {
         if (files == null || !files.Any() || files.All(f => f == null || f.Length == 0))
@@ -104,7 +104,7 @@ public class EmployeesController : Controller
     }
 
     [HttpPost]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Deleting , Definition = "Personel Sil")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Deleting , Definition = "Personel Sil", PermissionKey = "Personal.Delete")]
     public async Task<IActionResult> Delete([FromBody] DeleteEmployeeCommandRequest request)
     {
         try
@@ -120,7 +120,7 @@ public class EmployeesController : Controller
         }
     }
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Updating , Definition = "Get Update Employee Form")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Updating , Definition = "Personel Güncelle" , PermissionKey = "Personal.Update")]
     public async Task<IActionResult> Edit(Guid id)
     {
         var inv = await _mediator.Send(new GetEmployeeByIdQueryRequest() { Id = id });
@@ -151,7 +151,7 @@ public class EmployeesController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Writing , Definition = "Personel Güncelle")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Updating , Definition = "Personel Güncelle" , PermissionKey = "Personel.Update")]
     public async Task<IActionResult> Edit(UpdateEmployeeCommandRequest request)
     {
         if (!ModelState.IsValid)
@@ -160,7 +160,7 @@ public class EmployeesController : Controller
         try
         {
             var response = await  _mediator.Send(request);
-            return RedirectToAction("Details", new { id = response.Id});
+            return Ok(new { success = true });
             
         }
         catch (InvalidOperationException ex)
@@ -172,9 +172,6 @@ public class EmployeesController : Controller
             return StatusCode(500, new { message = "Beklenmeyen bir hata." });
         }
     }
-
-
-
 
     private async Task<List<SelectListItem>> LoadDepartments()
     {

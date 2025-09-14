@@ -1,7 +1,10 @@
+    using System.Security.Claims;
 using System.Text;
 using EmployeeTracing.Application;
 using EmployeeTracing.Application.Features.Commands.Employee.CreateEmployee;
+using EmployeeTracing.Application.ServiceAbstractions;
 using EmployeeTracing.Infrastructure;
+using EmployeeTracing.MVC.Filters;
 using EmployeeTracing.Persistence;
 using EmployeeTracing.Persistence.Context;
 using FluentValidation;
@@ -12,7 +15,10 @@ using Microsoft.IdentityModel.Tokens;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add<RolePermissionFilter>();
+});
 builder.Services.AddValidatorsFromAssemblyContaining<CreateEmployeeCommandValidator>();
 
 // Eğer pipeline’da otomatik çalışmasını istersen:
@@ -32,7 +38,9 @@ builder.Services.AddAuthentication()
             IssuerSigningKey =
                 new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecurityKey"])),
             LifetimeValidator = (notBefore, expires, securityToken, validationParameters) =>
-                expires != null ? expires > DateTime.UtcNow : false
+                expires != null ? expires > DateTime.UtcNow : false,
+            NameClaimType = "fullName",
+            
         
         });
 builder.Services.AddPersistenceServices();
@@ -45,7 +53,15 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<EmployeeTracingDbContext>();
     await db.Database.MigrateAsync();         
     
+} 
+using (var scope = app.Services.CreateScope())
+{ 
+    var seeder = scope.ServiceProvider.GetRequiredService<IIdentityService>();
+    await seeder.SeedAdminAsync(scope.ServiceProvider);
 }
+
+
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -63,7 +79,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
         name: "default",
-        pattern: "{controller=User}/{action=LoginUser}/{id?}")
+        pattern: "{controller=Account}/{action=LoginUser}/{id?}")
     .WithStaticAssets();
 
 

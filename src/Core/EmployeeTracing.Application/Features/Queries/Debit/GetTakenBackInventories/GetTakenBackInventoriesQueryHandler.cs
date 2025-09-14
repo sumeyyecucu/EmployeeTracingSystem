@@ -23,6 +23,7 @@ public class GetTakenBackInventoriesQueryHandler : IRequestHandler<GetTakenBackI
                 Model = debit.Inventory.Model,
                 SerialNumber = debit.Inventory.SerialNumber,
                 InventoryType = debit.Inventory.InventoryType.Name,
+                RevocationDate = debit.RevocationDate,
                 State = debit.Inventory.State,
                 AssignedEmployeeName = debit.Employee.NameSurname
             })

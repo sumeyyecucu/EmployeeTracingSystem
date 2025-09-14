@@ -37,9 +37,9 @@
 
     // ---- Edit preload (server’dan camelCase JSON veriyorsun)
     const existing = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
-    Model?.ExistingPhotos ?? new List<EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory.InventoryPhotoDto>(),
-    new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }
-    ));
+                       Model?.ExistingPhotos ?? new List<EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory.InventoryPhotoDto>(),
+                       new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }
+                     ));
     existing.forEach(p => {
       const mock = { name: p.name || ("photo_"+p.id), size: p.size || 12345, accepted: true };
       dz.emit("addedfile", mock);
@@ -89,3 +89,36 @@
     console.log("invForm bound; existing:", existing.length);
   })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $(function () {
+      $('#invForm').on('submit', function (e) {
+        e.preventDefault();
+
+        $.ajax({
+          url: $(this).attr('action'),
+          type: 'POST',
+          data: $(this).serialize(),
+          success: function (res) {
+            // success:true bekliyorsan JSON kontrol edebilirsin
+            Swal.fire({
+              icon: 'success',
+              title: 'Kaydedildi',
+              text: 'Envanter başarıyla kaydedildi.',
+              confirmButtonText: 'Tamam'
+            }).then(() => {
+              window.location.href = '@Url.Action("Index","Inventory")';
+            });
+          },
+          error: function (xhr) {
+            Swal.fire({
+              icon: 'error',
+              title: 'Hata',
+              text: xhr.responseText || 'Kayıt sırasında bir hata oluştu.'
+            });
+          }
+        });
+      });
+    });
+  </script>

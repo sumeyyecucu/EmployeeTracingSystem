@@ -1,4 +1,4 @@
-﻿using EmployeeTracing.Application.RequestDtos.Role;
+﻿using EmployeeTracing.Application.Dtos.Role;
 using EmployeeTracing.Domain.Entities;
 
 namespace EmployeeTracing.Application.ServiceAbstractions;

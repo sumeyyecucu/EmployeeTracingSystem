@@ -1,7 +1,9 @@
 ﻿using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
+using EmployeeTracing.Application.Attributes;
 using EmployeeTracing.Application.Features.Commands.Document.DeleteDocument;
 using EmployeeTracing.Application.Features.Queries.Document.GetDocumentById;
+using EmployeeTracing.Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.StaticFiles;
@@ -24,6 +26,7 @@ namespace EmployeeTracing.MVC.Controllers;
         // /Document/delete/{docId}
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [AuthorizeDefinition (Menu = "Doküman", Action = ActionType.Deleting , Definition = "Doküman Sil",  PermissionKey = "Document.Delete")]
         public async Task<IActionResult> Delete( DeleteDocumentCommandRequest request)
         {
             var resp = await _mediator.Send(request);
@@ -37,6 +40,7 @@ namespace EmployeeTracing.MVC.Controllers;
         }
         
         [HttpGet]
+        [AuthorizeDefinition (Menu = "Doküman", Action = ActionType.Reading , Definition = "Doküman Görüntüle",  PermissionKey = "Document.Preview")]
         public async Task<IActionResult> PreviewDocument([FromRoute] Guid id)
         {
             var doc = await _mediator.Send(new GetDocumentByIdQueryRequest { DocumentId = id });

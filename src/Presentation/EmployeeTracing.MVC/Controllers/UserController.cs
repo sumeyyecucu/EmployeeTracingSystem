@@ -2,12 +2,12 @@
 using EmployeeTracing.Application.Attributes;
 using EmployeeTracing.Application.Dtos.User.Create;
 using EmployeeTracing.Application.Dtos.User.Update;
+using EmployeeTracing.Application.Features.Commands.AppUser.AssignRoleToUser;
 using EmployeeTracing.Application.Features.Commands.AppUser.CreateUser;
 using EmployeeTracing.Application.Features.Commands.AppUser.DeleteUser;
 using EmployeeTracing.Application.Features.Commands.AppUser.UpdateUser;
 using EmployeeTracing.Application.Features.Commands.Inventory.UpdateInventory;
 using EmployeeTracing.Application.Features.Commands.Upload.UploadPhoto.InventoryPhoto;
-using EmployeeTracing.Application.Features.Commands.User.AssignRoleToUser;
 using EmployeeTracing.Application.Features.Queries.AppUser.GetAllUsers;
 using EmployeeTracing.Application.Features.Queries.AppUser.GetRolesToUser;
 using EmployeeTracing.Application.Features.Queries.AppUser.GetUserById;

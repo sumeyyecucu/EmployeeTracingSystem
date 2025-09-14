@@ -28,7 +28,7 @@ public class InventoryController : Controller
     }
 
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Reading , Definition = "Get All Inventories")]
+    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Reading , Definition = "Envanterleri Listele", PermissionKey = "Inventory.Get" )]
     
     public async Task<IActionResult> Index(GetAllInventoriesQueryRequest request)
     {
@@ -37,7 +37,7 @@ public class InventoryController : Controller
     }
 
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Reading , Definition = "Get Inventory Create Form")]
+    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Writing , Definition = "Envanter Oluşturma Formu", PermissionKey = "Inventory.Create" )]
     public async Task<IActionResult> Create()
     {
         ViewBag.InventoryTypes = await LoadInventoryTypes();
@@ -46,7 +46,7 @@ public class InventoryController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Writing , Definition = "Create Inventory")]
+    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Writing , Definition = "Yeni Envanter", PermissionKey = "Inventory.Create" )]
     public async Task<IActionResult> Create(CreateInventoryCommandRequest request,
         [FromForm] List<IFormFile> Photos)
     {
@@ -68,11 +68,11 @@ public class InventoryController : Controller
             });
         }
 
-        return RedirectToAction("Details", new { id = createResp.InventoryId});
+        return Ok(new { success = true });
     }
 
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Reading , Definition = "Get Inventory Details")]
+    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Reading , Definition = "Envanter Detayları",  PermissionKey = "Inventory.Details" )]
     public async Task<IActionResult> Details(GetInventoryByIdQueryRequest request)
     {
         GetInventoryByIdQueryResponse result = await _mediator.Send(request);
@@ -80,7 +80,7 @@ public class InventoryController : Controller
     }
 
     [HttpPost]
-    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Deleting , Definition = "Delete Inventory")]
+    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Deleting , Definition = "Envanter Sil", PermissionKey = "Inventory.Delete" )]
     public async Task<IActionResult> Delete(DeleteInventoryCommandRequest request)
     {
         await _mediator.Send(request);
@@ -88,7 +88,7 @@ public class InventoryController : Controller
     }
     
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Reading , Definition = "Get Update Inventory Form")]
+    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Updating , Definition = "Envanter Güncelleme Formu", PermissionKey = "Inventory.Update" )]
     public async Task<IActionResult> Edit(Guid id)
     {
         var inv = await _mediator.Send(new GetInventoryByIdQueryRequest { Id = id });
@@ -111,7 +111,7 @@ public class InventoryController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Updating , Definition = "Update Inventory")]
+    [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Updating , Definition = "Envanter Güncelleme", PermissionKey = "Inventory.Update" )]
     public async Task<IActionResult> Edit(UpdateInventoryCommandRequest request, List<IFormFile> Photos)
     {
         if (!ModelState.IsValid)
@@ -130,7 +130,7 @@ public class InventoryController : Controller
             }
             await  _mediator.Send(request);
 
-            return RedirectToAction("Details", new { id = request.Id});
+            return Ok(new { success = true });
             
         }
         catch (InvalidOperationException ex)

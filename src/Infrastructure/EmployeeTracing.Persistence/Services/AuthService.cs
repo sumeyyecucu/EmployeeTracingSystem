@@ -1,6 +1,5 @@
-﻿using EmployeeTracing.Application.Exceptions;
-using EmployeeTracing.Application.Features.Commands.User.LoginUser;
-using EmployeeTracing.Application.RequestDtos.Token;
+﻿using EmployeeTracing.Application.Dtos.Token;
+using EmployeeTracing.Application.Exceptions;
 using EmployeeTracing.Application.ServiceAbstractions;
 using EmployeeTracing.Application.ServiceAbstractions.Token;
 using EmployeeTracing.Domain.Entities;
@@ -25,34 +24,33 @@ public class AuthService : IAuthService
 
    
 
-    public async Task<TokenDto> LoginAsync(string userNameOrEmail, string password, int minutesToExpire)
+    public async Task<TokenDto?> LoginAsync(string userNameOrEmail, string password, int minutesToExpire)
     {
-        AppUser user = await  _userManager.FindByNameAsync(userNameOrEmail);
-        if (user == null)
-        {
-            user = await _userManager.FindByEmailAsync(userNameOrEmail);
-        }
+        
+        var user = await _userManager.FindByNameAsync(userNameOrEmail)
+                   ?? await _userManager.FindByEmailAsync(userNameOrEmail);
 
-        if (user == null)
-        {
-            throw new NotFoundUserException();
-        }
-        SignInResult signInResult = await _signInManager.PasswordSignInAsync(user, password, false, false);
-        if (signInResult.Succeeded)
-        {
-            TokenDto token= _tokenHandler.CreateAccessToken(minutesToExpire);
-            await _userServices.UpdateRefreshToken(token.RefreshToken, user, token.Expiration, 5); 
-            return token;
-        }
+        if (user is null)
+            return null;
+        var roles = await _userManager.GetRolesAsync(user);
 
-        throw new UnauthorizedAccessException();
+        var signInResult = await _signInManager.PasswordSignInAsync(user, password, false, false);
+
+        if (!signInResult.Succeeded)
+            return null;
+
+        var token = _tokenHandler.CreateAccessToken(minutesToExpire, user);
+        await _userServices.UpdateRefreshToken(token.RefreshToken, user, token.Expiration, 5);
+        return token;
     }
+
     public async Task<TokenDto> LoginRefreshTokenAsync(string refreshToken)
     {
         AppUser user = await _userManager.Users.FirstOrDefaultAsync(u => u.RefreshToken == refreshToken);
         if (user != null && user.RefreshTokenExpirationDate > DateTime.UtcNow)
         {
-            TokenDto token = _tokenHandler.CreateAccessToken(15);
+            var roles = await _userManager.GetRolesAsync(user);
+            TokenDto token = _tokenHandler.CreateAccessToken(15,user);
             await _userServices.UpdateRefreshToken(token.RefreshToken, user, token.Expiration, 5);
             return token;
         }

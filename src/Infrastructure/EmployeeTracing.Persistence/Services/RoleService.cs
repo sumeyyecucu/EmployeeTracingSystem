@@ -1,4 +1,4 @@
-﻿using EmployeeTracing.Application.RequestDtos.Role;
+﻿using EmployeeTracing.Application.Dtos.Role;
 using EmployeeTracing.Application.ServiceAbstractions;
 using EmployeeTracing.Domain.Entities;
 using Microsoft.AspNetCore.Identity;

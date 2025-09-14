@@ -29,7 +29,7 @@ public class DebitController : Controller
     }
     
       [HttpGet]
-      [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Reading , Definition = "Zimmetleri Listele")]
+      [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Reading , Definition = "Zimmetleri Listele" ,PermissionKey = "Debit.GetAllDebits")]
        public async Task<IActionResult> Index(Guid? employeeId, int? statusActive, int? statusPassive)
         {
             ViewBag.EmployeeList = await LoadEmployees(employeeId);
@@ -50,7 +50,7 @@ public class DebitController : Controller
 
     
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Reading , Definition = "Zimmet Oluşturma Formu")]
+    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Writing , Definition = "Zimmet Oluşturma Formu", PermissionKey = "Debit.Create")]
     public async Task<IActionResult> Create()
     {
         ViewBag.Employees = await LoadEmployees();
@@ -60,7 +60,7 @@ public class DebitController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Writing , Definition = "Yeni Zimmet")]
+    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Writing , Definition = "Yeni Zimmet" , PermissionKey = "Debit.Create")]
     public async Task<IActionResult> Create(CreateDebitCommandRequest request,
         [FromForm] List<IFormFile> Photos)
     {
@@ -84,17 +84,17 @@ public class DebitController : Controller
             });
         }
 
-        return RedirectToAction("Details", new { id = createResp.Id});
+        return Ok(new { success = true });
     }
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Reading , Definition = "Zimmet Detayını Getirme")]
+    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Reading , Definition = "Zimmet Detayını Getirme" , PermissionKey = "Debit.Detail")]
     public async Task<IActionResult> Details(GetDebitByIdQueryRequest request)
     {
         GetDebitByIdQueryResponse result = await _mediator.Send(request);
         return View(result);
     }
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Reading , Definition = "Zimmet Güncelleme Formu")]
+    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Updating , Definition = "Zimmet Güncelleme Formu", PermissionKey = "Debit.Update")]
     public async Task<IActionResult> Edit(Guid id)
     {
         var inv = await _mediator.Send(new GetDebitByIdQueryRequest() { Id = id });
@@ -117,7 +117,7 @@ public class DebitController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Updating , Definition = "Zimmet Güncelle")]
+    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Updating , Definition = "Zimmet Güncelle",PermissionKey = "Debit.Update")]
     public async Task<IActionResult> Edit(UpdateDebitCommandRequest request, List<IFormFile> Photos)
     {
         if (!ModelState.IsValid)
@@ -136,7 +136,7 @@ public class DebitController : Controller
             }
             await  _mediator.Send(request);
 
-            return RedirectToAction("Details", new { id = request.Id});
+            return Ok(new { success = true });
             
         }
         catch (InvalidOperationException ex)
@@ -149,7 +149,7 @@ public class DebitController : Controller
         }
     }
     [HttpPost]
-    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Deleting , Definition = "Zimmet Sil")]
+    [AuthorizeDefinition (Menu = "Zimmet", Action = ActionType.Deleting , Definition = "Zimmet Sil", PermissionKey = "Debit.Delete")]
     public async Task<IActionResult> Delete([FromForm] DeleteDebitCommandRequest request)
     {
         try
@@ -189,7 +189,7 @@ public class DebitController : Controller
             .Select(d => new SelectListItem
             {
                 Value = d.Id.ToString(),
-                Text = d.Brand + d.Model,
+                Text = d.Brand + " " +d.Model+ " (" + d.SerialNumber + ")",
             })
             .ToList();
     }

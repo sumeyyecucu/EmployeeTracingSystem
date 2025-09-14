@@ -1,4 +1,4 @@
-﻿using EmployeeTracing.Application.RequestDtos.Configuration;
+﻿using EmployeeTracing.Application.Dtos.Configuration;
 
 namespace EmployeeTracing.Application.ServiceAbstractions.Configurations;
 

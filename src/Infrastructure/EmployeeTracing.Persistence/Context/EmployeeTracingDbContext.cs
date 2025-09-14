@@ -44,6 +44,10 @@ public class EmployeeTracingDbContext : IdentityDbContext<AppUser, AppRole, stri
             .WithMany(d => d.Documents)
             .HasForeignKey(p => p.EmployeeId)
             .OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<EndpointEntity>()
+            .HasIndex(e => new { e.MenuId, e.Code, e.HttpType })
+            .IsUnique();
+
 
     }
 }

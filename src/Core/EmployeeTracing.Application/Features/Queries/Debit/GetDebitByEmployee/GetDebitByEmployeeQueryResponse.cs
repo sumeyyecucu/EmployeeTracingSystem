@@ -1,4 +1,4 @@
-﻿using EmployeeTracing.Application.RequestDtos.Inventory;
+﻿using EmployeeTracing.Application.Dtos.Inventory;
 using EmployeeTracing.Domain.Entities;
 
 namespace EmployeeTracing.Application.Features.Debit.Queries.GetDebitByEmployee;

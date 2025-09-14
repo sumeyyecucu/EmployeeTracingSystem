@@ -27,7 +27,7 @@ public class DepartmentController : Controller
 
     [HttpPost("Create")]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Departman", Action = ActionType.Writing , Definition = "Departman Ekle")]
+    [AuthorizeDefinition (Menu = "Departman", Action = ActionType.Writing , Definition = "Departman Ekle",  PermissionKey = "Department.Create")]
     public async Task<IActionResult> Create(CreateDepartmentCommandRequest request)
     {
         if (!ModelState.IsValid)
@@ -51,7 +51,7 @@ public class DepartmentController : Controller
 
     [HttpPost("Delete")]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Departman", Action = ActionType.Deleting , Definition = " Departman Sil")]
+    [AuthorizeDefinition (Menu = "Departman", Action = ActionType.Deleting , Definition = " Departman Sil", PermissionKey = "Department.Delete")]
     public async Task<IActionResult> Delete(DeleteDepartmentCommandRequest request)
     { 
         await _mediator.Send(request);

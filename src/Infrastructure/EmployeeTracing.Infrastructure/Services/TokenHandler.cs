@@ -1,8 +1,10 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using EmployeeTracing.Application.RequestDtos.Token;
+using EmployeeTracing.Application.Dtos.Token;
 using EmployeeTracing.Application.ServiceAbstractions.Token;
+using EmployeeTracing.Domain.Entities;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 
@@ -18,8 +20,9 @@ public class TokenHandler : ITokenHandler
         _configuration = configuration;
     }
 
-    public TokenDto CreateAccessToken(int minutes)
+    public TokenDto CreateAccessToken(int minutes, AppUser user)
     {
+
         TokenDto token = new();
         SymmetricSecurityKey securityKey = new (Encoding.UTF8.GetBytes(_configuration["Jwt:SecurityKey"]));
         SigningCredentials signingCredentials = new (securityKey, SecurityAlgorithms.HmacSha256);
@@ -29,7 +32,14 @@ public class TokenHandler : ITokenHandler
             issuer: _configuration["Jwt:Issuer"],
             signingCredentials: signingCredentials,
             expires: token.Expiration,
-            notBefore: DateTime.UtcNow
+            notBefore: DateTime.UtcNow,
+            claims: new List<Claim>
+            {
+                new(ClaimTypes.NameIdentifier, user.Id),
+                new(ClaimTypes.Name, user.UserName),         
+                new("fullName", user.NameSurname)         
+                
+            }
         );
         JwtSecurityTokenHandler tokenHandler = new();
         token.AccessToken = tokenHandler.WriteToken(securityToken);

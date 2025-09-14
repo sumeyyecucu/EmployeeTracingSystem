@@ -11,7 +11,7 @@ public class UpdateInventoryCommandRequest : IRequest<UpdateInventoryCommandResp
     public Guid Id { get; set; }
     public string? Brand { get; set; }
     public string? Model { get; set; }
-    public int SerialNumber { get; set; }
+    public string? SerialNumber { get; set; }
     public State State { get; set; }
     public Guid InventoryTypeId { get; set; } 
     public List<InventoryPhotoDto> ExistingPhotos { get; set; } = new(); 

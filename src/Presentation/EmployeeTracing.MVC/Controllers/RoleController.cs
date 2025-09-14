@@ -23,6 +23,7 @@ public class RoleController : Controller
     }
 
     [HttpGet ("Create")]
+    [AuthorizeDefinition (Menu = "Rol", Action = ActionType.Reading , Definition = "Rol Listele", PermissionKey = "Role.Get")]
     public async Task<IActionResult> Index()
     {
         var response = await _mediator.Send(new GetAllRoleQueryRequest());
@@ -31,6 +32,7 @@ public class RoleController : Controller
 
     [HttpPost("Create")]
     [ValidateAntiForgeryToken]
+    [AuthorizeDefinition (Menu = "Rol", Action = ActionType.Writing , Definition = "Rol Oluştur", PermissionKey = "Role.Create")]
     public async Task<IActionResult> Create(CreateRoleCommandRequest request)
     {
         if (!ModelState.IsValid)
@@ -52,15 +54,10 @@ public class RoleController : Controller
         }
     }
 
-    [HttpPut]
-    public async Task<IActionResult> Update(UpdateRoleCommandRequest request)
-    {
-        var model = await _mediator.Send(request);
-        return View(model);
-    }
 
     [HttpPost("Delete")]
     [ValidateAntiForgeryToken]
+    [AuthorizeDefinition (Menu = "Rol", Action = ActionType.Deleting , Definition = "Rol Sil", PermissionKey = "Role.Delete")]
     public async Task<IActionResult> Delete(DeleteRoleCommandRequest request)
     {
         if (request.Id == String.Empty)

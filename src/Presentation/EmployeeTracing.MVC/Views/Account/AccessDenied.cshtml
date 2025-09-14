@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Yetkisiz Erişim";
+    Layout = "_Layout";
+}
+<div class="container my-5">
+    <div class="alert alert-danger">
+        <h4 class="alert-heading">Yetkisiz erişim</h4>
+        <p>Bu sayfayı görüntülemek için yeterli izniniz yok.</p>
+        <hr />
+        <a class="btn btn-primary" href="@Url.Action("Index","Dashboard")">Ana sayfaya dön</a>
+    </div>
+</div>

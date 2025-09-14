@@ -1,5 +1,5 @@
-﻿using EmployeeTracing.Application.Repositories.DebitRepo;
-using EmployeeTracing.Application.RequestDtos.Inventory;
+﻿using EmployeeTracing.Application.Dtos.Inventory;
+using EmployeeTracing.Application.Repositories.DebitRepo;
 using EmployeeTracing.Domain.Entities;
 using MediatR;
 using Microsoft.EntityFrameworkCore;

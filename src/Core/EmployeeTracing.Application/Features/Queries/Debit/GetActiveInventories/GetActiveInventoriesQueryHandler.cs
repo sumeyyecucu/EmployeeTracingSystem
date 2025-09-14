@@ -1,10 +1,9 @@
-﻿using EmployeeTracing.Application.Repositories.DebitRepo;
-using EmployeeTracing.Application.Repositories.InventoryRepo;
-using EmployeeTracing.Domain.Entities;
+﻿using EmployeeTracing.Application.Features.Debit.Queries.GetActiveInventories;
+using EmployeeTracing.Application.Repositories.DebitRepo;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace EmployeeTracing.Application.Features.Debit.Queries.GetActiveInventories;
+namespace EmployeeTracing.Application.Features.Queries.Debit.GetActiveInventories;
 
 public class
     GetActiveInventoriesQueryHandler : IRequestHandler<GetActiveInventoriesQueryRequest,
