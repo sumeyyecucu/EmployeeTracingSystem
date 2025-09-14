@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace EmployeeTracing.Application.Features.Commands.User.AssignRoleToUser;
+namespace EmployeeTracing.Application.Features.Commands.AppUser.AssignRoleToUser;
 
 public class AssignRoleToUserCommandRequest : IRequest<Unit>
 {

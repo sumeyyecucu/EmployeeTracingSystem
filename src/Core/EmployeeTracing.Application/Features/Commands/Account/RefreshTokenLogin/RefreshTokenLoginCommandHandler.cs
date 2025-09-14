@@ -1,8 +1,8 @@
-﻿using EmployeeTracing.Application.RequestDtos.Token;
+﻿using EmployeeTracing.Application.Dtos.Token;
 using EmployeeTracing.Application.ServiceAbstractions;
 using MediatR;
 
-namespace EmployeeTracing.Application.Features.Commands.User.RefreshTokenLogin;
+namespace EmployeeTracing.Application.Features.Commands.Account.RefreshTokenLogin;
 
 public class RefreshTokenLoginCommandHandler : IRequestHandler<RefreshTokenLoginCommandRequest, RefreshTokenLoginCommandResponse>
 {

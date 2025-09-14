@@ -1,7 +1,7 @@
 ﻿using EmployeeTracing.Application.ServiceAbstractions;
 using MediatR;
 
-namespace EmployeeTracing.Application.Features.Commands.User.AssignRoleToUser;
+namespace EmployeeTracing.Application.Features.Commands.AppUser.AssignRoleToUser;
 
 public class AssignRoleToUserCommandHandler : IRequestHandler<AssignRoleToUserCommandRequest, Unit>
 {

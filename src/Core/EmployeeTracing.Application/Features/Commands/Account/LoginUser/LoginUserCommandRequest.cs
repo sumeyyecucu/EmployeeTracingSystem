@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace EmployeeTracing.Application.Features.Commands.User.LoginUser;
+namespace EmployeeTracing.Application.Features.Commands.Account.LoginUser;
 
 public class LoginUserCommandRequest : IRequest<LoginUserCommandResponse>
 {

@@ -1,4 +1,4 @@
-﻿namespace EmployeeTracing.Application.RequestDtos.Role;
+﻿namespace EmployeeTracing.Application.Dtos.Role;
 
 public class RoleDto
 {

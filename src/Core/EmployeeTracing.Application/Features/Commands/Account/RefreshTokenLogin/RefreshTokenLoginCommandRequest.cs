@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace EmployeeTracing.Application.Features.Commands.User.RefreshTokenLogin;
+namespace EmployeeTracing.Application.Features.Commands.Account.RefreshTokenLogin;
 
 public class RefreshTokenLoginCommandRequest : IRequest<RefreshTokenLoginCommandResponse>
 {

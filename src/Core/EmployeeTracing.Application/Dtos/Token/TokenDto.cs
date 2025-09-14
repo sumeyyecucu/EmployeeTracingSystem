@@ -1,4 +1,4 @@
-﻿namespace EmployeeTracing.Application.RequestDtos.Token;
+﻿namespace EmployeeTracing.Application.Dtos.Token;
 
 public class TokenDto
 {
