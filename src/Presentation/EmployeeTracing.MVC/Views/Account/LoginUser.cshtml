@@ -1,4 +1,4 @@
-﻿@model EmployeeTracing.Application.Features.Commands.User.LoginUser.LoginUserCommandRequest
+﻿@model EmployeeTracing.Application.Features.Commands.Account.LoginUser.LoginUserCommandRequest
 @{
 ViewBag.Title = "Giriş Yap";
 Layout = null;
@@ -78,7 +78,19 @@ Layout = null;
             background:#fff4f4; border:1px solid #ffd1d1; color:#9b1c1c;
             padding:10px 12px; border-radius:10px; font-size:.95rem; margin-top:8px;
         }
+        .alert{ padding:12px 14px; border-radius:10px; }
+        .alert-danger{ background:#fee2e2; border:1px solid #fecaca; color:#991b1b; }
+
+       
+        .validation-summary-errors { margin-bottom:12px; }
+        .validation-summary-errors ul{ margin:0; padding-left:0; }
+        .validation-summary-errors li{ list-style:none; }
+
+        
+        .validation-summary-valid{ display:none; }
     </style>
+
+    
 </head>
 <body>
 
@@ -101,17 +113,18 @@ Layout = null;
 
     <div class="divider"></div>
 
-    <form asp-action="LoginUser" asp-controller="User" method="post" novalidate>
+    <form asp-action="LoginUser" asp-controller="Account" method="post" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
         @Html.AntiForgeryToken()
 
-        <div asp-validation-summary="ModelOnly" class="validation" style="display:@(ViewData.ModelState?.ErrorCount>0 ? "block":"none")"></div>
+        
 
         <label asp-for="UserNameOrEmail">Kullanıcı adı veya e-posta</label>
-        <input asp-for="UserNameOrEmail" class="input" autocomplete="username" placeholder="ornek@firma.com" />
+        <input asp-for="UserNameOrEmail" class="input" autocomplete="username" placeholder="ornek@firma.com"/>
         <span asp-validation-for="UserNameOrEmail" class="text-danger" style="font-size:.9rem"></span>
 
         <label asp-for="Password">Şifre</label>
-        <input asp-for="Password" class="input" type="password" autocomplete="current-password" placeholder="••••••••" />
+        <input asp-for="Password" class="input" type="password" autocomplete="current-password" placeholder="••••••••"/>
         <span asp-validation-for="Password" class="text-danger" style="font-size:.9rem"></span>
 
         <div class="row">
@@ -120,7 +133,7 @@ Layout = null;
 
         <button class="btn" type="submit">Giriş Yap</button>
 
-      
+
     </form>
 </div>
 
