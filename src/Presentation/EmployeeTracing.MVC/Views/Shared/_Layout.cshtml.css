@@ -1,0 +1,104 @@
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a {
+  color: #0077cc;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+
+/* Tablo satır yüksekliği daraltma stilleri */
+.compact-table {
+  font-size: 0.875rem; /* 14px */
+}
+
+.compact-table thead th {
+  padding: 0.5rem 0.75rem; /* Üst ve alt padding'i azalt */
+  vertical-align: middle;
+  font-weight: 600;
+  background-color: #f8f9fc;
+  border-bottom: 2px solid #e3e6f0;
+}
+
+.compact-table tbody td {
+  padding: 0.375rem 0.75rem; /* Satır yüksekliğini daralt */
+  vertical-align: middle;
+  border-top: 1px solid #e3e6f0;
+}
+
+.compact-table tbody tr:hover {
+  background-color: #f8f9fc;
+}
+
+/* Daha da kompakt görünüm için ek stiller */
+.compact-table.extra-compact {
+  font-size: 0.8rem; /* 13px - daha küçük font */
+}
+
+.compact-table.extra-compact thead th {
+  padding: 0.25rem 0.5rem; /* Daha da az padding */
+}
+
+.compact-table.extra-compact tbody td {
+  padding: 0.25rem 0.5rem; /* Daha da az padding */
+}
+
+/* Butonları da küçült */
+.compact-table .btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* DataTables için özel stiller */
+.dataTables_wrapper .dataTable.compact-table {
+  margin-bottom: 0;
+}
+
+.dataTables_wrapper .dataTable.compact-table thead th {
+  border-bottom: 2px solid #e3e6f0;
+}
+
+/* Responsive tablo için */
+.table-responsive .compact-table {
+  margin-bottom: 0;
+}
