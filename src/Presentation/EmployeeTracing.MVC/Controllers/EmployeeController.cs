@@ -71,7 +71,7 @@ public class EmployeesController : Controller
     }
 
     [HttpGet]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Writing , Definition = "Doküman Ekle" ,PermissionKey = "Personal.AddDocument")]
+    [AuthorizeDefinition (Menu = "Doküman", Action = ActionType.Writing , Definition = "Doküman Ekle" ,PermissionKey = "Document.Add")]
     public IActionResult AddDocument(Guid id)
     {
         var model = new UploadDocumentCommandRequest() { EmployeeId = id };
@@ -80,7 +80,7 @@ public class EmployeesController : Controller
 
 
     [HttpPost]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Writing , Definition = "Doküman Ekle" ,PermissionKey = "Personal.AddDocument")]
+    [AuthorizeDefinition (Menu = "Doküman", Action = ActionType.Writing , Definition = "Doküman Ekle" ,PermissionKey = "Document.Add")]
     public async Task<IActionResult> AddDocument(Guid id, string title, List<IFormFile> files)
     {
         if (files == null || !files.Any() || files.All(f => f == null || f.Length == 0))
@@ -151,7 +151,7 @@ public class EmployeesController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Updating , Definition = "Personel Güncelle" , PermissionKey = "Personel.Update")]
+    [AuthorizeDefinition (Menu = "Personel", Action = ActionType.Updating , Definition = "Personel Güncelle" , PermissionKey = "Personal.Update")]
     public async Task<IActionResult> Edit(UpdateEmployeeCommandRequest request)
     {
         if (!ModelState.IsValid)
