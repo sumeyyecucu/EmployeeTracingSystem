@@ -60,4 +60,9 @@ public class AuthService : IAuthService
         }
 
     }
+
+    public async Task LogoutAsync()
+    {
+        await _signInManager.SignOutAsync();
+    }
 }

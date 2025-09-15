@@ -21,7 +21,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Features\Commands\Account\" />
       <Folder Include="Features\Commands\Upload\" />
       <Folder Include="Features\Commands\User\LoginUser\" />
       <Folder Include="RequestDtos\Configuration\" />

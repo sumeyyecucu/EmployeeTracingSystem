@@ -1,6 +1,7 @@
 ﻿using System.Security.Claims;
 using EmployeeTracing.Application.Features.Commands.Account.ChangePassword;
 using EmployeeTracing.Application.Features.Commands.Account.LoginUser;
+using EmployeeTracing.Application.Features.Commands.Account.Logout;
 using EmployeeTracing.Application.Features.Commands.Account.RefreshTokenLogin;
 using EmployeeTracing.Application.Features.Queries.AppUser.GetUserById;
 using EmployeeTracing.MVC.ViewModels;
@@ -96,10 +97,13 @@ public class AccountController : Controller
         
     }
     [HttpPost("[action]")]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout( )
     {
-        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        await _mediator.Send(new LogoutCommandRequest());
         return RedirectToAction("LoginUser", "Account");
+
+        
     }
     
     [AllowAnonymous]
