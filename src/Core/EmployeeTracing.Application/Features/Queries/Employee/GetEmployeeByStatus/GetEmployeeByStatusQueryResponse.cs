@@ -10,6 +10,6 @@ public class GetEmployeeByStatusQueryResponse
     public string? Phone { get; set; }
     public string? Address { get; set; }
     public string? DepartmentName { get; set; }
-    public Title Title { get; set; }
+    public Title? Title { get; set; }
  
 }

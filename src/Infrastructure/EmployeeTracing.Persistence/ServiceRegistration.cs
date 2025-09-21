@@ -24,46 +24,52 @@ using EmployeeTracing.Persistence.Repositories.MenuRepo;
 using EmployeeTracing.Persistence.Repositories.PhotoRepo;
 using EmployeeTracing.Persistence.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace EmployeeTracing.Persistence;
 
 public static class ServiceRegistration
 {
-    public static void AddPersistenceServices(this IServiceCollection services)
+    public static void AddPersistenceServices(this IServiceCollection services, IConfiguration configuration)
     {
+        // DbContext
         services.AddDbContext<EmployeeTracingDbContext>(options =>
-            options.UseNpgsql(
-                Configuration.GetConnectionString));
-        services.AddIdentity<AppUser,AppRole>(options =>
+            options.UseNpgsql(configuration.GetConnectionString("PostgreSQL")));
+
+        // Identity
+        services.AddIdentity<AppUser, AppRole>(options =>
         {
             options.Password.RequireDigit = false;
             options.Password.RequireLowercase = false;
-            options.Password.RequireNonAlphanumeric = false;
             options.Password.RequireUppercase = false;
             options.Password.RequiredLength = 3;
             options.Password.RequireNonAlphanumeric = false;
         }).AddEntityFrameworkStores<EmployeeTracingDbContext>();
-        services.AddScoped<IDebitReadRepo,DebitReadRepo>();
-        services.AddScoped<IDebitWriteRepo,DebitWriteRepo>();
-        services.AddScoped<IEmployeeReadRepo,EmployeeReadRepo>();
-        services.AddScoped<IEmployeeWriteRepo,EmployeeWriteRepo>();
-        services.AddScoped<IInventoryReadRepo,InventoryReadRepo>();
-        services.AddScoped<IInventoryWriteRepo,InventoryWriteRepo>();
-        services.AddScoped<ILeaveReadRepo,LeaveReadRepo>();
-        services.AddScoped<ILeaveWriteRepo,LeaveWriteRepo>();
-        services.AddScoped<IDocumentReadRepo,DocumentReadRepo>();
-        services.AddScoped<IDocumentWriteRepo,DocumentWriteRepo>();
-        services.AddScoped<IPhotoReadRepo,PhotoReadRepo>();
-        services.AddScoped<IPhotoWriteRepo,PhotoWriteRepo>();
-        services.AddScoped<IDepartmentReadRepo,DepartmentReadRepo>();
-        services.AddScoped<IDepartmentWriteRepo,DepartmentWriteRepo>();
+
+        // Repositories
+        services.AddScoped<IDebitReadRepo, DebitReadRepo>();
+        services.AddScoped<IDebitWriteRepo, DebitWriteRepo>();
+        services.AddScoped<IEmployeeReadRepo, EmployeeReadRepo>();
+        services.AddScoped<IEmployeeWriteRepo, EmployeeWriteRepo>();
+        services.AddScoped<IInventoryReadRepo, InventoryReadRepo>();
+        services.AddScoped<IInventoryWriteRepo, InventoryWriteRepo>();
+        services.AddScoped<ILeaveReadRepo, LeaveReadRepo>();
+        services.AddScoped<ILeaveWriteRepo, LeaveWriteRepo>();
+        services.AddScoped<IDocumentReadRepo, DocumentReadRepo>();
+        services.AddScoped<IDocumentWriteRepo, DocumentWriteRepo>();
+        services.AddScoped<IPhotoReadRepo, PhotoReadRepo>();
+        services.AddScoped<IPhotoWriteRepo, PhotoWriteRepo>();
+        services.AddScoped<IDepartmentReadRepo, DepartmentReadRepo>();
+        services.AddScoped<IDepartmentWriteRepo, DepartmentWriteRepo>();
         services.AddScoped<IInventoryTypeReadRepo, InventoryTypeReadRepo>();
         services.AddScoped<IInventoryTypeWriteRepo, InventoryTypeWriteRepo>();
         services.AddScoped<IMenuWriteRepo, MenuWriteRepo>();
         services.AddScoped<IMenuReadRepo, MenuReadRepo>();
-        services.AddScoped<IEndpointReadRepo,EndpointReadRepo>();
-        services.AddScoped<IEndpointWriteRepo,EndpointWriteRepo>();
+        services.AddScoped<IEndpointReadRepo, EndpointReadRepo>();
+        services.AddScoped<IEndpointWriteRepo, EndpointWriteRepo>();
+
+        // Services
         services.AddScoped<IUserServices, UserServices>();
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IRoleService, RoleService>();

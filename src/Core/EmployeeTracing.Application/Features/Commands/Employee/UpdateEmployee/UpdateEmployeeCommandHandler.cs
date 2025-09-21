@@ -29,8 +29,10 @@ public class UpdateEmployeeCommandHandler : IRequestHandler<UpdateEmployeeComman
             if(employee.Id!= request.Id && employee.Phone == request.Phone)
                 throw new DuplicateException("This phone is already created");
         }
-        if(!request.Phone.StartsWith("0") && (request.Phone.Length>=11 || request.Phone.Length<= 14))
-            throw new Exception("Phone number must start with 0 and its length must between 11 and 14");
+       
+        if (!request.Phone.StartsWith("05") || request.Phone.Length != 11)
+            throw new Exception("Phone number must start with 05 and its length must be 11");
+
         
         var entity = await _employeeReadRepo.GetWithIncludesAsync(request.Id);
         if (entity == null)

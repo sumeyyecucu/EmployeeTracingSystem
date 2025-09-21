@@ -14,10 +14,14 @@ public class CreateEmployeeCommandValidator : AbstractValidator<CreateEmployeeCo
         RuleFor(x => x.Email)
             .NotEmpty().WithMessage("Email field is required")
             .EmailAddress().WithMessage("Invalid email address");
-        
+
         RuleFor(x => x.Phone)
             .NotEmpty().WithMessage("Phone field is required")
-            .Matches(@"^05\d{9}$").WithMessage("Phone number must start 05 and must be 11 digits");
+            .Must(phone => !string.IsNullOrWhiteSpace(phone) && phone.Replace(" ", "").Length == 11)
+            .WithMessage("Phone number must be 11 digits")
+            .Must(phone => phone.Replace(" ", "").StartsWith("05"))
+            .WithMessage("Phone number must start with 05");
+            
        
         RuleFor(x => x.GraduationDate)
             .NotEmpty().WithMessage("Mezuniyet tarihi zorunludur.")

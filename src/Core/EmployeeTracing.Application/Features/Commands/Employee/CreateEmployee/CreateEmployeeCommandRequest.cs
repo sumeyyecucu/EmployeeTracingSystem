@@ -12,7 +12,7 @@ public class CreateEmployeeCommandRequest : IRequest<CreateEmployeeCommandRespon
     public string? Email { get; set; }
     public string Phone { get; set; }
     public string? Address { get; set; }
-    public Title Title { get; set; }
+    public Title? Title { get; set; }
     public DateTime? HireDate { get;  set; }
     public DateTime? TerminationDate { get;set; }
     public bool IsStudent {get; set;}
@@ -21,7 +21,7 @@ public class CreateEmployeeCommandRequest : IRequest<CreateEmployeeCommandRespon
     public string? Major { get; set; }
     public int? Grade { get; set; }
     public DateTime? GraduationDate { get;set; }
-    public Guid DepartmentId { get; set; }
+    public Guid? DepartmentId { get; set; }
     
     
 }

@@ -11,7 +11,7 @@ public class UpdateEmployeeCommandRequest : IRequest<UpdateEmployeeCommandRespon
     public string? Email { get; set; }
     public string Phone { get; set; }
     public string? Address { get; set; }
-    public Title Title { get; set; }
+    public Title? Title { get; set; }
     public DateTime? HireDate { get;  set; }
     public DateTime? TerminationDate { get;set; }
     public bool IsStudent {get; set;}

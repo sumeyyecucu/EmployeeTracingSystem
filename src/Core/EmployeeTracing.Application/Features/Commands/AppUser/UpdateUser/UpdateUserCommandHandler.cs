@@ -24,8 +24,8 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommandRequest
             if(user.Id!= request.Id && user.PhoneNumber == request.PhoneNumber)
                 throw new DuplicateException("This phone is already created");
         }
-        if(!request.PhoneNumber.StartsWith("0") && request.PhoneNumber.Length != 11)
-            throw new Exception("Phone number must start with 0 and be 11 digit");
+        if (!request.PhoneNumber.StartsWith("05") || request.PhoneNumber.Length != 11)
+            throw new Exception("Phone number must start with 05 and its length must be 11");
         
         await _userServices.UpdateAsync(new Dtos.User.Update.UpdateUser()
         {

@@ -33,8 +33,8 @@
   <!-- Telefon / Adres -->
   <div class="form-row">
     <div class="form-group col-md-6 mb-3">
-      <label asp-for="Phone">Telefon</label>
-      <input asp-for="Phone" type="tel" class="form-control" placeholder="05xx xxx xx xx" />
+      <label asp-for="Phone">Telefon (Tüm rakamları bitişik yazın)</label>
+      <input asp-for="Phone" type="tel" class="form-control" placeholder="05xxxxxxxxx" />
       <span class="text-danger" asp-validation-for="Phone"></span>
     </div>
     <div class="form-group col-md-6 mb-3">
@@ -49,13 +49,12 @@
     <div class="form-group col-md-6 mb-3">
       <label asp-for="DepartmentId">Departman</label>
       <select asp-for="DepartmentId" class="form-control"
-              asp-items="ViewBag.Departments"></select>
+              asp-items="ViewBag.Departments" asp-option-label="Seçiniz" ></select>
       <span class="text-danger" asp-validation-for="DepartmentId"></span>
     </div>
     <div class="form-group col-md-6 mb-3">
       <label asp-for="Title"></label>
-      <select asp-for="Title" class="form-control" asp-items="Html.GetEnumSelectList<Title>()">
-        <option value="">Seçiniz</option>
+      <select asp-for="Title" class="form-control" asp-items="Html.GetEnumSelectList<Title>()" asp-option-label="Seçiniz">
       </select>
       <span class="text-danger" asp-validation-for="Title"></span>
     </div>

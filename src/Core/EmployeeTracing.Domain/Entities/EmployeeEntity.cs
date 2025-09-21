@@ -19,7 +19,7 @@ public class EmployeeEntity : BaseEntity
     public Guid? DepartmentId { get; private set; }
     public DepartmentEntity? Department { get; private set; }
     public string? Address { get; private set; }
-    public Title Title { get; private set; }
+    public Title? Title { get; private set; }
     [Column(TypeName = "date")]
     public DateTime? HireDate { get; private set; }
     [Column(TypeName = "date")]
@@ -40,7 +40,7 @@ public class EmployeeEntity : BaseEntity
         string email,
         string phone, 
         string? address, 
-        Title title,
+        Title? title,
         DateTime? hireDate, 
         DateTime? terminationDate,
         bool isStudent, 
@@ -73,7 +73,7 @@ public class EmployeeEntity : BaseEntity
         string email,
         string phone,
         string? address,
-        Title title,
+        Title? title,
         DateTime? hireDate,
         DateTime? terminationDate,
         bool isStudent,
@@ -82,7 +82,7 @@ public class EmployeeEntity : BaseEntity
         string? major,
         int? grade,
         DateTime? graduationDate,
-        Guid departmentId)
+        Guid? departmentId)
     {
 
         if (hireDate.HasValue && terminationDate.HasValue && terminationDate <= hireDate)
@@ -99,7 +99,7 @@ public class EmployeeEntity : BaseEntity
         string email,
         string phone,
         string? address,
-        Title title,
+        Title? title,
         DateTime? hireDate,
         DateTime? terminationDate,
         bool isStudent,

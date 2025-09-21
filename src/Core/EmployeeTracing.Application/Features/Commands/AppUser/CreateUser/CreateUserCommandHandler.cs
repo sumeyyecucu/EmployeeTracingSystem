@@ -27,8 +27,8 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommandRequest
             if(user.PhoneNumber == request.PhoneNumber)
                 throw new DuplicateException("This phone is already created");
         }
-        if(!request.PhoneNumber.StartsWith("0") && (request.PhoneNumber.Length>=11 || request.PhoneNumber.Length<= 14))
-            throw new Exception("Phone number must start with 0 and its length must between 11 and 14");
+        if (!request.PhoneNumber.StartsWith("05") || request.PhoneNumber.Length != 11)
+            throw new Exception("Phone number must start with 05 and its length must be 11");
        
         CreateUserResponse response = await _userServices.CreateAsync(new Dtos.User.Create.CreateUser()
         {

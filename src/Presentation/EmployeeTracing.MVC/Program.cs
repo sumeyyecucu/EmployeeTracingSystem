@@ -43,10 +43,10 @@ builder.Services.AddAuthentication()
             
         
         });
-builder.Services.AddPersistenceServices();
+builder.Services.AddPersistenceServices(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices();
-
+builder.Services.AddHealthChecks();  
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
@@ -66,7 +66,6 @@ using (var scope = app.Services.CreateScope())
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    app.UseHttpsRedirection();
     app.UseHsts();
 }
 app.UseStaticFiles();
@@ -76,7 +75,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
-
+app.MapHealthChecks("/health"); 
 app.MapControllerRoute(
         name: "default",
         pattern: "{controller=Account}/{action=LoginUser}/{id?}")

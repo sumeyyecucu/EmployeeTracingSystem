@@ -29,8 +29,9 @@ public class CreateEmployeeCommandHandler : IRequestHandler<CreateEmployeeComman
             if(employee.Phone == request.Phone)
                 throw new DuplicateException("This phone is already created");
         }
-        if(!request.Phone.StartsWith("0") && (request.Phone.Length>=11 || request.Phone.Length<= 14))
-            throw new Exception("Phone number must start with 0 and its length must between 11 and 14");
+        if (!request.Phone.StartsWith("05") || request.Phone.Length != 11)
+            throw new Exception("Phone number must start with 05 and its length must be 11");
+
         
         var id = request.Id == Guid.Empty ? Guid.NewGuid() : request.Id;
         var newEmployee = EmployeeEntity.Create(

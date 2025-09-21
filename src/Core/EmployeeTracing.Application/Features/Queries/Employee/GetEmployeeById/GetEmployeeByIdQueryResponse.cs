@@ -14,7 +14,7 @@ public class GetEmployeeByIdQueryResponse
     public string? DepartmentName { get; set; }
     public Guid DepartmentId { get; set; }
     public string? Address { get; set; }
-    public Title Title { get; set; }
+    public Title? Title { get; set; }
     [Column(TypeName = "date")]
     public DateTime? HireDate { get; set; }
     [Column(TypeName = "date")]

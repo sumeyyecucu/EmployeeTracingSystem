@@ -36,7 +36,7 @@
                 @foreach (var e in Model)
                 {
                     <tr>
-                        <td>@e.EmployeeName</td>
+                        <td>@e.EmployeeName?</td>
                         <td>@e.LeaveType?.GetDisplayEnumName()</td>
                         <td>@e.StartDate</td>
                         <td>@e.EndDate</td>
