@@ -22,8 +22,9 @@
       <Folder Include="ViewComponents\" />
       <Folder Include="Views\Dashboard\" />
       <Folder Include="Views\Shared\Components\ThisWeekLeaves\" />
+      <Folder Include="wwwroot\DebitPhotos\" />
+      <Folder Include="wwwroot\Documents\" />
       <Folder Include="wwwroot\InventoryPhotos\" />
-      <Folder Include="wwwroot\uploads\inventory\" />
     </ItemGroup>
 
     <ItemGroup>

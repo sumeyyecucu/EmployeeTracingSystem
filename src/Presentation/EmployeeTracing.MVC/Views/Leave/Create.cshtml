@@ -2,6 +2,14 @@
 @using EmployeeTracing.Domain.Enums
 @using static EmployeeTracing.Domain.Enums.Title
 @model EmployeeTracing.Application.Features.Commands.Leaves.CreateLeave.CreateLeaveCommandRequest
+@{
+  ViewData["Title"] = "Yeni İzin";
+}
+
+<div class="card shadow mb-4">
+<div class="card-header py-3">
+  <h6 class="m-0 font-weight-bold text-primary">Yeni İzin</h6>
+</div>
 
 
 <form id="invForm"
@@ -13,7 +21,7 @@
 
   <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-
+  <div class="card-body">
   <div class="form-row">
     <div class="form-group col-md-6 mb-3">
       <label asp-for="EmployeeId">İzin Alacak Personel</label>
@@ -72,7 +80,10 @@
       <i class="fas fa-save mr-1"></i> Kaydet
     </button>
   </div>
+  </div>
 </form>
+</div>
+
 
 @section Scripts
 {

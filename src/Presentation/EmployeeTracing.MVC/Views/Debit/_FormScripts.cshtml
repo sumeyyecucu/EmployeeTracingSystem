@@ -95,11 +95,15 @@
     $(function () {
       $('#invForm').on('submit', function (e) {
         e.preventDefault();
+        const form = this;
+        const formData = new FormData(form);
 
         $.ajax({
-          url: $(this).attr('action'),
+          url: $(form).attr('action'),
           type: 'POST',
-          data: $(this).serialize(),
+          data: formData,
+          contentType: false,   
+          processData: false,
           success: function (res) {
             // success:true bekliyorsan JSON kontrol edebilirsin
             Swal.fire({

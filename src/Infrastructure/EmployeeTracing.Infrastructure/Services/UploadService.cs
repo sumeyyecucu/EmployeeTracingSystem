@@ -19,6 +19,8 @@ public class UploadService : IUploadService
             throw new ArgumentException("Dosya geçersiz");
 
         var uploadsFolder = Path.Combine(_env.WebRootPath, folderName);
+        Console.WriteLine($"WebRootPath: {_env.WebRootPath}");
+        Console.WriteLine($"UploadsFolder: {uploadsFolder}");
         if (!Directory.Exists(uploadsFolder))
             Directory.CreateDirectory(uploadsFolder);
 

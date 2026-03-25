@@ -27,14 +27,10 @@ public class DebitEntity : BaseEntity
 
     public static DebitEntity Create(Guid id,DateTime? deliveryDate, DateTime? revocationDate, Guid employeeId, Guid inventoryId)
     {
-        if (!deliveryDate.HasValue || !revocationDate.HasValue)
+        if (revocationDate != null && deliveryDate != null)
         {
-            throw new ArgumentException("One of delivery and revocation dates must be specified");
-        }
-
-        if (revocationDate.Value < deliveryDate.Value)
-        {
-            throw new ArgumentException("Revocation date must be earlier than delivery date");
+            if (revocationDate < deliveryDate)
+                throw new ArgumentException("Revocation date must be later than delivery date");
         }
         return new DebitEntity(id,deliveryDate, revocationDate, employeeId, inventoryId);
     }

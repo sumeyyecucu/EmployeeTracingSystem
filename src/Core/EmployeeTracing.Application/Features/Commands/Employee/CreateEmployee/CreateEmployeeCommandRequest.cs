@@ -19,7 +19,7 @@ public class CreateEmployeeCommandRequest : IRequest<CreateEmployeeCommandRespon
     public bool IsStillWorking {get; set;}
     public string? University { get; set; }
     public string? Major { get; set; }
-    public int? Grade { get; set; }
+    public string? Grade { get; set; }
     public DateTime? GraduationDate { get;set; }
     public Guid? DepartmentId { get; set; }
     

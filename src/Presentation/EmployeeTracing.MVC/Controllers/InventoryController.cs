@@ -45,7 +45,6 @@ public class InventoryController : Controller
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     [AuthorizeDefinition (Menu = "Envanter", Action = ActionType.Writing , Definition = "Yeni Envanter", PermissionKey = "Inventory.Create" )]
     public async Task<IActionResult> Create(CreateInventoryCommandRequest request,
         [FromForm] List<IFormFile> Photos)
@@ -58,6 +57,7 @@ public class InventoryController : Controller
         }
         
         var createResp = await _mediator.Send(request);
+       
 
         if (Photos?.Any() == true)
         {
@@ -67,6 +67,7 @@ public class InventoryController : Controller
                 Files = Photos
             });
         }
+        Console.WriteLine($"Photos Count: {Photos?.Count ?? 0}");
 
         return Ok(new { success = true });
     }

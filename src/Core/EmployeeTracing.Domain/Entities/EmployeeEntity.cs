@@ -28,7 +28,7 @@ public class EmployeeEntity : BaseEntity
     public bool IsStillWorking {get; private set;}
     public string? University { get; private set; }
     public string? Major { get; private set; }
-    public int? Grade { get; private set; }
+    public string? Grade { get; private set; }
     public DateTime? GraduationDate { get; private set; }
     public ICollection<DocumentEntity>? Documents { get;  set; } =  new List<DocumentEntity>();
     public ICollection<DebitEntity>  Debits { get;  set; }= new List<DebitEntity>();
@@ -47,7 +47,7 @@ public class EmployeeEntity : BaseEntity
         bool isStillWorking,
         string? university, 
         string? major,
-        int? grade,
+        string? grade,
         DateTime? graduationDate,
         Guid? departmentId)
     {
@@ -80,7 +80,7 @@ public class EmployeeEntity : BaseEntity
         bool isStillWorking,
         string? university,
         string? major,
-        int? grade,
+        string? grade,
         DateTime? graduationDate,
         Guid? departmentId)
     {
@@ -106,7 +106,7 @@ public class EmployeeEntity : BaseEntity
         bool isStillWorking,
         string? university,
         string? major,
-        int? grade,
+        string? grade,
         DateTime? graduationDate,
         Guid departmentId)
     {
